@@ -1,0 +1,208 @@
+/* Accounts: the sign-in card, its fields, the account bar on Start, and the boot screen.
+ * Classes:
+ *   .app-loading                  neutral grey page while the app checks who is signed in
+ *   .account-page.daylight        sign-in page on the sky wash
+ *   .account                      sign-in column: .account__header (Ribbon, eyebrow, .account__title),
+ *                                 .account__card.frost, .account__guest
+ *     .account__form              fields + primary pill; .account__error is the server's message
+ *   .field                        label above input: .field__label, .field__input, .field__control
+ *                                 (input + .field__reveal Show/Hide), .field__hint, .field__error
+ */
+
+.app-loading {
+  animation: none;
+}
+
+/* ---------- sign-in (Daylight) ---------- */
+.account-page {
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip; /* the ribbon is wider than the column */
+}
+.account {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: max(48px, env(safe-area-inset-top)) 20px max(48px, env(safe-area-inset-bottom));
+}
+.account__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0 8px;
+  text-align: center;
+}
+/* the ribbon runs behind the frosted card, so it reads softly through the glass */
+.account__stage {
+  position: relative;
+}
+.account__ribbon {
+  top: 38%;
+  left: 50%;
+  right: auto;
+  width: 100vw;
+  max-width: 1040px;
+  transform: translate(-50%, -50%);
+}
+.account__title {
+  font-size: clamp(2.25rem, 1.7rem + 1.8vw, 3rem);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.account__card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+}
+.account__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.account__form .pill--block {
+  margin-top: 4px;
+}
+.account__error {
+  font-size: 0.875rem;
+  line-height: 1.38;
+  color: var(--danger);
+  text-wrap: pretty;
+}
+.account__guest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.account__guest .link {
+  min-height: 44px; /* a full tap target for a text link */
+  font-weight: 500;
+}
+
+/* ---------- fields ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field__label {
+  padding: 0 2px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.field__control {
+  position: relative;
+}
+.field__input {
+  width: 100%;
+  min-height: 3rem; /* grows with the user's text size */
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  background: var(--fill);
+  outline: none;
+  scroll-margin-bottom: 140px; /* a phone keyboard leaves the submit button in view */
+  transition:
+    border-color 200ms var(--ease),
+    box-shadow 200ms var(--ease),
+    background-color 200ms var(--ease);
+}
+.field__control .field__input {
+  padding-right: 76px; /* room for Show / Hide */
+}
+.field__input::placeholder {
+  color: var(--text-3);
+}
+.field__input:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+.field__input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.field__reveal {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 200ms var(--ease);
+}
+.field__reveal:hover {
+  background: var(--fill);
+}
+.field__hint,
+.field__error {
+  padding: 0 2px;
+  font-size: 0.8125rem;
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+}
+.field__hint {
+  color: var(--text-2);
+}
+.field__error {
+  color: var(--danger);
+}
+
+@media (max-width: 600px) {
+  .account {
+    justify-content: flex-start;
+    gap: 24px;
+    padding: max(24px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  }
+  .account__header {
+    padding-top: 32px;
+  }
+  .account__card {
+    padding: 20px 16px;
+  }
+  .account__ribbon {
+    display: none; /* the card fills the width; only stubs of the line would show */
+  }
+}
+
+/* ---------- accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .field__input,
+  .field__reveal {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .field__reveal:hover,
+  .field__input {
+    background: var(--field);
+  }
+  .field__input:focus-visible {
+    background: var(--surface);
+  }
+}
+@media (prefers-contrast: more) {
+  .field__input {
+    background: var(--surface);
+    border-color: var(--text-2);
+  }
+  .field__input[aria-invalid="true"] {
+    border-width: 2px;
+  }
+}

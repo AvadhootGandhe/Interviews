@@ -1,0 +1,6 @@
+# Used when the frontend folder is deployed on its own.
+.env
+.env.*
+node_modules/
+dist/
+visual-evidence/

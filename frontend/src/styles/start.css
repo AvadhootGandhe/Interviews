@@ -1,0 +1,540 @@
+/* Start + resume review: the daylight home. Hero on the left, frosted setup card on the right
+   (≥1024); one centred column below that. .group/.row are shared with Profile: frosted grouped rows.
+ *   .start-page  .start-bar(--avatar, in me.css)  .start--split  .start-hero(__title/__lead/__ribbon)  .start-card
+ *   .review-page .review(__hero/__section/__heading/__controls/__count/__back)  .pick */
+.page {
+  min-height: 100%;
+}
+.page:not(.daylight) {
+  background: var(--bg-grouped);
+}
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14vh 20px 64px;
+}
+.start__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.start__form .pill--block {
+  margin-top: 18px;
+}
+
+/* ---------- daylight Start ---------- */
+.start-page {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.start-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1160px, calc(100% - 48px));
+  min-height: 52px;
+  margin: max(16px, env(safe-area-inset-top)) auto 0;
+  padding: 4px 8px 4px 18px;
+  font-size: 0.9375rem;
+  box-shadow: none; /* quiet: a frosted strip, not a floating card */
+}
+
+.start--split {
+  flex: 1;
+  width: 100%;
+  max-width: 560px;
+  padding: 7vh 24px 56px;
+  gap: 28px;
+}
+.start-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.start-hero__title {
+  max-width: 12ch;
+}
+.start-hero__lead {
+  max-width: 34ch;
+}
+.start-hero__ribbon {
+  position: relative; /* in flow under the lead, bleeding past the column */
+  width: calc(100% + 48px);
+  height: 120px;
+  margin: 0 -24px -16px;
+}
+.start-card {
+  gap: 12px;
+  padding: 24px;
+}
+.start-card .pill--block {
+  margin-top: 12px;
+}
+.start-card .footnote {
+  padding: 0 4px;
+}
+.daylight .frost .group {
+  background: var(--field); /* soft rows on the card, like iOS fields */
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (min-width: 1024px) {
+  .start--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 460px);
+    align-items: center;
+    gap: clamp(48px, 6vw, 112px);
+    max-width: 1208px;
+    padding: 4vh 24px 8vh;
+  }
+  .start-hero {
+    gap: 20px;
+  }
+  .start-hero__ribbon {
+    width: calc(100% + 24px + max(0px, (100vw - 1208px) / 2));
+    height: 220px;
+    margin: 12px 0 -40px calc(-24px - max(0px, (100vw - 1208px) / 2)); /* bleeds to the window edge */
+  }
+  .start-card {
+    padding: 28px;
+  }
+}
+
+/* ---------- frosted grouped rows (Start, resume review, profile) ---------- */
+.daylight .group {
+  background: var(--glass-day-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-day-border);
+  box-shadow: var(--shadow-float);
+}
+
+.group {
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--r-control);
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 3.25rem; /* grows with the user's text size */
+  padding: 0 16px;
+}
+.row + .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 1px;
+  background: var(--separator);
+  transform: scaleY(0.5);
+}
+.row:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  border-radius: var(--r-control);
+}
+.row label {
+  flex: none;
+  width: 116px;
+}
+.row input,
+.row select {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  border: 0;
+  background: transparent;
+  text-align: right;
+  outline: none;
+}
+.row input:focus-visible,
+.row select:focus-visible {
+  box-shadow: none; /* the row shows focus */
+}
+.row input::placeholder {
+  color: var(--text-3);
+}
+.row input:disabled {
+  background: transparent;
+}
+.select {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-2);
+}
+.select select {
+  appearance: none;
+  -webkit-appearance: none;
+  text-align-last: right;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.select select:disabled {
+  cursor: default;
+  color: var(--text-3);
+}
+.select svg {
+  flex: none;
+  color: var(--text-3);
+}
+
+/* iOS-style switch on a real checkbox */
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+}
+.switch input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.switch__track {
+  position: relative;
+  width: 51px;
+  height: 31px;
+  border-radius: 999px;
+  background: var(--fill-strong);
+  transition: background-color 200ms var(--ease);
+}
+.switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.15),
+    0 1px 1px rgba(0, 0, 0, 0.16);
+  transition: transform 250ms var(--ease-sheet);
+}
+.switch input:checked + .switch__track {
+  background: var(--accent-fill);
+}
+.switch input:checked + .switch__track .switch__thumb {
+  transform: translateX(20px);
+}
+.switch input:focus-visible + .switch__track {
+  box-shadow: 0 0 0 4px var(--focus);
+}
+.row:has(.switch) {
+  box-shadow: none; /* the switch shows its own focus */
+}
+
+@media (max-width: 600px) {
+  .start {
+    padding-top: 9vh;
+  }
+  .row label {
+    width: 92px;
+  }
+  .start-bar {
+    width: calc(100% - 24px);
+    margin-top: max(12px, env(safe-area-inset-top));
+    padding-left: 14px;
+  }
+  .start--split {
+    padding: 28px 16px 32px;
+    gap: 16px;
+  }
+  .start-hero {
+    gap: 10px;
+  }
+  .start-hero__title {
+    max-width: none;
+  }
+  .start-hero__ribbon {
+    width: calc(100% + 32px);
+    height: 64px;
+    margin: -6px -16px -10px;
+  }
+  .upload {
+    flex-wrap: wrap;
+  }
+  .upload__text {
+    flex-basis: calc(100% - 58px);
+  }
+  .upload__action {
+    width: 100%;
+  }
+  .start-card {
+    padding: 16px;
+    border-radius: var(--r-card);
+  }
+}
+
+/* ---------- segmented control (iOS) ---------- */
+.segmented {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--fill);
+}
+.segmented__thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc((100% - 4px) / var(--count));
+  border-radius: 7px;
+  background: var(--thumb);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.12),
+    0 3px 1px rgba(0, 0, 0, 0.04);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform 250ms var(--ease-sheet);
+}
+.segmented__option {
+  position: relative;
+  z-index: 1;
+  min-height: 2rem;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+.segmented__option[aria-checked="true"] {
+  font-weight: 600;
+}
+
+/* ---------- resume upload ---------- */
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  border: 1.5px dashed var(--separator);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  transition:
+    border-color 200ms var(--ease),
+    background-color 200ms var(--ease);
+}
+.upload.is-over {
+  border-color: var(--accent-fill);
+  background: rgba(0, 113, 227, 0.04);
+}
+.upload--done,
+.upload--reading {
+  border-style: solid;
+}
+.upload__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--text-2);
+}
+.upload__icon.is-ok {
+  color: var(--good);
+}
+.upload__icon.is-error {
+  color: var(--danger);
+}
+.upload__text {
+  flex: 1;
+  min-width: 0;
+}
+.upload__title {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.upload__sub {
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.upload__sub--error {
+  color: var(--danger);
+}
+.upload__action {
+  flex: none;
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--separator);
+  border-top-color: var(--text-2);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- resume review ---------- */
+.review {
+  gap: 24px;
+}
+.review-page .review {
+  max-width: 600px;
+  padding: max(9vh, 56px) 24px max(64px, env(safe-area-inset-bottom));
+}
+.review__hero .display {
+  margin-top: 10px;
+}
+.review__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.review__heading {
+  padding: 0 16px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.review__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.review__controls.frost {
+  padding: 20px;
+}
+.review__count {
+  padding: 0 4px;
+}
+.review__back {
+  align-self: center;
+  margin-top: 4px;
+}
+.pick {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.pick + .pick::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50px;
+  right: 0;
+  height: 1px;
+  background: var(--separator);
+  transform: scaleY(0.5);
+}
+.pick:active {
+  background: var(--fill);
+}
+.pick__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1.5px solid var(--text-3);
+  border-radius: 50%;
+  color: var(--on-accent);
+  transition:
+    background-color 150ms var(--ease),
+    border-color 150ms var(--ease);
+}
+.pick__check.is-on {
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+}
+.pick__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pick__title {
+  font-weight: 500;
+}
+.pick__meta,
+.pick__tech {
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.pick__tech {
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 600px) {
+  .review-page .review {
+    padding: 40px 16px max(32px, env(safe-area-inset-bottom));
+  }
+  .review__controls.frost {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented__thumb {
+    transition: none;
+  }
+  .spinner {
+    animation-duration: 2s;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .daylight .group {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .daylight .group,
+  .daylight .frost .group {
+    background: var(--surface);
+    border: 1px solid var(--text-2);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

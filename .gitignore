@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/sessions/*.json
+node_modules/
+frontend/dist/
+.DS_Store
+.vercel
+.env*
+
+# Private or huge: the user's 914 MB source question file, resumes, local Claude settings
+by_company_profile_level_topic.json
+/*.pdf
+.claude/settings.local.json
+!.env.example

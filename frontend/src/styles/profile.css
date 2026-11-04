@@ -1,0 +1,619 @@
+/* Profile flow (Daylight): a hero welcome, then one question per screen on the sky wash.
+ *
+ * Frame (used by pages/Profile.tsx):
+ *   .profile.daylight       page wrapper (the sky ground comes from daylight.css)
+ *   .profile__welcome       welcome: .profile__hero (Ribbon, eyebrow, title, lead) + .profile__actions--welcome
+ *   .profile__inner         centred 560px column (holds bar + step)
+ *   .profile__bar.frost     floating frosted capsule: back, meter (or .profile__bar-title), skip
+ *     .profile__back        round chevron button (44px target)
+ *     .profile__meter       .profile__progress (+ .profile__progress-fill, width inline) + .profile__count
+ *     .profile__skip        plain text button at the right (an empty span keeps the grid when absent)
+ *   .profile__step          one step; slides in on mount (keyed by step id); .is-back slides from the left
+ *     .profile__title       big question;  .profile__hint  optional short hint
+ *     .profile__body        the controls
+ *   .profile__actions       Continue pill, right under the content (stays above a phone keyboard)
+ *   .profile__stored        one quiet line: where the profile is kept
+ *   .profile__review        frosted list: .profile__review-row > .profile__review-text
+ *                           (.profile__review-label, .profile__review-value) + .profile__review-edit
+ * Components:
+ *   .choice-list/.choice-row, .choice-cards/.choice-card, .choice__text/__label/__hint/__check
+ *   .chips-field, .chips, .pick-chip (not .chip: the interview uses that)
+ */
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip; /* the welcome ribbon bleeds to the edges */
+}
+.profile__inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom));
+}
+
+/* Frosted surfaces inside the flow: grouped inputs, lists, the review. Scoped so Start's
+   own .group styling is never relied on. */
+.profile .group {
+  overflow: hidden;
+  background: var(--glass-day-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-day-border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-float);
+}
+.profile .row:focus-within {
+  border-radius: var(--r-card);
+}
+/* a phone keyboard scrolls the field into view with room left for Continue below it */
+.profile input,
+.profile textarea {
+  scroll-margin-bottom: 120px;
+}
+
+/* ---------- top bar ---------- */
+.profile__bar {
+  position: sticky;
+  top: max(12px, env(safe-area-inset-top));
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 44px 1fr minmax(44px, auto);
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+}
+.profile__back {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease),
+    transform 100ms var(--ease-out);
+}
+.profile__back:hover {
+  background: var(--fill-strong);
+}
+.profile__back:active {
+  transform: scale(0.94);
+}
+.profile__meter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.profile__progress {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fill);
+}
+.profile__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-fill);
+  transition: width 320ms var(--ease-sheet);
+}
+.profile__count {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+}
+/* review: no progress to show, just a floating frosted back circle */
+.profile__bar--plain {
+  padding: 6px 0;
+}
+.profile__bar--plain .profile__back {
+  border-radius: 50%;
+  background: var(--glass-day-strong);
+}
+.profile__skip {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+.profile__skip:hover {
+  text-decoration: underline;
+}
+
+/* ---------- a step ---------- */
+.profile__step {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: clamp(28px, 7vh, 72px);
+  animation: profile-step-in 220ms var(--ease-sheet) both;
+}
+.profile__step.is-back {
+  animation-name: profile-step-back;
+}
+.profile__title {
+  font-size: clamp(2rem, 1.45rem + 1.9vw, 2.75rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  outline: none; /* focused by script on each step; it is not interactive */
+}
+.profile__title:focus,
+.profile__title:focus-visible,
+.profile__hero-title:focus,
+.profile__hero-title:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+/* each step's question sits centred above its answer */
+.profile__head {
+  text-align: center;
+}
+/* one text answer per step: the question is its label (kept for screen readers), so the
+   typed answer sits centred in the full-width field */
+.profile .row--solo input {
+  text-align: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+.profile__hint {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  line-height: 1.42;
+  color: var(--text-2);
+}
+.profile__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.profile__body > .footnote {
+  padding: 0 4px;
+}
+.profile__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+.profile__stored {
+  font-size: 0.8125rem;
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  text-align: center;
+}
+
+@keyframes profile-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes profile-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes profile-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- welcome ---------- */
+.profile__welcome {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 48px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: max(48px, env(safe-area-inset-top)) 24px max(48px, env(safe-area-inset-bottom));
+  animation: profile-fade 260ms var(--ease) both;
+}
+.profile__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+/* the voice line runs between the words and the action, full width */
+.profile__wave {
+  position: relative;
+  height: 96px;
+  margin: -24px calc(50% - 50vw);
+}
+.profile__ribbon {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.profile__hero-title {
+  max-width: 12ch;
+}
+.profile__hero-lead {
+  max-width: 32ch;
+}
+.profile__actions--welcome {
+  align-self: center;
+  width: 100%;
+  max-width: 360px;
+  gap: 6px;
+}
+.profile__actions--welcome .pill {
+  box-shadow: var(--shadow-float);
+}
+
+/* ---------- choice list: one frosted tile per option (radio) ---------- */
+.profile .choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: visible;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.choice-row,
+.choice-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  border: 1px solid var(--glass-day-border);
+  border-radius: var(--r-card);
+  background: var(--glass-day);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow 200ms var(--ease),
+    background-color 200ms var(--ease),
+    transform 100ms var(--ease-out);
+}
+.choice-row {
+  min-height: 3.5rem;
+  padding: 0 16px 0 20px;
+}
+.choice-row + .choice-row::before {
+  content: none; /* tiles, not a divided list */
+}
+.choice-row:hover,
+.choice-card:hover {
+  background: var(--glass-day-strong);
+}
+.choice-row:active,
+.choice-card:active {
+  transform: scale(0.985);
+}
+.choice-row[aria-checked="true"],
+.choice-card[aria-checked="true"] {
+  background: color-mix(in srgb, var(--accent-fill) 7%, var(--glass-day-strong));
+  box-shadow:
+    inset 0 0 0 2px var(--accent-fill),
+    var(--shadow-float);
+}
+.choice-row:focus-visible,
+.choice-card:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px var(--accent-fill),
+    0 0 0 4px var(--focus);
+}
+.choice__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 14px 0;
+}
+.choice__label {
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.choice__hint {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+/* the radio mark: an empty ring that fills with a check (shape, not just colour) */
+.choice__check {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--separator);
+  color: var(--on-accent);
+  transition:
+    background-color 150ms var(--ease),
+    box-shadow 150ms var(--ease);
+}
+.choice__check svg {
+  stroke-width: 3;
+}
+[aria-checked="true"] > .choice__check {
+  background: var(--accent-fill);
+  box-shadow: none;
+}
+
+/* ---------- choice cards (two large options) ---------- */
+.choice-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.choice-card {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 156px;
+  padding: 20px;
+}
+.choice-card .choice__text {
+  flex: none;
+  padding: 0;
+  gap: 6px;
+}
+.choice-card .choice__label {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.choice-card .choice__check {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+/* ---------- chips ---------- */
+.chips-field {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pick-chip {
+  flex: none;
+  min-height: 40px;
+  white-space: nowrap;
+  padding: 0 16px;
+  border: 1px solid var(--glass-day-border);
+  border-radius: 999px;
+  background: var(--glass-day);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 0 0 1px var(--fill);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease),
+    transform 100ms var(--ease-out);
+}
+.pick-chip:hover:not(:disabled) {
+  background: var(--glass-day-strong);
+}
+.pick-chip:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.pick-chip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--accent-fill);
+  box-shadow: none;
+  color: var(--on-accent);
+}
+.pick-chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.chips-field > .footnote {
+  padding: 0 4px;
+}
+
+/* ---------- review ---------- */
+.profile__review-row {
+  align-items: center;
+  gap: 12px;
+  padding-right: 8px;
+}
+.profile__review-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 0;
+}
+.profile__review-label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+}
+.profile__review-value {
+  overflow-wrap: anywhere;
+}
+.profile__review-edit {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+.profile__review-edit:hover {
+  background: var(--fill-strong);
+}
+.profile__review + .profile__stored {
+  margin-top: -14px;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+  .profile__inner {
+    padding: max(10px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  }
+  .profile__bar {
+    top: max(10px, env(safe-area-inset-top));
+  }
+  .profile__step {
+    gap: 24px;
+    padding-top: 24px;
+  }
+  .profile__welcome {
+    justify-content: space-between;
+    gap: 32px;
+    padding: max(24px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  }
+  .profile__hero {
+    flex: 1;
+    justify-content: center;
+    padding-top: 12vh;
+  }
+  .profile__actions--welcome {
+    max-width: none;
+  }
+  .choice-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .choice-card {
+    min-height: 104px;
+  }
+}
+
+/* ---------- accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .profile__step,
+  .profile__step.is-back,
+  .profile__welcome {
+    animation: none;
+  }
+  .profile__progress-fill,
+  .choice__check {
+    transition: none;
+  }
+  .choice-row:active,
+  .choice-card:active,
+  .profile__back:active,
+  .pick-chip:active:not(:disabled) {
+    transform: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .profile .group,
+  .choice-row,
+  .choice-card,
+  .pick-chip {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .choice-row[aria-checked="true"],
+  .choice-card[aria-checked="true"] {
+    background: color-mix(in srgb, var(--accent-fill) 7%, var(--surface));
+  }
+  .pick-chip[aria-pressed="true"] {
+    background: var(--accent-fill);
+  }
+}
+@media (prefers-contrast: more) {
+  .profile .group,
+  .choice-row,
+  .choice-card,
+  .pick-chip {
+    background: var(--surface);
+    border-color: var(--text-2);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .choice-row[aria-checked="true"],
+  .choice-card[aria-checked="true"] {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 3px var(--accent-fill);
+  }
+  .choice__check {
+    box-shadow: inset 0 0 0 1.5px var(--text-2);
+  }
+  .pick-chip[aria-pressed="true"] {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+  }
+  .profile__progress {
+    box-shadow: inset 0 0 0 1px var(--text-2);
+  }
+  .profile__back,
+  .profile__review-edit {
+    box-shadow: inset 0 0 0 1px var(--text-2);
+  }
+}
+
+/* Internship note: a plain text box inside a grouped row. */
+.profile__note {
+  flex: 1;
+  min-height: 4.5rem;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  resize: vertical;
+  outline: none;
+}

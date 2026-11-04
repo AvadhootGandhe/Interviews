@@ -1,0 +1,220 @@
+{
+ "competencies": {
+  "Ownership & impact": [
+   [
+    "Tell me about a project where you took ownership of something nobody had asked you to do.",
+    3
+   ],
+   [
+    "Describe a time you went beyond what your task required. What made you do it?",
+    3
+   ],
+   [
+    "Tell me about a piece of work you are most proud of. What exactly was your part?",
+    15
+   ],
+   [
+    "Tell me about a time you noticed a problem in a team project and fixed it yourself.",
+    3
+   ],
+   [
+    "Describe a time you owned a problem end to end, from finding it to making sure it stayed fixed.",
+    4
+   ],
+   [
+    "Tell me about a time you improved how your team worked, not just what it built.",
+    12
+   ],
+   [
+    "Tell me about an initiative you drove that had measurable impact beyond your own team.",
+    8
+   ]
+  ],
+  "Teamwork & collaboration": [
+   [
+    "Tell me about a team project where the work was not split evenly. What did you do?",
+    3
+   ],
+   [
+    "Describe a time you helped a teammate who was struggling to finish their part.",
+    3
+   ],
+   [
+    "Tell me about a time you worked with people whose working style was very different from yours.",
+    15
+   ],
+   [
+    "Describe a time you had to depend on another team to deliver. How did you make it work?",
+    12
+   ],
+   [
+    "Tell me about a time you made a group with different goals work toward one outcome.",
+    8
+   ]
+  ],
+  "Conflict & disagreement": [
+   [
+    "Tell me about a time you disagreed with a teammate. How did you handle it?",
+    3
+   ],
+   [
+    "Describe a time a group member was not contributing. What did you do about it?",
+    3
+   ],
+   [
+    "Tell me about a time you disagreed with your manager or a senior person. What happened?",
+    12
+   ],
+   [
+    "Describe a time you had to push back on a decision you thought was wrong.",
+    12
+   ],
+   [
+    "Tell me about a conflict between two people or teams that you helped resolve.",
+    8
+   ]
+  ],
+  "Failure & learning": [
+   [
+    "Tell me about a time you failed at something. What did you learn?",
+    15
+   ],
+   [
+    "Describe a mistake you made in a project and how you handled it.",
+    3
+   ],
+   [
+    "Tell me about a time something you built did not work as planned. What did you do next?",
+    7
+   ],
+   [
+    "Tell me about a mistake of yours that affected other people. How did you make it right?",
+    12
+   ],
+   [
+    "Describe a decision you made that turned out wrong. How did you notice and what changed after?",
+    8
+   ]
+  ],
+  "Ambiguity & change": [
+   [
+    "Tell me about a time you had to start a task with very little guidance. How did you begin?",
+    3
+   ],
+   [
+    "Describe a time the requirements changed in the middle of your work.",
+    7
+   ],
+   [
+    "Tell me about a time you had to learn something new quickly to get a job done.",
+    15
+   ],
+   [
+    "Describe a time you had to make a decision without all the information you wanted.",
+    12
+   ],
+   [
+    "Tell me about a time you brought clarity to a problem that everyone found confusing.",
+    8
+   ]
+  ],
+  "Prioritization & deadlines": [
+   [
+    "Tell me about a time you had several deadlines at once. How did you decide what to do first?",
+    3
+   ],
+   [
+    "Describe a time you could not finish everything in time. What did you do?",
+    7
+   ],
+   [
+    "Tell me about a time you had to cut scope to ship on time. How did you choose what to cut?",
+    12
+   ],
+   [
+    "Describe a time you said no to a request. How did you do it?",
+    12
+   ],
+   [
+    "Tell me about a time you balanced long-term quality against a short-term deadline.",
+    8
+   ]
+  ],
+  "Communication & stakeholders": [
+   [
+    "Tell me about a time you had to explain something technical to someone non-technical.",
+    15
+   ],
+   [
+    "Describe a time a misunderstanding caused a problem in a project. What did you do?",
+    3
+   ],
+   [
+    "Tell me about a time you had to deliver bad news about your work.",
+    12
+   ],
+   [
+    "Describe a time you had to keep several people with different interests informed and aligned.",
+    8
+   ]
+  ],
+  "Feedback & mentoring": [
+   [
+    "Tell me about the most useful feedback you have received. What did you change?",
+    15
+   ],
+   [
+    "Describe a time you received criticism you did not agree with. How did you respond?",
+    7
+   ],
+   [
+    "Tell me about a time you helped someone else learn or improve.",
+    7
+   ],
+   [
+    "Describe a time you had to give difficult feedback to a colleague.",
+    12
+   ],
+   [
+    "Tell me about someone you mentored. How did you know it was working?",
+    8
+   ]
+  ],
+  "Leadership & influence": [
+   [
+    "Tell me about a time you led a group, even without being officially in charge.",
+    3
+   ],
+   [
+    "Describe a time you convinced others to try your idea.",
+    7
+   ],
+   [
+    "Tell me about a time you influenced a decision outside your own team.",
+    12
+   ],
+   [
+    "Describe a time you set a direction that others then followed. How did you bring them along?",
+    8
+   ]
+  ],
+  "User & customer focus": [
+   [
+    "Tell me about a time you built something with a real user in mind. How did you learn what they needed?",
+    3
+   ],
+   [
+    "Describe a time user feedback changed what you were building.",
+    15
+   ],
+   [
+    "Tell me about a time you went out of your way to solve a user's problem.",
+    7
+   ],
+   [
+    "Describe a time you had to balance what users asked for against what was right for the product.",
+    12
+   ]
+  ]
+ }
+}

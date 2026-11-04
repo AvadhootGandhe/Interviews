@@ -1,0 +1,131 @@
+/* Apple-like design tokens.
+   Light pages (start, feedback) by default; the interview uses .theme-dark.
+   One accent (Apple blue). Status colours only carry meaning.
+   Shape rule: buttons are pills or circles, inputs and list rows 12px, cards, sheets and bubbles 20px. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+
+  --bg: #ffffff;
+  --bg-grouped: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #6e6e73; /* placeholders: 4.5:1 or better */
+  --separator: #d2d2d7;
+  --fill: rgba(120, 120, 128, 0.16);
+  --fill-strong: rgba(120, 120, 128, 0.24);
+
+  --accent: #0066cc; /* text and links */
+  --accent-fill: #0071e3; /* filled controls: white text 4.7:1 */
+  --accent-fill-hover: #0077ed;
+  --focus: rgba(0, 113, 227, 0.4);
+
+  --good: #1d7a34; /* accessible text green */
+  --warn-text: #b25000; /* accessible text orange */
+  --danger: #d70015;
+  --timer-warn: #c93400;
+
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  --r-control: 12px;
+  --r-card: 20px;
+
+  /* Daylight: the bright world before the interview (the interview is the night). */
+  --sky-top: #e6f1ff; /* pale morning sky */
+  --sky-mid: #fbfbfd; /* off-white: less glare than pure white */
+  --sky-glow: #fff2e8; /* warm peach glow, low on one side */
+  --glass-day: rgba(255, 255, 255, 0.64);
+  --glass-day-strong: rgba(255, 255, 255, 0.86);
+  --glass-day-border: rgba(255, 255, 255, 0.9);
+  --shadow-float: 0 24px 60px rgba(30, 60, 110, 0.1), 0 2px 6px rgba(30, 60, 110, 0.05);
+  --ribbon-1: #8ecdf7; /* sky */
+  --ribbon-2: #b9aefc; /* lavender */
+  --ribbon-3: #ffb48f; /* peach */
+  --eyebrow: #0066cc;
+  --display-xl: clamp(2.25rem, 1.2rem + 3.6vw, 4rem);
+  --lead-lg: clamp(1.0625rem, 0.95rem + 0.45vw, 1.25rem);
+  --dusk: #000000;
+  --on-accent: #ffffff; /* text and icons on filled accent controls */
+  --skeleton-a: #ececf0;
+  --skeleton-b: #f6f6f8;
+  --field: #f5f5f7; /* rows and inputs inside a card */
+  --thumb: #ffffff; /* the selected segment of a segmented control */
+
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); /* instant-feeling press feedback */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.theme-dark {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --text: #f5f5f7;
+  --text-2: rgba(235, 235, 245, 0.6);
+  --text-3: rgba(235, 235, 245, 0.5);
+  --separator: rgba(84, 84, 88, 0.6);
+  --fill: rgba(120, 120, 128, 0.24);
+  --fill-strong: rgba(120, 120, 128, 0.36);
+
+  --accent: #0a84ff; /* text, links, focus */
+  --accent-fill: #0071e3; /* filled controls stay readable with white text */
+  --accent-fill-hover: #0077ed;
+  --focus: rgba(10, 132, 255, 0.55);
+  --danger: #ff453a;
+  --timer-warn: #ff9f0a;
+
+  --glass: rgba(28, 28, 30, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  /* the voice line */
+  --wave-interviewer: #5fb3ee; /* soft, saturated sky blue: calm on the dark stage while Alex speaks; paler tints read as white on black */
+  --wave-idle: #4a8dc4; /* the same sky blue, dimmer: calm while nobody speaks (never white or grey) */
+  --level-quiet: #ffd60a;
+  --level-good: #30d158;
+  --level-loud: #ff453a;
+
+  --bubble-them: #3a3a3c;
+  --bubble-me: #0071e3;
+}
+
+/* Dark appearance: follows the device setting, so nobody gets a bright white page at night.
+   Daylight becomes a calm twilight; the interview stage is already dark (.theme-dark). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --bg-grouped: #000000;
+    --surface: #1c1c1e;
+    --text: #f5f5f7;
+    --text-2: rgba(235, 235, 245, 0.64);
+    --text-3: rgba(235, 235, 245, 0.55);
+    --separator: rgba(84, 84, 88, 0.6);
+    --fill: rgba(120, 120, 128, 0.24);
+    --fill-strong: rgba(120, 120, 128, 0.36);
+
+    --accent: #4aa3ff; /* softer than #0a84ff on dark, still 4.5:1 or better */
+    --focus: rgba(10, 132, 255, 0.55);
+    --good: #30d158;
+    --warn-text: #ff9f0a;
+    --danger: #ff453a;
+    --timer-warn: #ff9f0a;
+
+    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+    --sky-top: #0e1726; /* deep evening blue, not pure black */
+    --sky-mid: #0a0c12;
+    --sky-glow: #1d1620; /* the last warm light, very faint */
+    --glass-day: rgba(28, 28, 30, 0.62);
+    --glass-day-strong: rgba(28, 28, 30, 0.82);
+    --glass-day-border: rgba(255, 255, 255, 0.07);
+    --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --ribbon-1: #6aaed8;
+    --ribbon-2: #9089d6;
+    --ribbon-3: #d59273;
+    --eyebrow: #4aa3ff;
+    --skeleton-a: #1c1c1e;
+    --skeleton-b: #2c2c2e;
+    --field: #2c2c2e;
+    --thumb: #636366;
+  }
+}

@@ -1,0 +1,607 @@
+{
+ "schemaVersion": "uizze.visual-evidence.v1",
+ "scope": "Daylight redesign of the pre-interview screens (Start, Resume review, Profile onboarding, Sign in) against the approved direction contract in the plan; interview stage unchanged; plus eye-comfort pass: softer whites, system dark appearance, slower dusk and ribbon",
+ "platform": "web",
+ "sources": [
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/tokens.css",
+   "sha256": "0ff04ec6dbe0e1d04ac59ae3f2b83a2f2ebc03d5abc0c3a4fa8ede06b7135989"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/daylight.css",
+   "sha256": "42331964f6fa75c49372b23da37b1d9a59c79b1f3eb01c12d7533d2106025937"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/start.css",
+   "sha256": "6b394d59bec5b5ee8229bad1f269c1a78b655b0c915d58081df2b58d55676e6c"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/profile.css",
+   "sha256": "9cf0e8b45e93a50bb546b1866a9f6dec936eef3b7954855488a5c069e5095c57"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/account.css",
+   "sha256": "5504bbac891cec9a313fe91ebd5d3583428ab83a22d8869bbc185048241a57f7"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/history.css",
+   "sha256": "5b77fddf05d8f43c0bf8fc7afc51e4312af11087d90345a6f01cc5c68f63124e"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/components/Ribbon.tsx",
+   "sha256": "e226d483fff72c65be3ecf9b760fc23f95278798c2861edf8184c3fdc15338bf"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/components/Dusk.tsx",
+   "sha256": "a1948247a96d34f003f58dd7f42a07559365db202fb0c202849f1fe9a8180bea"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/components/ChoiceList.tsx",
+   "sha256": "a2b979e9de376b720d01f6cc365ca27be203d268a12fe65b83b7e60244bf9686"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/Start.tsx",
+   "sha256": "0bab1abfaa24b59d943e2584043ade936b5df2e11c98d0ed321e38ec16d84a1e"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/ResumeReview.tsx",
+   "sha256": "092b3b0ff235a37b905a600771b11ea578b3118caabf93b8a293c5abfb969cc7"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/Profile.tsx",
+   "sha256": "724779ec3c49e7742234a5483b083e547e49b900ccf262884fe161c10b9ed0aa"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/Account.tsx",
+   "sha256": "7c14a5d67e612e35bd6f18b4dd3d16070172d755f1ce55bd8071c45ceb2163e9"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/History.tsx",
+   "sha256": "dec8b005890fdb8275cece8a3fa556f79a5a86a159f016a0e8acedbf37d58937"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/base.css",
+   "sha256": "ba851ba5f1fea7572df68273119cf67b1cd1bece3f25c0f8c8859770d5b96afe"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/report.css",
+   "sha256": "7e781171b801f1e93c2a2d9c7d747da28974717e3be1a2ae4d5e7a5324613625"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/Me.tsx",
+   "sha256": "b7649ff5e8d258b22ddeb55df016f781a89c30fae41db2b2b463a3f98f9fe3bd"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/components/Avatar.tsx",
+   "sha256": "4e787d26b85569be721a73455b930010eb29d6669e6998c382e61d8527f8b7e9"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/account/account.ts",
+   "sha256": "26c93af73ace265bc7ce8ae512f135058ec03b101c383f942bf5812d52678746"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/me.css",
+   "sha256": "a4a8be6ad173727f38fd303b719eda01a0c1c6437937608f12bd6f1fc2c6fea2"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/App.tsx",
+   "sha256": "c359193a8af61e74a14f588b01c2f03e770343a598fda8a276d375eadf943785"
+  }
+ ],
+ "comparison": "existing-system",
+ "requiredChecks": [
+  {
+   "id": "start-desktop",
+   "kind": "visual"
+  },
+  {
+   "id": "start-tablet",
+   "kind": "visual"
+  },
+  {
+   "id": "start-mobile",
+   "kind": "visual"
+  },
+  {
+   "id": "resume-review",
+   "kind": "visual"
+  },
+  {
+   "id": "dusk-handoff",
+   "kind": "visual"
+  },
+  {
+   "id": "start-contrast",
+   "kind": "visual"
+  },
+  {
+   "id": "profile-welcome",
+   "kind": "visual"
+  },
+  {
+   "id": "profile-choice",
+   "kind": "visual"
+  },
+  {
+   "id": "profile-chips",
+   "kind": "visual"
+  },
+  {
+   "id": "account",
+   "kind": "visual"
+  },
+  {
+   "id": "profile-review-mobile",
+   "kind": "visual"
+  },
+  {
+   "id": "start-light-softened",
+   "kind": "visual"
+  },
+  {
+   "id": "dark-account",
+   "kind": "visual"
+  },
+  {
+   "id": "dark-profile-choice",
+   "kind": "visual"
+  },
+  {
+   "id": "dark-start",
+   "kind": "visual"
+  },
+  {
+   "id": "dark-dusk",
+   "kind": "visual"
+  },
+  {
+   "id": "dark-report",
+   "kind": "visual"
+  },
+  {
+   "id": "me-home-circle",
+   "kind": "visual"
+  },
+  {
+   "id": "me-page-mobile",
+   "kind": "visual"
+  },
+  {
+   "id": "me-page-dark",
+   "kind": "visual"
+  },
+  {
+   "id": "me-home-guest-dark",
+   "kind": "visual"
+  },
+  {
+   "id": "me-remove-confirm",
+   "kind": "visual"
+  }
+ ],
+ "checks": [
+  {
+   "id": "start-desktop",
+   "status": "pass",
+   "state": "Start, guest, behavioral, form filled",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Two columns: eyebrow, display headline, one lead line, pastel ribbon fading at both ends; frosted setup card on the right; quiet frosted top bar; sky wash with peach glow; no grey band.",
+   "artifacts": [
+    {
+     "path": "daylight/start-1440-guest-behavioral.png",
+     "kind": "image",
+     "sha256": "a4b00bf1b970e4c6515f7e1ae8e5c7d31c2d9bf4cc8f7593bf3cc48901e517b2"
+    }
+   ]
+  },
+  {
+   "id": "start-tablet",
+   "status": "pass",
+   "state": "Start, guest, behavioral",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1024,
+    "height": 768
+   },
+   "observed": "Two columns still fit; card and hero do not overlap; ribbon ends fade.",
+   "artifacts": [
+    {
+     "path": "daylight/start-1024-guest-behavioral.png",
+     "kind": "image",
+     "sha256": "c493c09ec5df65fd663768cf5a5c689ccaec1d28b2a499c3418083a69821e771"
+    }
+   ]
+  },
+  {
+   "id": "start-mobile",
+   "status": "pass",
+   "state": "Start, guest, behavioral",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "One column: two-line headline, ribbon, full-width card and Start pill; role value truncates with ellipsis, no horizontal scroll.",
+   "artifacts": [
+    {
+     "path": "daylight/start-390-guest-behavioral.png",
+     "kind": "image",
+     "sha256": "b73a7958913841b380c2433195640d2e9a1f5e37824ca9c8e9117b649ce03764"
+    }
+   ]
+  },
+  {
+   "id": "resume-review",
+   "status": "pass",
+   "state": "Resume review with sample PDF",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Eyebrow + title + one line; frosted item groups; mix, voice and Start in one frosted card; sky reaches the bottom of the page.",
+   "artifacts": [
+    {
+     "path": "daylight/review-1440.png",
+     "kind": "image",
+     "sha256": "2f7968ae0d2a4c1c60aa28069e21576794bc4f70e4753b12cb5c76dcfba666c9"
+    }
+   ]
+  },
+  {
+   "id": "dusk-handoff",
+   "status": "pass",
+   "state": "About 200 ms after pressing Start",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Black layer partly faded over the daylight page; Start shows Starting\u2026; interview stage follows.",
+   "artifacts": [
+    {
+     "path": "daylight/dusk-1440-mid.png",
+     "kind": "image",
+     "sha256": "cbde30ff16dc87dd0011d0a70c9aaf7a9c189c90b90d20dfd8fbf935b0fcdeea"
+    }
+   ]
+  },
+  {
+   "id": "start-contrast",
+   "status": "pass",
+   "state": "Start, signed in, prefers-contrast: more",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Wash removed, solid white with solid borders, links underlined, ribbon hidden.",
+   "artifacts": [
+    {
+     "path": "daylight/start-1440-contrast.png",
+     "kind": "image",
+     "sha256": "4c22acc8b28557528525e5b0d01c06d3478fafbf5e95acc6280bc1c8679578b2"
+    }
+   ]
+  },
+  {
+   "id": "profile-welcome",
+   "status": "pass",
+   "state": "Profile welcome, signed in",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Centred eyebrow, title, one lead; ribbon full width between hero and buttons; storage footnote.",
+   "artifacts": [
+    {
+     "path": "daylight/d-02-welcome.png",
+     "kind": "image",
+     "sha256": "c94d09e3fca39f1843c3cfd66a3bf4a4f98c787bde31271b8cd800230c55079a"
+    }
+   ]
+  },
+  {
+   "id": "profile-choice",
+   "status": "pass",
+   "state": "Profile step 2, Student selected",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Frosted capsule top bar with progress; frosted cards; selected card has accent ring, tint and check (not colour alone).",
+   "artifacts": [
+    {
+     "path": "daylight/d-04-kind.png",
+     "kind": "image",
+     "sha256": "5e068c6bda20e26c57664484148cc1ec9e4a0934a70f1ce710b1f11966bec2aa"
+    }
+   ]
+  },
+  {
+   "id": "profile-chips",
+   "status": "pass",
+   "state": "Profile interests step, two picked",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1024,
+    "height": 768
+   },
+   "observed": "Frosted chips, selected chips filled accent; live counter; Skip in the top bar.",
+   "artifacts": [
+    {
+     "path": "daylight/t-09-chips.png",
+     "kind": "image",
+     "sha256": "d2fc42c6767ccd5498e773e478cac27cd1e18aec640c07a2aaab457a0352a1b7"
+    }
+   ]
+  },
+  {
+   "id": "account",
+   "status": "pass",
+   "state": "Sign in, empty form",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Eyebrow + title; frosted card with Segmented, fields, Sign in pill; ribbon reads softly behind; guest link and one-line note.",
+   "artifacts": [
+    {
+     "path": "daylight/d-01-account.png",
+     "kind": "image",
+     "sha256": "a624583eccf39158562ef605cb1b2e788a93b40e10ec380f830d4781b7897c8a"
+    }
+   ]
+  },
+  {
+   "id": "profile-review-mobile",
+   "status": "pass",
+   "state": "Profile review, student",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Frosted list with label above value and pill Edit buttons; storage footnote; full-width Continue pill.",
+   "artifacts": [
+    {
+     "path": "daylight/m-10-review.png",
+     "kind": "image",
+     "sha256": "c1d00547c20d050970b0c563cde9498b171493b8febd48ddeabc48f4d352cfc5"
+    }
+   ]
+  },
+  {
+   "id": "start-light-softened",
+   "status": "pass",
+   "state": "Start, signed in, light appearance after glare fixes",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Off-white page (#fbfbfd) instead of pure white; softer frost; same layout; text contrast 5.8:1.",
+   "artifacts": [
+    {
+     "path": "daylight/light-04-start.png",
+     "kind": "image",
+     "sha256": "406c883b971858e3aecda870bf04fc5f843ac5ef0504a06d87c75cc752a7ac20"
+    }
+   ]
+  },
+  {
+   "id": "dark-account",
+   "status": "pass",
+   "state": "Sign in, prefers-color-scheme: dark",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Deep evening-blue wash, dark frosted card, softened accent #4aa3ff, dimmed ribbon; no bright areas.",
+   "artifacts": [
+    {
+     "path": "daylight/dark-01-account.png",
+     "kind": "image",
+     "sha256": "62a8e9c2d8dd447fa2b9460b08f8c566ee21102f4293a541e6e4e8f85ac4df08"
+    }
+   ]
+  },
+  {
+   "id": "dark-profile-choice",
+   "status": "pass",
+   "state": "Profile step 2, dark",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Dark cards, selected card keeps ring + check; text readable.",
+   "artifacts": [
+    {
+     "path": "daylight/dark-03-kind.png",
+     "kind": "image",
+     "sha256": "c8e2c3ac9596625ec4a6f40c4fc56e1aaf8f996e3dd9061da90b8aca9412d926"
+    }
+   ]
+  },
+  {
+   "id": "dark-start",
+   "status": "pass",
+   "state": "Start, signed in, dark",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Card rows are #2c2c2e (no black holes); selected segment #636366 clearly visible; ribbon dimmed.",
+   "artifacts": [
+    {
+     "path": "daylight/dark-04-start.png",
+     "kind": "image",
+     "sha256": "b0c18bec384c90d84800cf1a3c002b199b3c1d11ed13bec41eccf03ec22d0e1f"
+    }
+   ]
+  },
+  {
+   "id": "dark-dusk",
+   "status": "pass",
+   "state": "About 450 ms into the 900 ms dusk fade, dark",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Gentle fade to black; no flash.",
+   "artifacts": [
+    {
+     "path": "daylight/dark-05-dusk-mid.png",
+     "kind": "image",
+     "sha256": "2b19e616afec7d2253ea6c4c4a010cc6a02e566ef7c09df2c308cfe860d8d148"
+    }
+   ]
+  },
+  {
+   "id": "dark-report",
+   "status": "pass",
+   "state": "Feedback after ending early, dark",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Report follows the system appearance: black page, #1c1c1e cards, light text.",
+   "artifacts": [
+    {
+     "path": "daylight/dark-07-report.png",
+     "kind": "image",
+     "sha256": "04b18aba303a66d149109bda43fbedd310accd673af5b606d92d1770918bff6d"
+    }
+   ]
+  },
+  {
+   "id": "me-home-circle",
+   "status": "pass",
+   "state": "Home, signed in with a saved profile",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Top bar is only the 48px frosted circle with initials AR, top-right; no email or links.",
+   "artifacts": [
+    {
+     "path": "daylight/me-light-d-06-home-signed.png",
+     "kind": "image",
+     "sha256": "462a4c18c9b7acf4f19eb1a4017b4e23f86dd5463a3fbbdfb7ed1e3175e4e18f"
+    }
+   ]
+  },
+  {
+   "id": "me-page-mobile",
+   "status": "pass",
+   "state": "Profile page, signed in, phone",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Back circle, 88px avatar, name, email; Your details rows with chevrons; Edit profile; Past interviews with count; Sign out in red; no focus box on the title.",
+   "artifacts": [
+    {
+     "path": "daylight/me-light-m-07-me-signed.png",
+     "kind": "image",
+     "sha256": "ccdccc232736ef257ec6abf5ea2723c41be7a5f0607d39e7712f6b8a6b3ab9c6"
+    }
+   ]
+  },
+  {
+   "id": "me-page-dark",
+   "status": "pass",
+   "state": "Profile page, signed in, dark appearance",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Dark frosted lists, readable labels, avatar tint 5.9:1.",
+   "artifacts": [
+    {
+     "path": "daylight/me-dark-d-07-me-signed.png",
+     "kind": "image",
+     "sha256": "9e06729d72512d4ee45823864b013a17701556de20ab28a36ba1ba36de87ec85"
+    }
+   ]
+  },
+  {
+   "id": "me-home-guest-dark",
+   "status": "pass",
+   "state": "Home, guest without profile, dark, phone",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Circle shows a person icon; Add a profile link in the card.",
+   "artifacts": [
+    {
+     "path": "daylight/me-dark-m-01-home-guest.png",
+     "kind": "image",
+     "sha256": "fcb82e4c21294ce94e00848e16479c1058efcd9857e674d608f13defe47872f9"
+    }
+   ]
+  },
+  {
+   "id": "me-remove-confirm",
+   "status": "pass",
+   "state": "Guest with a profile, Remove profile tapped",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Frosted confirm dialog, Keep focused first, Remove in red; after Remove the page shows Create profile.",
+   "artifacts": [
+    {
+     "path": "daylight/me-light-m-05-remove-confirm.png",
+     "kind": "image",
+     "sha256": "fd82ecc293ec90d766163c3d903d13b6a11881465c2ca056f12cd4b54e0a1090"
+    }
+   ]
+  }
+ ],
+ "unresolved": [],
+ "notes": [
+  "No image-generation tool or Uizze references were available; the target was the written direction contract.",
+  "Not checked on a real iPhone: keyboard behaviour on iOS Safari for the profile text steps."
+ ]
+}

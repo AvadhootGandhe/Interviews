@@ -1,0 +1,139 @@
+/* Daylight: the bright world before the interview (welcome, profile, sign-in, start,
+   resume review, past interviews). The interview itself is the night stage.
+   Pages opt in with .daylight; cards opt in with .frost. Tokens live in tokens.css. */
+
+.daylight {
+  --text-2: var(--text-2-day, #636366); /* 5.2:1 on the sky wash (the default grey is 4.4:1 there) */
+  --text-3: var(--text-2-day, #636366);
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  min-height: 100dvh;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  background:
+    radial-gradient(60% 50% at 88% 92%, var(--sky-glow) 0%, transparent 70%),
+    radial-gradient(70% 55% at 8% 0%, var(--sky-top) 0%, transparent 72%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 58%, var(--sky-mid) 100%);
+}
+
+/* Frosted white surface: cards, grouped lists, top bars. */
+.frost {
+  background: var(--glass-day);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-day-border);
+  box-shadow: var(--shadow-float);
+  border-radius: var(--r-card);
+}
+
+/* Hero type. */
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+.display-xl {
+  font-size: var(--display-xl);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--text);
+}
+.lead-lg {
+  font-size: var(--lead-lg);
+  line-height: 1.45;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* The pastel voice ribbon behind a hero. Decorative; sized by its container. */
+.ribbon {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 220px;
+  pointer-events: none;
+  /* fade the ends, so the line never stops abruptly */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+/* Dusk: on Start the daylight dims to night, then the interview stage fades in. */
+.dusk {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--dusk);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms var(--ease); /* slow, so the light change never feels like a flash */
+}
+.dusk--on {
+  opacity: 1;
+  pointer-events: auto; /* no double start while the room gets ready */
+}
+.interview-root {
+  animation: arrive 900ms var(--ease) both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dusk {
+    transition-duration: 1ms;
+  }
+  .interview-root {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .frost {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .daylight {
+    --text-2: #3a3a3c;
+    --text-3: #3a3a3c;
+    background: var(--surface);
+  }
+  .frost {
+    background: var(--surface);
+    border-color: var(--text-2);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .ribbon {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .daylight {
+    --text-2-day: rgba(235, 235, 245, 0.68);
+  }
+}
+
+/* Dark + more contrast: keep secondary text light (the light-mode values would vanish). */
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root,
+  .daylight {
+    --text-2: rgba(235, 235, 245, 0.85);
+    --text-3: rgba(235, 235, 245, 0.75);
+    --separator: rgba(235, 235, 245, 0.45);
+  }
+}

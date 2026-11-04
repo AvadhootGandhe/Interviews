@@ -1,0 +1,241 @@
+/* Feedback: light page, four soft cards and a grouped list. */
+.report {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 10vh 24px 72px;
+}
+.report__status {
+  margin-top: 28px;
+  padding: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 36px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 24px 24px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card__name {
+  font-size: 1.1875rem;
+  letter-spacing: -0.005em;
+  font-weight: 600;
+}
+.state {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.state--ok {
+  color: var(--good);
+}
+.state--lack {
+  color: var(--warn-text);
+}
+.state--none {
+  color: var(--text-2);
+  font-weight: 400;
+}
+.card__hint {
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+}
+.card__reason {
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+.card--skeleton {
+  gap: 12px;
+}
+.skeleton--title {
+  width: 40%;
+  height: 18px;
+}
+.skeleton--line {
+  height: 14px;
+}
+.skeleton--short {
+  width: 65%;
+}
+
+.topics {
+  margin-top: 44px;
+}
+.section-title {
+  margin-bottom: 12px;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+.list li {
+  position: relative;
+  padding: 14px 16px;
+}
+.list li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 1px;
+  background: var(--separator);
+  transform: scaleY(0.5);
+}
+.report > .pill {
+  margin-top: 40px;
+}
+
+/* Interview path: a quiet tree of names in one card. Dots on hairlines, no judgement. */
+.path {
+  margin-top: 44px;
+}
+.journey {
+  --dot: 9px;
+  padding: 18px 24px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.journey__canvas {
+  position: relative;
+}
+.journey__lines {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: visible;
+}
+.journey__lines path {
+  fill: none;
+  stroke: var(--separator);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  animation: path-fade 360ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.journey__row {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  min-width: 0;
+  margin-left: calc(var(--dot) / -2);
+  animation: path-in 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.journey__row--root {
+  left: 0;
+  margin-left: 0;
+}
+.journey__you {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.journey__dot {
+  flex: none;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--text);
+}
+.journey__row--sub .journey__dot {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--text-2);
+}
+.journey__label {
+  overflow: hidden;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.journey__row--sub .journey__label {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.journey--loading {
+  display: grid;
+  gap: 18px;
+  padding-block: 24px;
+}
+.journey--loading .skeleton:nth-child(2) {
+  width: 55%;
+  margin-left: 28px;
+}
+.journey--loading .skeleton:nth-child(3) {
+  width: 40%;
+  margin-left: 56px;
+}
+@keyframes path-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes path-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey__row,
+  .journey__lines path {
+    animation: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .journey {
+    border: 1px solid #8e8e93;
+  }
+  .journey__lines path {
+    stroke-width: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .report {
+    padding-top: 8vh;
+  }
+  .journey {
+    padding: 14px 16px;
+  }
+}

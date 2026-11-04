@@ -1,0 +1,24 @@
+# Never upload these to Vercel: secrets, personal data, local data and tooling.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pdf
+by_company_profile_level_topic.json
+backend/sessions/
+backend/.venv/
+backend/tests/
+**/__pycache__/
+**/.pytest_cache/
+**/node_modules/
+frontend/dist/
+frontend/visual-evidence/
+.agents/
+.claude/
+docs/
+steps.md
+RESUME_MODE_HANDOFF.md
+skills-lock.json
+.DS_Store

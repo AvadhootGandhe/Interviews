@@ -1,0 +1,15 @@
+# Runtime packages, pinned to exact tested versions so a deploy never picks up an
+# unreviewed release. Upgrade on purpose: change a pin, run the tests, then deploy.
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+litellm==1.106.6
+pydantic==2.14.2
+pydantic-settings==2.16.2
+python-dotenv==1.2.4
+httpx==0.28.1
+pypdf==6.21.4
+python-multipart==0.0.33
+pymongo==4.19.0
+argon2-cffi==25.1.0
+dnspython==2.9.2  # mongodb+srv:// links (Atlas)
+certifi==2026.10.23  # TLS certificates for Atlas
