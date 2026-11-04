@@ -25,7 +25,7 @@
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/App.tsx",
-   "sha256": "19730d079e683b2c7240b493425a1d046b8bc3c2a780b2debca5d054db861d39"
+   "sha256": "be75f6c76dd0797db577b481fea60fdb62e56621be42c6718d4417860b666b67"
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/pages/Start.tsx",
@@ -37,15 +37,23 @@
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/pages/Profile.tsx",
-   "sha256": "5446b3c1c261c3486ae2fb6bc5e1bc2629fa54f2d1cfdaf5d96486359ff24c3b"
+   "sha256": "726cbe44ec08665e83bfe40f4a21e943cf8173c243047ef69c36b433bb519bea"
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/start.css",
-   "sha256": "1ea920d27f78bb88dc34f48c2c6021fcd8c23ed32e0af27d898863e107e579ec"
+   "sha256": "2de43b3d6b219a357dcb9e758aece798bbac51521d520fb780d8ffa808aebf8d"
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/profile.css",
-   "sha256": "e341b9e8219138509f3246df51addaa7fee31bb0d3b5a6c91d94c6a524481e45"
+   "sha256": "2544fed61926df7a19fc5af8ce1a66c7974c47cf03cdedce86fffc10ac9a2789"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/Me.tsx",
+   "sha256": "ace00e7442c4a2bc4fe15f2f025b3355550cedeb6f0081c7aff4f6ac0c15e698"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/me.css",
+   "sha256": "ae1e52a2a49931986008753feb75a301d7b5d148d51e2aa0ef5b05294c3d5662"
   }
  ],
  "comparison": "existing-system",
@@ -87,23 +95,11 @@
    "kind": "visual"
   },
   {
-   "id": "welcome-1440",
-   "kind": "visual"
-  },
-  {
    "id": "account-1024",
    "kind": "visual"
   },
   {
-   "id": "welcome-1024",
-   "kind": "visual"
-  },
-  {
    "id": "account-390",
-   "kind": "visual"
-  },
-  {
-   "id": "welcome-390",
    "kind": "visual"
   },
   {
@@ -140,6 +136,22 @@
   },
   {
    "id": "align-landing-1410-light",
+   "kind": "visual"
+  },
+  {
+   "id": "welcome-1410",
+   "kind": "visual"
+  },
+  {
+   "id": "welcome-390",
+   "kind": "visual"
+  },
+  {
+   "id": "me-1410",
+   "kind": "visual"
+  },
+  {
+   "id": "me-390",
    "kind": "visual"
   }
  ],
@@ -316,25 +328,6 @@
    ]
   },
   {
-   "id": "welcome-1440",
-   "status": "pass",
-   "state": "Profile welcome",
-   "environment": {
-    "kind": "browser",
-    "name": "Chrome (headless, puppeteer-core)",
-    "width": 1440,
-    "height": 900
-   },
-   "observed": "Grey lead line removed: eyebrow, title, actions.",
-   "artifacts": [
-    {
-     "path": "landing/welcome-1440.png",
-     "kind": "image",
-     "sha256": "56553681b00ca48af462efc4dadc99b9a6eb598969126a01e1576474bb45ff7a"
-    }
-   ]
-  },
-  {
    "id": "account-1024",
    "status": "pass",
    "state": "Create account (from Get started)",
@@ -350,25 +343,6 @@
      "path": "landing/account-1024.png",
      "kind": "image",
      "sha256": "8a39deafcf0346783171b94bd257189e3e781e17b012b24beef217f255ddbb4f"
-    }
-   ]
-  },
-  {
-   "id": "welcome-1024",
-   "status": "pass",
-   "state": "Profile welcome",
-   "environment": {
-    "kind": "browser",
-    "name": "Chrome (headless, puppeteer-core)",
-    "width": 1024,
-    "height": 768
-   },
-   "observed": "Grey lead line removed: eyebrow, title, actions.",
-   "artifacts": [
-    {
-     "path": "landing/welcome-1024.png",
-     "kind": "image",
-     "sha256": "3858b299757529c6f2b19d63129c39d6e2988b9c3cb70e7eb5acaf74b99d9c68"
     }
    ]
   },
@@ -392,25 +366,6 @@
    ]
   },
   {
-   "id": "welcome-390",
-   "status": "pass",
-   "state": "Profile welcome",
-   "environment": {
-    "kind": "browser",
-    "name": "Chrome (headless, puppeteer-core)",
-    "width": 390,
-    "height": 844
-   },
-   "observed": "Grey lead line removed: eyebrow, title, actions.",
-   "artifacts": [
-    {
-     "path": "landing/welcome-390.png",
-     "kind": "image",
-     "sha256": "df0d53762e05491768ff82e69cec6764a115d21794e6a68d209edd1ad12b9678"
-    }
-   ]
-  },
-  {
    "id": "align-start-1440-light",
    "status": "pass",
    "state": "Start, guest, behavioral, light",
@@ -420,12 +375,12 @@
     "width": 1440,
     "height": 900
    },
-   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
+   "observed": "Wave runs edge to edge through the card's vertical centre, 240px tall, behind the title and the frosted card (user request); title block ~36px above the card's centre; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1440-light.png",
      "kind": "image",
-     "sha256": "4c0507673caba3823c87c725cbb430b8f9875aecaa488808b195dab59059a2cc"
+     "sha256": "6d12556446ee1c9016dd226e43c9fec60c032184b2dff9953577c44115975f7b"
     }
    ]
   },
@@ -439,12 +394,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
+   "observed": "Wave runs edge to edge through the card's vertical centre, 240px tall, behind the title and the frosted card (user request); title block ~36px above the card's centre; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1410-light.png",
      "kind": "image",
-     "sha256": "7a58e12f68a46cb6a4a2ef7ac8691355a18b12acf5f2065702ce1e5f23087711"
+     "sha256": "4350bdbea55c071c073a4dcb3ab37be0e1681ff82bccfa6ec3e1b071bafa695d"
     }
    ]
   },
@@ -458,12 +413,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
+   "observed": "Wave runs edge to edge through the card's vertical centre, 240px tall, behind the title and the frosted card (user request); title block ~36px above the card's centre; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1410-dark.png",
      "kind": "image",
-     "sha256": "1af8e877cf744abc886fdcca20a4583e41f08f09e4363408a3bb6df2d166b158"
+     "sha256": "7378b57cb67510b3627fef3c7d7bc3d0ca162550a4463c42974e8cbd78a8500f"
     }
    ]
   },
@@ -477,12 +432,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
+   "observed": "Wave runs edge to edge through the card's vertical centre, 240px tall, behind the title and the frosted card (user request); title block ~36px above the card's centre; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1410-resume.png",
      "kind": "image",
-     "sha256": "d71283ccde5b5d49ce25aca040ec4b6316c40809443786a024685f9f34e5c076"
+     "sha256": "078876210eb50f5a4469da63eed4ecfa091c4b2d14d88bdfeedf8ae1fdaa3eac"
     }
    ]
   },
@@ -496,12 +451,12 @@
     "width": 1024,
     "height": 768
    },
-   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
+   "observed": "Wave runs edge to edge through the card's vertical centre, 240px tall, behind the title and the frosted card (user request); title block ~36px above the card's centre; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1024-light.png",
      "kind": "image",
-     "sha256": "84af536e6d8907714e0e5b818fce9978fa0788a0f987420e9aa1be6e5cbdc1b2"
+     "sha256": "906007c097e8c4ea246b6766921a9eb40d75cbe5845a10e916dcfe79f6800ae9"
     }
    ]
   },
@@ -515,12 +470,12 @@
     "width": 1024,
     "height": 768
    },
-   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
+   "observed": "Wave runs edge to edge through the card's vertical centre, 240px tall, behind the title and the frosted card (user request); title block ~36px above the card's centre; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1024-dark.png",
      "kind": "image",
-     "sha256": "24e175a9b1734e89a91a5441b7e8bc516aeb5b8f03ed4b00f45878bfcffcac6a"
+     "sha256": "81d4af759ca709a1c6831349a669bf26a0496a42f2a7cf841c15f566f584d08b"
     }
    ]
   },
@@ -534,12 +489,12 @@
     "width": 390,
     "height": 844
    },
-   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
+   "observed": "Wave runs edge to edge through the card's vertical centre, 240px tall, behind the title and the frosted card (user request); title block ~36px above the card's centre; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-390-light.png",
      "kind": "image",
-     "sha256": "187e680a28d1e32462f437d82895b20ae421057445a7f0c1ae627be46c42cdff"
+     "sha256": "aabcc6b1fd4c236f5bf09b2e5423f812604cc3a27471307a47db935831e90df1"
     }
    ]
   },
@@ -553,12 +508,12 @@
     "width": 390,
     "height": 844
    },
-   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
+   "observed": "Wave runs edge to edge through the card's vertical centre, 240px tall, behind the title and the frosted card (user request); title block ~36px above the card's centre; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-390-dark.png",
      "kind": "image",
-     "sha256": "ec4284132000c8cf4cd718ecabfd3cbe26bde1b87d584c9c572874652e969946"
+     "sha256": "73f4c377358ebca15cc4cef22e0fd8a33c4e7718a1b8d9eababc07c6329e9750"
     }
    ]
   },
@@ -577,7 +532,83 @@
     {
      "path": "landing/align-landing-1410-light.png",
      "kind": "image",
-     "sha256": "e6dfaae63898bf526618ffcb158b7821aa7a4f8155d0e28858ef780d2b0814e1"
+     "sha256": "cea747e3280da7d675b4d88304925486c26db94cd9bc419bec40042164ab29aa"
+    }
+   ]
+  },
+  {
+   "id": "welcome-1410",
+   "status": "pass",
+   "state": "Profile welcome",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1410,
+    "height": 795
+   },
+   "observed": "No 'Kept in this tab only.' line under the actions.",
+   "artifacts": [
+    {
+     "path": "landing/welcome-1410.png",
+     "kind": "image",
+     "sha256": "f642b78f1b2498e7a0cbb6e7b0af089413ffab6768595606086845098ae1a7eb"
+    }
+   ]
+  },
+  {
+   "id": "welcome-390",
+   "status": "pass",
+   "state": "Profile welcome, phone",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "No storage note.",
+   "artifacts": [
+    {
+     "path": "landing/welcome-390.png",
+     "kind": "image",
+     "sha256": "6f2d9ecfa953bee41dae8bee21ef780397f138486a181ee85f587b763f0bc8de"
+    }
+   ]
+  },
+  {
+   "id": "me-1410",
+   "status": "pass",
+   "state": "Me page, guest",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1410,
+    "height": 795
+   },
+   "observed": "No storage note under Your details.",
+   "artifacts": [
+    {
+     "path": "landing/me-1410.png",
+     "kind": "image",
+     "sha256": "47182291afbbe6a65b15d4884dd16c0c23918b07bce381dd6032db6a19a3d0ce"
+    }
+   ]
+  },
+  {
+   "id": "me-390",
+   "status": "pass",
+   "state": "Me page, guest, phone",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "No storage note.",
+   "artifacts": [
+    {
+     "path": "landing/me-390.png",
+     "kind": "image",
+     "sha256": "4d582ff1687cc53249d74bbd93752d5e3131b79fa685ca1d2961e5f3328fada0"
     }
    ]
   }

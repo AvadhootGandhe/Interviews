@@ -44,7 +44,6 @@ export default function Me({ profile, email, onBack, onEdit, onHistory, onSignOu
 
   const rows = profile?.kind ? reviewRows(profile) : [];
   const name = profile?.name;
-  const storedWhere = email ? "Saved to your account." : "Kept in this tab only.";
 
   return (
     <main className="daylight me-page">
@@ -89,7 +88,6 @@ export default function Me({ profile, email, onBack, onEdit, onHistory, onSignOu
               </button>
             )}
           </div>
-          <p className="me__foot">{storedWhere}</p>
         </section>
 
         {onHistory && (
@@ -135,7 +133,7 @@ export default function Me({ profile, email, onBack, onEdit, onHistory, onSignOu
       <ConfirmDialog
         open={confirmRemove}
         title="Remove your profile?"
-        message="Your answers in this tab are cleared."
+        message="Your answers will be cleared."
         cancelLabel="Keep"
         confirmLabel="Remove"
         onCancel={() => setConfirmRemove(false)}

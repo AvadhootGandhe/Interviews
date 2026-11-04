@@ -168,7 +168,6 @@ export default function App() {
           initial={current}
           onDone={(p) => decideProfile({ status: "done", profile: p })}
           onSkip={() => decideProfile(current ? { status: "done", profile: current } : { status: "skipped" })}
-          savedToAccount={user !== null}
         />
       );
     }

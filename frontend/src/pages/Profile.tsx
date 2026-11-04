@@ -15,7 +15,6 @@ type Props = {
   initial: ProfileData | null;
   onDone: (p: ProfileData) => void;
   onSkip: () => void;
-  savedToAccount?: boolean; // signed in: the profile is kept with the account, not just this tab
 };
 
 // Where the flow is: the welcome screen, a step (by id), or the review list.
@@ -53,7 +52,7 @@ function ChevronLeft() {
   );
 }
 
-export default function Profile({ initial, onDone, onSkip, savedToAccount = false }: Props) {
+export default function Profile({ initial, onDone, onSkip }: Props) {
   const [draft, setDraft] = useState<ProfileData>(initial ?? {});
   const [at, setAt] = useState<At>(initial?.kind ? { screen: "review" } : { screen: "welcome" });
   const [goingBack, setGoingBack] = useState(false); // slide direction for the next step
@@ -70,8 +69,6 @@ export default function Profile({ initial, onDone, onSkip, savedToAccount = fals
   // Before a kind is picked, count the full path so the progress doesn't read "2 of 2".
   const total = draft.kind ? steps.length : stepsFor({ ...draft, kind: "student" }).length;
   const atKey = at.screen === "step" ? at.step : at.screen;
-  // A privacy fact, shown where the profile is started and where it is committed.
-  const storedWhere = savedToAccount ? "Saved to your account." : "Kept in this tab only.";
 
   // Move focus to the new screen's title so screen readers and keyboards start at the top.
   useEffect(() => {
@@ -95,7 +92,6 @@ export default function Profile({ initial, onDone, onSkip, savedToAccount = fals
               Create profile
             </button>
             <button type="button" className="profile__skip" onClick={onSkip}>Skip for now</button>
-            <p className="profile__stored">{storedWhere}</p>
           </div>
         </div>
       </main>
@@ -131,7 +127,6 @@ export default function Profile({ initial, onDone, onSkip, savedToAccount = fals
                 </div>
               ))}
             </div>
-            <p className="profile__stored">{storedWhere}</p>
             <div className="profile__actions">
               <button type="button" className="pill pill--primary pill--block" onClick={() => onDone(draft)}>
                 Continue to interview

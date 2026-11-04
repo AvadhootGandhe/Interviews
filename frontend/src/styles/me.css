@@ -3,7 +3,7 @@
  *   .me-avatar(--sm/--lg)        initials on a soft accent tint
  *   .start-bar--avatar        the home bar: just the circle, top-right
  *   .me-page .me              column: .me__nav (.me__back), .me__header (.me__name, .me__sub),
- *                             .me__section (.me__heading, .me__list of .me__row buttons, .me__foot)
+ *                             .me__section (.me__heading, .me__list of .me__row buttons)
  */
 
 /* ---------- avatar ---------- */
@@ -178,11 +178,6 @@
 }
 .me__row--danger .me__row-title {
   color: var(--danger);
-}
-.me__foot {
-  padding: 0 16px;
-  font-size: 0.8125rem;
-  color: var(--text-2);
 }
 
 /* The confirm dialog on daylight pages (its own colours are set for the dark stage). */

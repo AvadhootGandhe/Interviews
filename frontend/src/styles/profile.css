@@ -12,7 +12,6 @@
  *     .profile__title       big question;  .profile__hint  optional short hint
  *     .profile__body        the controls
  *   .profile__actions       Continue pill, right under the content (stays above a phone keyboard)
- *   .profile__stored        one quiet line: where the profile is kept
  *   .profile__review        frosted list: .profile__review-row > .profile__review-text
  *                           (.profile__review-label, .profile__review-value) + .profile__review-edit
  * Components:
@@ -197,13 +196,6 @@
   align-items: center;
   gap: 10px;
   padding-top: 4px;
-}
-.profile__stored {
-  font-size: 0.8125rem;
-  line-height: 1.38;
-  letter-spacing: 0.01em;
-  color: var(--text-2);
-  text-align: center;
 }
 
 @keyframes profile-step-in {
@@ -496,9 +488,6 @@
 }
 .profile__review-edit:hover {
   background: var(--fill-strong);
-}
-.profile__review + .profile__stored {
-  margin-top: -14px;
 }
 
 /* ---------- small screens ---------- */
