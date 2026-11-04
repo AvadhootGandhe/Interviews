@@ -41,7 +41,7 @@
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/start.css",
-   "sha256": "17d135b4c1f1c3792d877e231bd475c5d838bb91e7b9aea6eecf6a33c4ea4fe6"
+   "sha256": "8e83d8d6006f66e9821ff9c3f2a1d749f3d8960b3fdd3a4ac67edaff7eb5b7be"
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/profile.css",
@@ -375,12 +375,12 @@
     "width": 1440,
     "height": 900
    },
-   "observed": "Title block centred on the left at the card's centre; wave under the text at its original size (220px, window's left edge to the end of the text column, matching the user's reference); row values share one right edge.",
+   "observed": "Title block centred in the left half and lifted ~48px above the card's centre; wave (220px) centred under it, about half the window wide, ending before the card; text + wave span roughly the card's height; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1440-light.png",
      "kind": "image",
-     "sha256": "76e3e19e47656fb3d29b8ccbdb1319bb5d631f70d23850d541267a077c1273a4"
+     "sha256": "d03433cf648f937976aeefdfb92c5b707a90c545f9eb1a054e748a6000e1b40d"
     }
    ]
   },
@@ -394,12 +394,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Title block centred on the left at the card's centre; wave under the text at its original size (220px, window's left edge to the end of the text column, matching the user's reference); row values share one right edge.",
+   "observed": "Title block centred in the left half and lifted ~48px above the card's centre; wave (220px) centred under it, about half the window wide, ending before the card; text + wave span roughly the card's height; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1410-light.png",
      "kind": "image",
-     "sha256": "f2f4dd81a5c76f2933d6612b139ac7729248a8a632dc2e87c513835ea9052c02"
+     "sha256": "a404a44c9e22f581ca13d2454e289d8ee523aadf2a5cb237483892b90f396652"
     }
    ]
   },
@@ -413,12 +413,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Title block centred on the left at the card's centre; wave under the text at its original size (220px, window's left edge to the end of the text column, matching the user's reference); row values share one right edge.",
+   "observed": "Title block centred in the left half and lifted ~48px above the card's centre; wave (220px) centred under it, about half the window wide, ending before the card; text + wave span roughly the card's height; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1410-dark.png",
      "kind": "image",
-     "sha256": "9a02340581bfabe57ebd5f0f9761ce93fe4e1a6c01f27cc729194e233f251ee4"
+     "sha256": "580fc2847621239f9a72c25dbffd2760f52e6ead68cd04ac55011288998b9769"
     }
    ]
   },
@@ -432,12 +432,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Title block centred on the left at the card's centre; wave under the text at its original size (220px, window's left edge to the end of the text column, matching the user's reference); row values share one right edge.",
+   "observed": "Title block centred in the left half and lifted ~48px above the card's centre; wave (220px) centred under it, about half the window wide, ending before the card; text + wave span roughly the card's height; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1410-resume.png",
      "kind": "image",
-     "sha256": "35ec3ac3a5771def354e209e4e2778d787f3ed41b60a8979fe1286e5c2aa74b8"
+     "sha256": "a9509d60504595818718ab397addfbdd94c7970faf795a8d1acd8df1c1dd628b"
     }
    ]
   },
@@ -451,12 +451,12 @@
     "width": 1024,
     "height": 768
    },
-   "observed": "Title block centred on the left at the card's centre; wave under the text at its original size (220px, window's left edge to the end of the text column, matching the user's reference); row values share one right edge.",
+   "observed": "Title block centred in the left half and lifted ~48px above the card's centre; wave (220px) centred under it, about half the window wide, ending before the card; text + wave span roughly the card's height; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1024-light.png",
      "kind": "image",
-     "sha256": "3e7bbcc3b5bb7aca24537cfbf1f97ba6f4e2c581be12c56dda692c31036ede98"
+     "sha256": "1b213d356e0594d558257f536ee7c643d9c3a7ae8da59c8c2ae5f72bd50210be"
     }
    ]
   },
@@ -470,12 +470,12 @@
     "width": 1024,
     "height": 768
    },
-   "observed": "Title block centred on the left at the card's centre; wave under the text at its original size (220px, window's left edge to the end of the text column, matching the user's reference); row values share one right edge.",
+   "observed": "Title block centred in the left half and lifted ~48px above the card's centre; wave (220px) centred under it, about half the window wide, ending before the card; text + wave span roughly the card's height; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-1024-dark.png",
      "kind": "image",
-     "sha256": "d4fe76d736b0613da97d11db33b62bdb7b9a20a91299ed3ab5aa0404b54b85f6"
+     "sha256": "e60a990d979d658bbb1372e5bf471d8f3997fd3cb52a7cb6330efcd3211fa20a"
     }
    ]
   },
@@ -489,12 +489,12 @@
     "width": 390,
     "height": 844
    },
-   "observed": "Title block centred on the left at the card's centre; wave under the text at its original size (220px, window's left edge to the end of the text column, matching the user's reference); row values share one right edge.",
+   "observed": "Title block centred in the left half and lifted ~48px above the card's centre; wave (220px) centred under it, about half the window wide, ending before the card; text + wave span roughly the card's height; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-390-light.png",
      "kind": "image",
-     "sha256": "e17b1adb25a2f3f8fb405092f34d97b104d826c8ab73c416c83a71449cf40036"
+     "sha256": "c2bfa143347fd89f4d94aac7035309f1c7fb177358d4940abc6c2bf99a4669af"
     }
    ]
   },
@@ -508,12 +508,12 @@
     "width": 390,
     "height": 844
    },
-   "observed": "Title block centred on the left at the card's centre; wave under the text at its original size (220px, window's left edge to the end of the text column, matching the user's reference); row values share one right edge.",
+   "observed": "Title block centred in the left half and lifted ~48px above the card's centre; wave (220px) centred under it, about half the window wide, ending before the card; text + wave span roughly the card's height; row values share one right edge.",
    "artifacts": [
     {
      "path": "landing/align-start-390-dark.png",
      "kind": "image",
-     "sha256": "d79151f9b69126cf164858b214564c4ff1b5bded2635dc9d21dbbc59458c0b7c"
+     "sha256": "5d48f0a400e001cd8ec0bc40337ee098403611d6fc4db8e1ef58a9f922062f95"
     }
    ]
   },
@@ -532,7 +532,7 @@
     {
      "path": "landing/align-landing-1410-light.png",
      "kind": "image",
-     "sha256": "eab297c49f67d45f01b9f876e1721e7f70eab024c49e156cda6d780465d7caed"
+     "sha256": "3357496b6e93fc15879a3e34790c01e223ef0d5d0d9f04e8b7fae7fc103f26b0"
     }
    ]
   },

@@ -102,8 +102,13 @@
     max-width: 1208px;
     padding: var(--pad-top, 2vh) 24px var(--pad-bottom, 20vh); /* more room below: the pair sits at the optical centre */
   }
+  /* the title block sits in the middle of the left half, a little above the card's centre */
   .start-hero {
-    gap: 20px; /* the title block is centred on the card: left centre and right centre */
+    justify-self: center;
+    width: max-content;
+    max-width: 100%;
+    gap: 20px;
+    margin-bottom: 96px; /* lifts it ~48px */
   }
   /* out of the flow, so the title block alone is centred on the card;
      it runs edge to edge, softly behind the frosted card */
@@ -112,10 +117,11 @@
   .start-hero__ribbon {
     position: absolute;
     top: 100%;
-    left: calc(-24px - max(0px, (100vw - 1208px) / 2)); /* from the window's left edge to the end of the text column */
-    width: calc(100% + 24px + max(0px, (100vw - 1208px) / 2));
+    left: 50%; /* centred under the text, about the left half of the window wide */
+    width: min(760px, 52vw);
     height: 220px;
     margin: 12px 0 0;
+    transform: translateX(-50%);
   }
   .start-card {
     padding: 28px;
