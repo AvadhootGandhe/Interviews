@@ -87,7 +87,7 @@
   .landing {
     gap: 56px;
     max-width: 1208px;
-    padding: 8vh 24px 16vh; /* optical centre: a little above the middle */
+    padding: 11vh 24px 13vh; /* just above the middle */
   }
   .landing-hero {
     gap: 20px;
@@ -118,8 +118,8 @@
 @media (min-width: 1024px) and (max-height: 820px) {
   .landing {
     gap: 40px;
-    padding-top: 5vh;
-    padding-bottom: 12vh;
+    padding-top: 8vh;
+    padding-bottom: 9vh;
   }
   .landing-hero__ribbon {
     height: 150px;

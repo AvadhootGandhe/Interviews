@@ -9,7 +9,7 @@
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/landing.css",
-   "sha256": "c99e3de42df88863b7ef7ddb832df6edc12b6930b5a3be7a3f85aaae03be6046"
+   "sha256": "6e4ebbd4dfcc54c1b37bf8e3b798962f2d812488609294f4a502ab70f059dcd6"
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/daylight.css",
@@ -41,7 +41,7 @@
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/start.css",
-   "sha256": "cfa6063a01dee75c2bcf7b0222cd2fb3405e08e22911abedd23a80fd69998741"
+   "sha256": "1ea920d27f78bb88dc34f48c2c6021fcd8c23ed32e0af27d898863e107e579ec"
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/profile.css",
@@ -159,7 +159,7 @@
     {
      "path": "landing/landing-1440-light.png",
      "kind": "image",
-     "sha256": "1a219e9fc2ba37c30568afeedb1670a45a281aecd4383abd5581670d6652bf1e"
+     "sha256": "72b67c0a76b86c310bd36455bef71a29d757902cb2a9f10b982c8f3d590e89f5"
     }
    ]
   },
@@ -197,7 +197,7 @@
     {
      "path": "landing/landing-1024-light.png",
      "kind": "image",
-     "sha256": "f49e132e45c511c8506dd57eda7d84c26740d5f39323f19d14b6b1d0a8e6b7b2"
+     "sha256": "9b0c8fa315e0bc3781cf3eb650be90681d98ceededc1c4582be3aeefb347c786"
     }
    ]
   },
@@ -235,7 +235,7 @@
     {
      "path": "landing/landing-390-light.png",
      "kind": "image",
-     "sha256": "85ce54e8a104cc80bd1df6b1eba1352502b529b045959d3270d26f5c6279c366"
+     "sha256": "266330a4dacc3205dddd4e81f4177e85b0dabc93cb7adb6170ec0e588f7784e0"
     }
    ]
   },
@@ -420,12 +420,12 @@
     "width": 1440,
     "height": 900
    },
-   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button. The pair sits at the optical centre (about 45-47% of the window height); the Resume card stays at least 32px under the profile circle.",
+   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
    "artifacts": [
     {
      "path": "landing/align-start-1440-light.png",
      "kind": "image",
-     "sha256": "6e4d1cdba6a64aa25f71c4aab71f086e39a36cafda1b1ce7f0e1c45ac5276dff"
+     "sha256": "4c0507673caba3823c87c725cbb430b8f9875aecaa488808b195dab59059a2cc"
     }
    ]
   },
@@ -439,12 +439,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button. The pair sits at the optical centre (about 45-47% of the window height); the Resume card stays at least 32px under the profile circle.",
+   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
    "artifacts": [
     {
      "path": "landing/align-start-1410-light.png",
      "kind": "image",
-     "sha256": "ae014f9cccbbe1705f80781e7e31d49aefc9249ddbf79e76dd866deb95759447"
+     "sha256": "7a58e12f68a46cb6a4a2ef7ac8691355a18b12acf5f2065702ce1e5f23087711"
     }
    ]
   },
@@ -458,12 +458,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button. The pair sits at the optical centre (about 45-47% of the window height); the Resume card stays at least 32px under the profile circle.",
+   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
    "artifacts": [
     {
      "path": "landing/align-start-1410-dark.png",
      "kind": "image",
-     "sha256": "6bd6e2f56c5c6819a667361d0ffbad96273c4bc1d422595e30734b00ef826fd3"
+     "sha256": "1af8e877cf744abc886fdcca20a4583e41f08f09e4363408a3bb6df2d166b158"
     }
    ]
   },
@@ -477,12 +477,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button. The pair sits at the optical centre (about 45-47% of the window height); the Resume card stays at least 32px under the profile circle.",
+   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
    "artifacts": [
     {
      "path": "landing/align-start-1410-resume.png",
      "kind": "image",
-     "sha256": "89841296d2e0387353a7c4135e0ea9166bb368392b690e80536e6536bfd07d4d"
+     "sha256": "d71283ccde5b5d49ce25aca040ec4b6316c40809443786a024685f9f34e5c076"
     }
    ]
   },
@@ -496,12 +496,12 @@
     "width": 1024,
     "height": 768
    },
-   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button. The pair sits at the optical centre (about 45-47% of the window height); the Resume card stays at least 32px under the profile circle.",
+   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
    "artifacts": [
     {
      "path": "landing/align-start-1024-light.png",
      "kind": "image",
-     "sha256": "8a58c3ce640336da03325aae6064ffcb2a5c51c17cb3e3c2cee01559f88f21c6"
+     "sha256": "84af536e6d8907714e0e5b818fce9978fa0788a0f987420e9aa1be6e5cbdc1b2"
     }
    ]
   },
@@ -515,12 +515,12 @@
     "width": 1024,
     "height": 768
    },
-   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button. The pair sits at the optical centre (about 45-47% of the window height); the Resume card stays at least 32px under the profile circle.",
+   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
    "artifacts": [
     {
      "path": "landing/align-start-1024-dark.png",
      "kind": "image",
-     "sha256": "a4af6372745274749e01a9d1c89555353f8d0321d08084a5f8ac62c89ec8508c"
+     "sha256": "24e175a9b1734e89a91a5441b7e8bc516aeb5b8f03ed4b00f45878bfcffcac6a"
     }
    ]
   },
@@ -534,12 +534,12 @@
     "width": 390,
     "height": 844
    },
-   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button. The pair sits at the optical centre (about 45-47% of the window height); the Resume card stays at least 32px under the profile circle.",
+   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
    "artifacts": [
     {
      "path": "landing/align-start-390-light.png",
      "kind": "image",
-     "sha256": "402b6155938db1e91f01833e489679ba23fcde8511560fd68a0a672eda7b7040"
+     "sha256": "187e680a28d1e32462f437d82895b20ae421057445a7f0c1ae627be46c42cdff"
     }
    ]
   },
@@ -553,12 +553,12 @@
     "width": 390,
     "height": 844
    },
-   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button. The pair sits at the optical centre (about 45-47% of the window height); the Resume card stays at least 32px under the profile circle.",
+   "observed": "Title block sits ~36px above the card's centre (user request); card at the optical centre; ribbon edge to edge behind the card; row values share one right edge; Resume card clear of the profile circle.",
    "artifacts": [
     {
      "path": "landing/align-start-390-dark.png",
      "kind": "image",
-     "sha256": "d79151f9b69126cf164858b214564c4ff1b5bded2635dc9d21dbbc59458c0b7c"
+     "sha256": "ec4284132000c8cf4cd718ecabfd3cbe26bde1b87d584c9c572874652e969946"
     }
    ]
   },
@@ -572,12 +572,12 @@
     "width": 1410,
     "height": 795
    },
-   "observed": "Unchanged layout; lines up in the short window.",
+   "observed": "Hero and cards lowered slightly (user request), centred just above the middle; cards in the first view.",
    "artifacts": [
     {
      "path": "landing/align-landing-1410-light.png",
      "kind": "image",
-     "sha256": "d1d2fa3fa4c22f59ff28e3d1af5625470da1b61048059d54d2a795a0ebf0f72b"
+     "sha256": "e6dfaae63898bf526618ffcb158b7821aa7a4f8155d0e28858ef780d2b0814e1"
     }
    ]
   }
