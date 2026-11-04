@@ -139,9 +139,6 @@ export default function Start({
         <header className="start-hero">
           <p className="eyebrow">Practice out loud</p>
           <h1 className="display-xl start-hero__title">Your next interview, rehearsed.</h1>
-          <p className="lead-lg start-hero__lead">
-            {mode === "resume" ? "30 minutes on your resume, then feedback." : "30 minutes of behavioral questions, then feedback."}
-          </p>
           <Ribbon className="start-hero__ribbon" />
         </header>
 
@@ -155,8 +152,7 @@ export default function Start({
             <p className="footnote">
               <button type="button" className="link" onClick={onEditProfile}>
                 Add a profile
-              </button>{" "}
-              to tailor questions.
+              </button>
             </p>
           )}
 
@@ -237,7 +233,6 @@ export default function Start({
                 initialName={upload?.fileName}
                 initialCount={upload?.data.resume.items.length}
               />
-              <p className="footnote">Contact details are removed. Never saved.</p>
             </>
           ) : (
             voiceAvailable && (
@@ -248,7 +243,6 @@ export default function Start({
                     <Switch id="voice" checked={useVoice} onChange={setUseVoice} label="Voice interview" />
                   </div>
                 </div>
-                {useVoice && <p className="footnote">Your browser will ask for the microphone.</p>}
               </>
             )
           )}

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Load the `ai-interview-project` skill before changing, running or testing anything.** It is the full project guide (product rules, architecture map, design system, lessons learned). This file is the short version. Where `README.md` disagrees with the skill, trust the skill.
 
-Skills live in `.agents/skills/` (symlinked into `.claude/skills/`): `ai-interview-project` (this project), `ui-taste` and `ios-design` (any UI work), `codebase-design` (module and seam design). The user's standing request: split any task with more than one part across parallel subagents with disjoint files (the skill's "How to work here" has the brief format). This folder is not a git repo, so there is no diff or history to lean on.
+Skills live in `.agents/skills/` (symlinked into `.claude/skills/`): `ai-interview-project` (this project), `ui-taste` and `ios-design` (any UI work), `codebase-design` (module and seam design). The user's standing request: split any task with more than one part across parallel subagents with disjoint files (the skill's "How to work here" has the brief format). Git: `main` is the app without the landing page, `landing-page` adds it.
 
 ## What this is
 

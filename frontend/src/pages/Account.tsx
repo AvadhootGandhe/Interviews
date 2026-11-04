@@ -192,7 +192,6 @@ export default function Account({ onSignedIn, onGuest, initialMode = "login" }: 
           <button type="button" className="link" onClick={onGuest}>
             Continue as guest
           </button>
-          <p className="footnote">Guests keep nothing after this tab closes.</p>
         </div>
       </div>
     </main>

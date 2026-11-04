@@ -1,5 +1,5 @@
 /* Landing: the first daylight screen. Same world as Start: hero type, the pastel ribbon, frosted cards.
- *   .landing-page  .landing  .landing-hero(__title/__lead/__actions/__signin/__ribbon)
+ *   .landing-page  .landing  .landing-hero(__title/__actions/__signin/__ribbon)
  *   .landing-cards  .landing-card(__icon/__title/__line) */
 .landing-page {
   display: flex;
@@ -27,9 +27,6 @@
 }
 .landing-hero__title {
   max-width: 13ch;
-}
-.landing-hero__lead {
-  max-width: 34ch;
 }
 .landing-hero__actions {
   display: flex;

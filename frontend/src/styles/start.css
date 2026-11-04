@@ -1,6 +1,6 @@
 /* Start + resume review: the daylight home. Hero on the left, frosted setup card on the right
    (≥1024); one centred column below that. .group/.row are shared with Profile: frosted grouped rows.
- *   .start-page  .start-bar(--avatar, in me.css)  .start--split  .start-hero(__title/__lead/__ribbon)  .start-card
+ *   .start-page  .start-bar(--avatar, in me.css)  .start--split  .start-hero(__title/__ribbon)  .start-card
  *   .review-page .review(__hero/__section/__heading/__controls/__count/__back)  .pick */
 .page {
   min-height: 100%;
@@ -61,9 +61,6 @@
 }
 .start-hero__title {
   max-width: 12ch;
-}
-.start-hero__lead {
-  max-width: 34ch;
 }
 .start-hero__ribbon {
   position: relative; /* in flow under the lead, bleeding past the column */

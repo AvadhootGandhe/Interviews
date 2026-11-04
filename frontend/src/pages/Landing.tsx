@@ -20,7 +20,6 @@ export default function Landing({ onStart, onSignIn }: Props) {
         <header className="landing-hero">
           <p className="eyebrow">Practice out loud</p>
           <h1 className="display-xl landing-hero__title">Interview practice that talks back.</h1>
-          <p className="lead-lg landing-hero__lead">30 minutes with Alex, by voice or text, then feedback.</p>
           <div className="landing-hero__actions">
             <button type="button" className="pill pill--primary pill--large" onClick={onStart}>
               Get started

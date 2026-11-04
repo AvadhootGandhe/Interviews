@@ -85,7 +85,6 @@ export default function Profile({ initial, onDone, onSkip, savedToAccount = fals
           <header className="profile__hero">
             <p className="eyebrow">About a minute</p>
             <h1 className="display-xl profile__hero-title" ref={titleRef} tabIndex={-1}>Tell us about you</h1>
-            <p className="lead-lg profile__hero-lead">So Alex asks questions that fit you.</p>
           </header>
           <div className="profile__wave" aria-hidden="true">
             <Ribbon className="profile__ribbon" />
