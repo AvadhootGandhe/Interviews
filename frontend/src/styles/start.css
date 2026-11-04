@@ -112,10 +112,10 @@
   .start-hero__ribbon {
     position: absolute;
     top: 100%;
-    left: -48px; /* a little past the text on both sides; the faded ends keep it soft */
-    width: calc(100% + 120px);
-    height: 210px;
-    margin: 0;
+    left: calc(-24px - max(0px, (100vw - 1208px) / 2)); /* from the window's left edge to the end of the text column */
+    width: calc(100% + 24px + max(0px, (100vw - 1208px) / 2));
+    height: 220px;
+    margin: 12px 0 0;
   }
   .start-card {
     padding: 28px;
