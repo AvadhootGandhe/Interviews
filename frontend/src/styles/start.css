@@ -100,7 +100,7 @@
     align-items: center;
     gap: clamp(48px, 6vw, 112px);
     max-width: 1208px;
-    padding: 4vh 24px 8vh;
+    padding: 2vh 24px 20vh; /* more room below: the pair sits at the optical centre, a little above the middle */
   }
   .start-hero {
     gap: 20px;
@@ -548,5 +548,12 @@
     box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+/* short laptop windows: lift a little less, so the taller Resume card stays clear of the profile circle */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .start--split {
+    padding-bottom: 16vh;
   }
 }
