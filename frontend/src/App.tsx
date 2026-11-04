@@ -1,11 +1,13 @@
-// The app's screens: (Account) → (Profile) → Start → (ResumeReview) → Interview → Report,
+// The app's screens: (Landing, first visit in a tab) → (Account) → (Profile) → Start → (ResumeReview) → Interview → Report,
 // plus Past interviews for signed-in users. Guests keep the profile in this tab; signed-in users on the server.
 import { useCallback, useEffect, useState } from "react";
 import { api, type ApiError, type SavedInterview, type User } from "./api";
-import { loadGuest, saveGuest } from "./auth/auth";
+import { loadGuest, saveGuest, type AuthMode } from "./auth/auth";
+import { loadLanded, saveLanded } from "./landing/landing";
 import Account from "./pages/Account";
 import History from "./pages/History";
 import Interview from "./pages/Interview";
+import Landing from "./pages/Landing";
 import Me from "./pages/Me";
 import Profile from "./pages/Profile";
 import Report from "./pages/Report";
@@ -27,6 +29,8 @@ export default function App() {
   const [boot, setBoot] = useState<Boot>({ state: "loading" });
   const [user, setUser] = useState<User | null>(null);
   const [guest, setGuest] = useState(loadGuest); // chose "Continue as guest" in this tab
+  const [landed, setLanded] = useState(loadLanded); // moved past the landing page in this tab
+  const [accountMode, setAccountMode] = useState<AuthMode>("login");
   const [profileLoading, setProfileLoading] = useState(false); // signed in: fetching the saved profile
   const [notice, setNotice] = useState<string | null>(null);
   const [screen, setScreen] = useState<"start" | "me" | "history">("start");
@@ -127,7 +131,17 @@ export default function App() {
         </main>
       );
     }
-    if (boot.accounts && !user && !guest) return <Account onSignedIn={signedIn} onGuest={continueAsGuest} />;
+    if (!user && !landed) {
+      const leave = (mode: AuthMode) => {
+        saveLanded();
+        setLanded(true);
+        setAccountMode(mode);
+      };
+      return <Landing onStart={() => leave("signup")} onSignIn={boot.accounts ? () => leave("login") : undefined} />;
+    }
+    if (boot.accounts && !user && !guest) {
+      return <Account initialMode={accountMode} onSignedIn={signedIn} onGuest={continueAsGuest} />;
+    }
     if (review) {
       return (
         <ResumeReview

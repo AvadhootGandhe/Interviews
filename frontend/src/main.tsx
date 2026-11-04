@@ -11,6 +11,7 @@ import "./styles/report.css";
 import "./styles/account.css";
 import "./styles/history.css";
 import "./styles/me.css";
+import "./styles/landing.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

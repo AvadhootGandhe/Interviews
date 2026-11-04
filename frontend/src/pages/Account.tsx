@@ -8,7 +8,7 @@ import Ribbon from "../components/Ribbon";
 import Segmented from "../components/Segmented";
 import { PASSWORD_MIN, hasErrors, normalizeEmail, validateCredentials, type AuthMode } from "../auth/auth";
 
-type Props = { onSignedIn: (user: User) => void; onGuest: () => void };
+type Props = { onSignedIn: (user: User) => void; onGuest: () => void; initialMode?: AuthMode };
 
 const MODES = [
   { value: "login" as const, label: "Sign in" },
@@ -17,8 +17,8 @@ const MODES = [
 
 const NO_ERRORS = { email: null, password: null, confirm: null };
 
-export default function Account({ onSignedIn, onGuest }: Props) {
-  const [mode, setMode] = useState<AuthMode>("login");
+export default function Account({ onSignedIn, onGuest, initialMode = "login" }: Props) {
+  const [mode, setMode] = useState<AuthMode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState(""); // creating an account: the password typed again

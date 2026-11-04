@@ -1,0 +1,225 @@
+{
+ "schemaVersion": "uizze.visual-evidence.v1",
+ "scope": "New landing page (first daylight screen in a tab) in the existing daylight system",
+ "platform": "web",
+ "sources": [
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/Landing.tsx",
+   "sha256": "dd43256fda3e218ac52fed55a609857c2d2f9f1eadd0973fbdee7885d2607c58"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/landing.css",
+   "sha256": "7889a8bba0dfdfa40e89b5829289dc42b3dce41fa8b15e9e93e905ac09272994"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/daylight.css",
+   "sha256": "42331964f6fa75c49372b23da37b1d9a59c79b1f3eb01c12d7533d2106025937"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/tokens.css",
+   "sha256": "2902e881daf44ac033d9e155d5775abfddd5d553c2d04eee9da842547992dcd8"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/components/Ribbon.tsx",
+   "sha256": "e226d483fff72c65be3ecf9b760fc23f95278798c2861edf8184c3fdc15338bf"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/App.tsx",
+   "sha256": "19730d079e683b2c7240b493425a1d046b8bc3c2a780b2debca5d054db861d39"
+  }
+ ],
+ "comparison": "existing-system",
+ "requiredChecks": [
+  {
+   "id": "landing-desktop",
+   "kind": "visual"
+  },
+  {
+   "id": "landing-desktop-dark",
+   "kind": "visual"
+  },
+  {
+   "id": "landing-tablet",
+   "kind": "visual"
+  },
+  {
+   "id": "landing-tablet-dark",
+   "kind": "visual"
+  },
+  {
+   "id": "landing-mobile",
+   "kind": "visual"
+  },
+  {
+   "id": "landing-mobile-dark",
+   "kind": "visual"
+  },
+  {
+   "id": "landing-contrast",
+   "kind": "visual"
+  },
+  {
+   "id": "landing-signin-flow",
+   "kind": "visual"
+  }
+ ],
+ "checks": [
+  {
+   "id": "landing-desktop",
+   "status": "pass",
+   "state": "Landing, fresh tab, light",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Hero on the left like Start: eyebrow, display title, one lead line, Get started pill + Sign in link; ribbon edge to edge; three frosted cards in a row; no horizontal overflow.",
+   "artifacts": [
+    {
+     "path": "landing/landing-1440-light.png",
+     "kind": "image",
+     "sha256": "569996be106a875ad1f853d01e752268b567246458f427fc898a252617fb960d"
+    }
+   ]
+  },
+  {
+   "id": "landing-desktop-dark",
+   "status": "pass",
+   "state": "Landing, fresh tab, dark appearance",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Twilight wash, dark frost cards, softer accent, dimmed ribbon; text readable.",
+   "artifacts": [
+    {
+     "path": "landing/landing-1440-dark.png",
+     "kind": "image",
+     "sha256": "2ebf66c038c35ac56ab74bb62d288fba817e4229bf744156f1dac353f75a08d4"
+    }
+   ]
+  },
+  {
+   "id": "landing-tablet",
+   "status": "pass",
+   "state": "Landing, fresh tab, light, 1024x768",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1024,
+    "height": 768
+   },
+   "observed": "Short-window rule keeps all three cards in the first view; card titles line up when a line wraps.",
+   "artifacts": [
+    {
+     "path": "landing/landing-1024-light.png",
+     "kind": "image",
+     "sha256": "409e06da40310d3dd626d4cac2be494dc9f8ed4ebe3b9343356a99f987d95b9c"
+    }
+   ]
+  },
+  {
+   "id": "landing-tablet-dark",
+   "status": "pass",
+   "state": "Landing, dark, 1024x768",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1024,
+    "height": 768
+   },
+   "observed": "Same layout in dark appearance.",
+   "artifacts": [
+    {
+     "path": "landing/landing-1024-dark.png",
+     "kind": "image",
+     "sha256": "14f7613610840757eb5b57213dadc89e7abd6f31b917905da9f05455e060a14b"
+    }
+   ]
+  },
+  {
+   "id": "landing-mobile",
+   "status": "pass",
+   "state": "Landing, fresh tab, light, 390x844",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "One column; cards stack with the icon on the left; Get started and Sign in on one line; no overflow.",
+   "artifacts": [
+    {
+     "path": "landing/landing-390-light.png",
+     "kind": "image",
+     "sha256": "05eaad908a1d6ae386d2b8de0cd72db6e134b855c62bf124e9dc8c7dd2ca7ecb"
+    }
+   ]
+  },
+  {
+   "id": "landing-mobile-dark",
+   "status": "pass",
+   "state": "Landing, dark, 390x844",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Same in dark appearance.",
+   "artifacts": [
+    {
+     "path": "landing/landing-390-dark.png",
+     "kind": "image",
+     "sha256": "cab84405024800785eea341756b67fff7e9ade6f2e4a193a83a3366598eece46"
+    }
+   ]
+  },
+  {
+   "id": "landing-contrast",
+   "status": "pass",
+   "state": "Landing, prefers-contrast: more",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Wash and ribbon removed, solid card borders, darker grey text.",
+   "artifacts": [
+    {
+     "path": "landing/landing-1440-contrast.png",
+     "kind": "image",
+     "sha256": "0db4b08e7f43a27301250546fc4b1498d0a743aae6ac9316730f53191f7efa7d"
+    }
+   ]
+  },
+  {
+   "id": "landing-signin-flow",
+   "status": "pass",
+   "state": "Tapped Sign in on 390x844",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Opens the account card on the Sign in tab ('Welcome back'). Get started opens 'Create your account'; after a reload the landing page does not return.",
+   "artifacts": [
+    {
+     "path": "landing/landing-390-signin-next.png",
+     "kind": "image",
+     "sha256": "7fbf7bc156f480dcf245385b3c62399a6a66d927afa5cf71feefb46b0a68b7e9"
+    }
+   ]
+  }
+ ],
+ "unresolved": [],
+ "notes": [
+  "No image-generation tool or Uizze references were available; the target was the existing Start page (daylight/start-1440-guest-behavioral.png) and its conventions.",
+  "Not checked on a real iPhone."
+ ]
+}
