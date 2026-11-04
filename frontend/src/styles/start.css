@@ -103,26 +103,19 @@
     padding: var(--pad-top, 2vh) 24px var(--pad-bottom, 20vh); /* more room below: the pair sits at the optical centre */
   }
   .start-hero {
-    position: static; /* the ribbon is placed against the whole split, not the hero */
-    gap: 20px;
-    margin-bottom: 72px; /* lifts the title block ~36px above the card's centre */
+    gap: 20px; /* the title block is centred on the card: left centre and right centre */
   }
   /* out of the flow, so the title block alone is centred on the card;
      it runs edge to edge, softly behind the frosted card */
-  .start--split {
-    position: relative;
-    --pad-top: 2vh;
-    --pad-bottom: 20vh;
-  }
-  /* the wave runs edge to edge through the middle of the layout (the card's centre), softly behind everything */
+  /* the wave sits just under the title, only as wide as the text column;
+     out of the flow, so it doesn't move the title off the card's centre */
   .start-hero__ribbon {
     position: absolute;
-    top: calc(50% + (var(--pad-top) - var(--pad-bottom)) / 2);
-    left: calc(-1 * max(0px, (100vw - 1208px) / 2));
-    width: 100vw;
-    height: 240px;
-    margin: 0;
-    transform: translateY(-50%);
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    margin: 4px 0 0;
   }
   .start-card {
     padding: 28px;
