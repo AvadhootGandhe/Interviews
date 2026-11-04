@@ -29,7 +29,7 @@
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/pages/Start.tsx",
-   "sha256": "c7fef541718b162c4608596667b0c63d7c67976b5148bedeb2c29a658c102d75"
+   "sha256": "2ce079a4d65b8900bdaa80f8a9961d74a1ea662007f93ff99001f5a389663c22"
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/pages/Account.tsx",
@@ -41,7 +41,7 @@
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/start.css",
-   "sha256": "0bbb19616b6863b7936dcfe6d9f1ad64399ad5a86308c99d68ed4d084ef18094"
+   "sha256": "beaecc733dbff42412c387281ee5a88906c3619da552c7aad5f5dd29e9240f33"
   },
   {
    "path": "/Users/avadhoot/Interview/frontend/src/styles/profile.css",
@@ -83,19 +83,11 @@
    "kind": "visual"
   },
   {
-   "id": "start-1440",
-   "kind": "visual"
-  },
-  {
    "id": "account-1440",
    "kind": "visual"
   },
   {
    "id": "welcome-1440",
-   "kind": "visual"
-  },
-  {
-   "id": "start-1024",
    "kind": "visual"
   },
   {
@@ -107,15 +99,47 @@
    "kind": "visual"
   },
   {
-   "id": "start-390",
-   "kind": "visual"
-  },
-  {
    "id": "account-390",
    "kind": "visual"
   },
   {
    "id": "welcome-390",
+   "kind": "visual"
+  },
+  {
+   "id": "align-start-1440-light",
+   "kind": "visual"
+  },
+  {
+   "id": "align-start-1410-light",
+   "kind": "visual"
+  },
+  {
+   "id": "align-start-1410-dark",
+   "kind": "visual"
+  },
+  {
+   "id": "align-start-1410-resume",
+   "kind": "visual"
+  },
+  {
+   "id": "align-start-1024-light",
+   "kind": "visual"
+  },
+  {
+   "id": "align-start-1024-dark",
+   "kind": "visual"
+  },
+  {
+   "id": "align-start-390-light",
+   "kind": "visual"
+  },
+  {
+   "id": "align-start-390-dark",
+   "kind": "visual"
+  },
+  {
+   "id": "align-landing-1410-light",
    "kind": "visual"
   }
  ],
@@ -273,25 +297,6 @@
    ]
   },
   {
-   "id": "start-1440",
-   "status": "pass",
-   "state": "Start, guest, no profile",
-   "environment": {
-    "kind": "browser",
-    "name": "Chrome (headless, puppeteer-core)",
-    "width": 1440,
-    "height": 900
-   },
-   "observed": "Grey lead line and footnotes removed; only the 'Add a profile' link remains above the form.",
-   "artifacts": [
-    {
-     "path": "landing/start-1440.png",
-     "kind": "image",
-     "sha256": "19ad9510325f1a69ac14921a72e856ecec73a20f53cd2e047dea30bb79bba2a7"
-    }
-   ]
-  },
-  {
    "id": "account-1440",
    "status": "pass",
    "state": "Create account (from Get started)",
@@ -326,25 +331,6 @@
      "path": "landing/welcome-1440.png",
      "kind": "image",
      "sha256": "56553681b00ca48af462efc4dadc99b9a6eb598969126a01e1576474bb45ff7a"
-    }
-   ]
-  },
-  {
-   "id": "start-1024",
-   "status": "pass",
-   "state": "Start, guest, no profile",
-   "environment": {
-    "kind": "browser",
-    "name": "Chrome (headless, puppeteer-core)",
-    "width": 1024,
-    "height": 768
-   },
-   "observed": "Grey lead line and footnotes removed; only the 'Add a profile' link remains above the form.",
-   "artifacts": [
-    {
-     "path": "landing/start-1024.png",
-     "kind": "image",
-     "sha256": "53a32e555ea280174dda3f8eea53063368443f180607a3a1f2007139b6c896bc"
     }
    ]
   },
@@ -387,25 +373,6 @@
    ]
   },
   {
-   "id": "start-390",
-   "status": "pass",
-   "state": "Start, guest, no profile",
-   "environment": {
-    "kind": "browser",
-    "name": "Chrome (headless, puppeteer-core)",
-    "width": 390,
-    "height": 844
-   },
-   "observed": "Grey lead line and footnotes removed; only the 'Add a profile' link remains above the form.",
-   "artifacts": [
-    {
-     "path": "landing/start-390.png",
-     "kind": "image",
-     "sha256": "b7fb0e6df3f1badf5a52a7d33660a1e74c532b17fedf924204549be8ef7bf1fb"
-    }
-   ]
-  },
-  {
    "id": "account-390",
    "status": "pass",
    "state": "Create account (from Get started)",
@@ -440,6 +407,177 @@
      "path": "landing/welcome-390.png",
      "kind": "image",
      "sha256": "df0d53762e05491768ff82e69cec6764a115d21794e6a68d209edd1ad12b9678"
+    }
+   ]
+  },
+  {
+   "id": "align-start-1440-light",
+   "status": "pass",
+   "state": "Start, guest, behavioral, light",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button.",
+   "artifacts": [
+    {
+     "path": "landing/align-start-1440-light.png",
+     "kind": "image",
+     "sha256": "e8b1614fdca52bc608f2336f1258a6d0045a2e1be6e9780552d2d2c0052fa464"
+    }
+   ]
+  },
+  {
+   "id": "align-start-1410-light",
+   "status": "pass",
+   "state": "Start at the user's window size, light",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1410,
+    "height": 795
+   },
+   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button.",
+   "artifacts": [
+    {
+     "path": "landing/align-start-1410-light.png",
+     "kind": "image",
+     "sha256": "a450a87a26ef91a4f9562ca93bd3e96432ba2291b92729ec31b58e97cd33a6ee"
+    }
+   ]
+  },
+  {
+   "id": "align-start-1410-dark",
+   "status": "pass",
+   "state": "Start at the user's window size, dark",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1410,
+    "height": 795
+   },
+   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button.",
+   "artifacts": [
+    {
+     "path": "landing/align-start-1410-dark.png",
+     "kind": "image",
+     "sha256": "644499bf02fdba36826ff5bd398f1471ad364eaa607913c9f73b30286b3fc0e0"
+    }
+   ]
+  },
+  {
+   "id": "align-start-1410-resume",
+   "status": "pass",
+   "state": "Start, Resume tab",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1410,
+    "height": 795
+   },
+   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button.",
+   "artifacts": [
+    {
+     "path": "landing/align-start-1410-resume.png",
+     "kind": "image",
+     "sha256": "5ed2d7baf9c6b3aa5fc19855cf2570a31a6082ed569a29b226b8916af51eabc5"
+    }
+   ]
+  },
+  {
+   "id": "align-start-1024-light",
+   "status": "pass",
+   "state": "Start, light",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1024,
+    "height": 768
+   },
+   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button.",
+   "artifacts": [
+    {
+     "path": "landing/align-start-1024-light.png",
+     "kind": "image",
+     "sha256": "a323e1b05bf457e13898c499fea17628e9e26148cb19a1f31964c0004e722cee"
+    }
+   ]
+  },
+  {
+   "id": "align-start-1024-dark",
+   "status": "pass",
+   "state": "Start, dark",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1024,
+    "height": 768
+   },
+   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button.",
+   "artifacts": [
+    {
+     "path": "landing/align-start-1024-dark.png",
+     "kind": "image",
+     "sha256": "62f7c477e2d004ed3536a58b8a207bf4c56807aa8329d9775228880807bd2bf7"
+    }
+   ]
+  },
+  {
+   "id": "align-start-390-light",
+   "status": "pass",
+   "state": "Start, phone, light",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button.",
+   "artifacts": [
+    {
+     "path": "landing/align-start-390-light.png",
+     "kind": "image",
+     "sha256": "a6d10623e800509e80a6644d9b0f6f73a5f788a93e7852fe2b8db83f3fb4fdba"
+    }
+   ]
+  },
+  {
+   "id": "align-start-390-dark",
+   "status": "pass",
+   "state": "Start, phone, dark",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Title block and card share a vertical centre; ribbon runs edge to edge behind the frosted card; all row values end on one right edge; 'Add a profile' centred under the button.",
+   "artifacts": [
+    {
+     "path": "landing/align-start-390-dark.png",
+     "kind": "image",
+     "sha256": "77120a3d7312f6c2d6b120a0f8b23c103de0a2631cedac443417587514ac33a6"
+    }
+   ]
+  },
+  {
+   "id": "align-landing-1410-light",
+   "status": "pass",
+   "state": "Landing at the user's window size",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1410,
+    "height": 795
+   },
+   "observed": "Unchanged layout; lines up in the short window.",
+   "artifacts": [
+    {
+     "path": "landing/align-landing-1410-light.png",
+     "kind": "image",
+     "sha256": "4f759e8092849b6a3b7221c7a183e48e9598df44686e4781657531f99bba2fbd"
     }
    ]
   }

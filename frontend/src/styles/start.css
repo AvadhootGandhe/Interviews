@@ -29,6 +29,7 @@
 .start-page {
   display: flex;
   flex-direction: column;
+  overflow-x: clip; /* the ribbon runs to both window edges */
   padding-bottom: env(safe-area-inset-bottom);
 }
 .start-bar {
@@ -75,6 +76,12 @@
 .start-card .pill--block {
   margin-top: 12px;
 }
+.start-card__profile {
+  align-self: center;
+  min-height: 44px; /* a full touch target for a text link */
+  margin-bottom: -12px; /* the card's bottom padding already frames it */
+  font-size: 0.9375rem;
+}
 .start-card .footnote {
   padding: 0 4px;
 }
@@ -98,10 +105,15 @@
   .start-hero {
     gap: 20px;
   }
+  /* out of the flow, so the title block alone is centred on the card;
+     it runs edge to edge, softly behind the frosted card */
   .start-hero__ribbon {
-    width: calc(100% + 24px + max(0px, (100vw - 1208px) / 2));
-    height: 220px;
-    margin: 12px 0 -40px calc(-24px - max(0px, (100vw - 1208px) / 2)); /* bleeds to the window edge */
+    position: absolute;
+    top: 100%;
+    left: calc(-24px - max(0px, (100vw - 1208px) / 2));
+    width: 100vw;
+    height: 200px;
+    margin: 8px 0 0;
   }
   .start-card {
     padding: 28px;
@@ -176,6 +188,9 @@
   gap: 4px;
   min-width: 0;
   color: var(--text-2);
+}
+.start-card .row input:not([type="checkbox"]):not([type="radio"]) {
+  padding-right: 20px; /* the select chevron's width + gap: every value ends on one edge */
 }
 .select select {
   appearance: none;
@@ -292,7 +307,7 @@
   display: grid;
   grid-template-columns: repeat(var(--count), 1fr);
   padding: 2px;
-  border-radius: 9px;
+  border-radius: var(--r-control);
   background: var(--fill);
 }
 .segmented__thumb {
@@ -301,7 +316,7 @@
   bottom: 2px;
   left: 2px;
   width: calc((100% - 4px) / var(--count));
-  border-radius: 7px;
+  border-radius: 10px;
   background: var(--thumb);
   box-shadow:
     0 3px 8px rgba(0, 0, 0, 0.12),
@@ -315,7 +330,7 @@
   min-height: 2rem;
   padding: 0 10px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 10px;
   background: transparent;
   font-size: 0.875rem;
   font-weight: 500;

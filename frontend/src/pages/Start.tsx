@@ -148,13 +148,6 @@ export default function Start({
               {notice}
             </p>
           )}
-          {!profile && onEditProfile && (
-            <p className="footnote">
-              <button type="button" className="link" onClick={onEditProfile}>
-                Add a profile
-              </button>
-            </p>
-          )}
 
           <Segmented label="Interview type" options={MODES} value={mode} onChange={setMode} />
 
@@ -264,6 +257,11 @@ export default function Start({
           <button type="submit" className="pill pill--primary pill--block" disabled={!canSubmit}>
             {starting ? "Starting…" : mode === "resume" ? "Review resume" : "Start interview"}
           </button>
+          {!profile && onEditProfile && (
+            <button type="button" className="link start-card__profile" onClick={onEditProfile}>
+              Add a profile
+            </button>
+          )}
         </form>
       </div>
     </main>
