@@ -32,6 +32,14 @@ def interviewer(system, messages, schema):
             else "Repeated replies like that will end the interview."
         question = (again.group(1) if again else "") or "Tell me about yourself."
         return f"This is my {warning.group(1)} warning: {warning.group(2)}. {ending} Let's go back to it. {question}"
+    if "simpler, easier version" in last:
+        return "That's completely fine. Think of any similar moment, even from college or a team project. What happened there?"
+    moving_on = "you'll move on" in last  # the next question gets a kind lead-in
+    reply = _scripted(last)
+    return f"No problem at all, let's move on. {reply}" if moving_on else reply
+
+
+def _scripted(last):
     if "Do not ask any question" in last:
         return "Good question. Most weeks mix planning, building and reviews, though I can't share team specifics. Thanks so much, Asha, that's the interview. You can read your feedback now."
     if "questions for you" in last:
@@ -92,7 +100,14 @@ def evaluator(system, messages, schema):
             "follow_up_angle": "what exactly did you build?",
             # The intro opens a thread, so the path map shows a branch under "About you".
             "derived_question": "Tell me more about your internship at Infosys." if calls["eval"] == 1 else None,
-            "topic": "dsa", "off_topic": False, "conduct": conduct_of(messages)}
+            "topic": "dsa", "off_topic": False, "conduct": conduct_of(messages),
+            "wants_to_end": "[end]" in latest_answer(messages),
+            "cannot_answer": "[idk]" in latest_answer(messages)}
+
+
+def latest_answer(messages) -> str:
+    """The answer being graded; [end] asks to end, [idk] can't answer."""
+    return messages[-1]["content"].rsplit("LATEST ANSWER TO GRADE", 1)[-1].lower()
 
 
 def report(system, messages, schema):

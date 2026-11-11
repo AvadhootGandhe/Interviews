@@ -27,6 +27,9 @@ class Action(str, Enum):
     NO_BANK_LEFT = "NO_BANK_LEFT"
     WARNING = "WARNING"  # conduct warning; the same question is asked again
     TERMINATE = "TERMINATE"  # conduct limit reached; fixed message, no model call
+    END_REQUESTED = "END_REQUESTED"  # the candidate asked to end; fixed message, no model call
+    SIMPLIFY = "SIMPLIFY"  # they can't answer: one easier version of the same question
+    MOVE_ON = "MOVE_ON"  # they still can't answer: kindly move to the next main question
 
 
 @dataclass(frozen=True)
@@ -53,6 +56,9 @@ class RawEvaluation(BaseModel):
     off_topic: bool = False
     # Moderation flag, not a pillar: never changes grades. Anything unclear reads as "ok".
     conduct: Conduct = "ok"
+    # Flow flags, not pillars: never change grades. Unclear cases read as False.
+    wants_to_end: bool = False  # clearly asks to end the interview now
+    cannot_answer: bool = False  # doesn't know / never had that situation, no real attempt
 
     @field_validator("conduct", mode="before")
     @classmethod
@@ -124,6 +130,7 @@ class CurrentQuestion:
     topic: str
     follow_ups_used: int = 0
     parent_id: str | None = None  # the thread a derived question came out of (for the path map)
+    simplified: bool = False  # an easier version was already asked after "I can't answer"
 
 
 class EvaluatedAnswer(BaseModel):

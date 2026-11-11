@@ -20,9 +20,11 @@ A 30-minute **mock interview for tech jobs**, by voice or text, in two modes. Re
 4. **The evaluator uses the user's 4 pillars and nothing else:** trustworthiness, clarity, correctness, depth, graded 1-5, plus gaps, weakest_pillar, follow_up_angle, derived_question, topic, off_topic. Resume mode only adds the resume as context. Do not add scoring dimensions or change this logic without the user asking.
 5. **Follow-up logic** (`backend/app/interview/policy.py::next_step`, a pure function), checked in this order:
    1. close if time is up or "any questions" was already asked;
+   1a. the candidate asks to end ("I want to end the interview"; evaluator flag `wants_to_end`): a fixed closing line, no model call, `end_reason="candidate"`, the request is not graded;
    1b. conduct (see "Conduct warnings" below): a disrespectful or deliberately off-topic reply gets a WARNING, and the `MAX_CONDUCT_STRIKES`th (3rd) one TERMINATEs;
    2. ask "any questions?" after the last question;
    3. ask the last question inside the final window;
+   3b. can't answer ("I don't know", "never happened to me"; evaluator flag `cannot_answer`): one simpler version of a main-like question (intro, bank, own, derived), then move on to the next main question with a kind lead-in. A probe they can't answer moves on at once. Never more than two asks on one question; the answers are still graded;
    4. every main question gets at least `MIN_FOLLOW_UPS` (1) probe;
    5. a weak answer (pillar average < `PASS_THRESHOLD`, or off-topic) gets a follow-up, up to `MAX_FOLLOW_UPS` (2) per question;
    6. a natural derived question when the answer opens a thread (at most `MAX_DERIVED_CHAIN` in a row);

@@ -104,6 +104,31 @@ INSTRUCTIONS: dict[Action, str] = {
     ),
 }
 
+_SIMPLIFY_BEHAVIORAL = (
+    "They said they can't answer this. Say briefly and kindly that's completely fine. Then ask "
+    "ONE simpler, easier version of the same question, inviting any similar moment, even from "
+    'college, an internship, a team project or everyday life. The question was: "{question}". '
+    "Don't make them feel judged and don't repeat the original wording."
+)
+_SIMPLIFY_RESUME = (
+    "They said they can't answer this. Say briefly and kindly that's completely fine. Then ask "
+    "ONE simpler, easier question about a smaller or more basic part of the same resume item. "
+    'The question was: "{question}". '
+    "Don't make them feel judged and don't repeat the original wording."
+)
+INSTRUCTIONS[Action.SIMPLIFY] = _SIMPLIFY_BEHAVIORAL
+
+# Put in front of the next question when the candidate couldn't answer the last one.
+MOVE_ON_LEAD = (
+    "They couldn't answer the previous question. First say briefly and kindly that's no problem "
+    "and you'll move on; no judgement, no comment on the answer. Then: "
+)
+
+END_REQUESTED_MESSAGE = (
+    "Of course, let's end the interview here. Thank you for your time. "
+    "You can see feedback on the answers you gave so far."
+)
+
 WARNING_REASONS = {
     "disrespectful": "please keep your replies respectful",
     "off_topic": "please keep your replies about the interview",
@@ -197,6 +222,8 @@ RESUME_INSTRUCTIONS: dict[Action, str] = {
     ),
 }
 
+RESUME_INSTRUCTIONS[Action.SIMPLIFY] = _SIMPLIFY_RESUME
+
 RESUME_FINAL_FROM_REFERENCE = (
     "Say kindly that you are almost out of time and this is the last question, then ask ONE "
     'question about "{topic}" from their resume, taking {angle_text}.'
@@ -221,6 +248,8 @@ def render_instruction(action: Action, payload: dict, mode: str = "behavioral") 
     template = (RESUME_INSTRUCTIONS.get(action) if resume else None) or INSTRUCTIONS[action]
     if action is Action.FINAL_QUESTION and "topic" in payload:
         template = RESUME_FINAL_FROM_REFERENCE if resume else FINAL_FROM_REFERENCE
+    if payload.get("moving_on"):
+        template = MOVE_ON_LEAD + template
     values = _Fill(
         {k: ("; ".join(v) if isinstance(v, (list, tuple)) else v) for k, v in payload.items()}
     )

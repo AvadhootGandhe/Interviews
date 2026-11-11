@@ -46,6 +46,16 @@ Then:
     emphasis that is not aimed at anyone, transcription errors, and answers in
     another language.
   When in doubt, use "ok".
+- wants_to_end: true only if the candidate clearly asks to stop or end the interview now
+  ("I want to end the interview", "can we stop here", "I'd like to finish now, I'm not
+  feeling well"). False for a story about ending something ("we ended the project early"),
+  a request for a short pause ("give me a second"), "that's the end of my answer", or a
+  request they take back ("...actually no, let's continue"). When in doubt, false.
+- cannot_answer: true if the candidate says they don't know, have never been in that
+  situation, or can't answer, and makes no real attempt. False for a short or weak answer
+  that still tries, or "I'm not sure, but I think..." followed by an answer. Still grade the
+  four pillars as usual.
+These two flags only steer the conversation; they never change any grade.
 Return ONLY JSON matching the schema."""
 
 _CONTEXT = """

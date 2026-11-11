@@ -1,8 +1,9 @@
 """Decides the next step after each answer. Pure: no I/O, no clock reads.
 
-Order: close (candidate's questions answered, or time up) -> conduct (warning, or
-terminate at the strike limit) -> "any questions?" -> final question -> minimum
-follow-up -> follow-up on a weak answer -> derived question -> next main question.
+Order: close (candidate's questions answered, or time up) -> the candidate asks to end
+-> conduct (warning, or terminate at the strike limit) -> "any questions?" -> final
+question -> can't answer (one easier version, then move on) -> minimum follow-up ->
+follow-up on a weak answer -> derived question -> next main question.
 """
 from __future__ import annotations
 
@@ -27,6 +28,11 @@ class PolicyState:
     candidate_asked: bool = False  # "any questions for me?" already asked
     strikes: int = 0  # conduct warnings already given
     max_strikes: int = 3  # the offence that reaches this ends the interview
+    source: str = ""  # where the current question came from (intro, bank, follow_up, ...)
+    simplified: bool = False  # the current question already had its easier version
+
+
+_MAIN_LIKE = ("intro", "bank", "own", "derived")
 
 
 def is_weak(ev: Evaluation, pass_threshold: float) -> bool:
@@ -41,6 +47,9 @@ def next_step(s: PolicyState, ev: Evaluation, now: float) -> Action:
     if s.candidate_asked or remaining <= 0:
         return Action.CLOSE
 
+    if ev.wants_to_end and not ev.degraded:
+        return Action.END_REQUESTED
+
     # Conduct is a moderation flag, not a grade. A failed evaluation never strikes.
     if ev.conduct != "ok" and not ev.degraded:
         return Action.TERMINATE if s.strikes + 1 >= s.max_strikes else Action.WARNING
@@ -50,6 +59,13 @@ def next_step(s: PolicyState, ev: Evaluation, now: float) -> Action:
 
     if remaining <= s.final_window_seconds:
         return Action.FINAL_QUESTION
+
+    # "I don't know" / "never happened to me": one easier version of a main question,
+    # then move on. Never push on a probe they can't answer.
+    if ev.cannot_answer and not ev.degraded:
+        if s.source in _MAIN_LIKE and not s.simplified:
+            return Action.SIMPLIFY
+        return Action.MOVE_ON
 
     if s.is_main and s.follow_ups_used < s.min_follow_ups:
         return Action.FOLLOW_UP  # a real interviewer always probes the story at least once

@@ -25,6 +25,7 @@ from ..config import Settings
 from ..question_bank import ReferenceBlock
 from .evaluator import Evaluator
 from .interviewer import (
+    END_REQUESTED_MESSAGE,
     RESUME_FINAL_FALLBACK,
     WARNING_EARLY,
     WARNING_FINAL,
@@ -179,6 +180,8 @@ class InterviewSession:
         )
         now = self._clock()
         action = next_step(self._policy_state(), evaluation, now) if graded else Action.CLOSE
+        if action is Action.END_REQUESTED:
+            return self._end_requested(text)
         if action is Action.TERMINATE:
             return self._terminate(text)
         if action is Action.WARNING:
@@ -189,6 +192,8 @@ class InterviewSession:
         message = self._interviewer.speak(step.action, step.payload, turns)
         if step.from_message:  # the AI wrote this question, so record what it really asked
             step.current = replace(step.current, text=message, root_text=message)
+        elif step.action is Action.SIMPLIFY:  # same thread, now holding the easier wording
+            step.current = replace(step.current, text=message)
 
         # Commit only after every model call succeeded.
         known = self._current.source in ("bank", "final") and self._current.topic != "general"
@@ -356,10 +361,21 @@ class InterviewSession:
     def _question_to_repeat(self) -> str:
         cur = self._current
         assert cur is not None
-        if cur.source == "intro":
+        if cur.source == "intro" and not cur.simplified:
             return INTRO_TEXT
         # Bank and own questions hold Alex's actual message; a follow-up holds its probing angle.
         return cur.text or cur.root_text
+
+    def _end_requested(self, text: str) -> Reply:
+        """The candidate asked to end: close kindly, like the End button. Fixed message, no
+        model call; the request itself is not graded."""
+        self._transcript += [
+            Turn(role="candidate", content=text), Turn(role="interviewer", content=END_REQUESTED_MESSAGE),
+        ]
+        self._done = True
+        self._end_reason = "candidate"
+        self._save()
+        return self._reply(END_REQUESTED_MESSAGE)
 
     def _terminate(self, text: str) -> Reply:
         """The conduct limit is reached: a fixed message, no model call."""
@@ -388,6 +404,8 @@ class InterviewSession:
             candidate_asked=self._candidate_asked,
             strikes=self._warnings,
             max_strikes=s.max_conduct_strikes,
+            source=self._current.source,
+            simplified=self._current.simplified,
         )
 
     def _plan(self, action: Action, ev: Evaluation) -> _Step:
@@ -408,6 +426,19 @@ class InterviewSession:
                 text="Do you have any questions for me?", root_text="Do you have any questions for me?",
                 source="candidate_q", root_id="candidate_q", topic="general",
             )
+            return step
+
+        if action is Action.SIMPLIFY:
+            # One easier version of the same question: same thread, follow-up count unchanged.
+            step.payload = {"question": self._question_to_repeat()}
+            step.current = replace(cur, simplified=True)
+            return step
+
+        if action is Action.MOVE_ON:
+            # They couldn't answer even the easier version (or a probe): next main question,
+            # never a derived thread out of an answer they couldn't give.
+            self._start_bank(step, final=False, fallback_derived=None)
+            step.payload = {**step.payload, "moving_on": True}
             return step
 
         if action is Action.FOLLOW_UP:

@@ -101,7 +101,8 @@ def test_braces_in_topics_and_resume_do_not_break_formatting():
 
 def test_resume_mode_overrides_only_some_instructions():
     for action in Action:
-        if action is Action.TERMINATE:  # a fixed server message, never an instruction
+        # Fixed server messages, or (MOVE_ON) planned into a normal next question.
+        if action in (Action.TERMINATE, Action.END_REQUESTED, Action.MOVE_ON):
             continue
         b = render_instruction(action, {"topic": "x"}, "behavioral")
         r = render_instruction(action, {"topic": "x"}, "resume")
