@@ -4,6 +4,7 @@
 // the candidate hears never changes mid-interview.
 import { api } from "../api";
 import { readerFor, resumeShared, sharedAudioContext, type LevelSource } from "./audio";
+import { delayed } from "./delay";
 import { heardFraction } from "./reveal";
 
 export interface Speaker {
@@ -78,9 +79,11 @@ class DeepgramSpeaker implements Speaker {
       source.connect(analyser);
       analyser.connect(ctx.destination);
       nodes = [source, analyser];
-      this.meter = readerFor(analyser);
       // The device's real output delay (Bluetooth can add 0.2-0.3 s).
       this.latency = (ctx.outputLatency || 0) + (ctx.baseLatency || 0) || FALLBACK_LATENCY_S;
+      // The analyser hears the audio before the speakers play it: hold the line back by the
+      // same delay, so it moves with what the ear hears (as the captions do).
+      this.meter = delayed(readerFor(analyser), this.latency * 1000);
     } else {
       this.meter = pulse();
       this.latency = FALLBACK_LATENCY_S;

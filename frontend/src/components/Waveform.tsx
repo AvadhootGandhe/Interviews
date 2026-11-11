@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "../hooks";
 import { SILENT_SOURCE, type LevelSource } from "../voice/audio";
 import { amplitudeFor, initialLevel, stepLevel, toDb, type Zone } from "../voice/level";
-import { IDLE_AMP, LAYERS, blendFor, breath, curveY, hexToRgb, mixRgb, stepMotion, type Rgb } from "../voice/wave";
+import { CALM, IDLE_AMP, LAYERS, LIVELY, blendFor, breath, curveY, hexToRgb, mixRgb, stepMotion, type Rgb } from "../voice/wave";
 
 export type WaveMode = "interviewer" | "you" | "idle" | "thinking" | "done";
 
@@ -93,7 +93,7 @@ export default function Waveform({ mode, interviewer, you, onZone }: Props) {
         target = 0;
       }
 
-      motion = stepMotion(motion, target, dt, still);
+      motion = stepMotion(motion, target, dt, still, m === "interviewer" ? CALM : LIVELY);
       color = mixRgb(color, targetColor, blendFor(dt));
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

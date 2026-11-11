@@ -34,20 +34,30 @@ export function curveY(x: number, amp: number, phase: number, layer: Layer): num
   return amp * layer.scale * edge(x) * Math.sin(layer.freq * Math.PI * x - phase * layer.drift + layer.offset);
 }
 
-/** Silky height: rises quickly with the voice, falls back gently. */
-export function smoothAmp(current: number, target: number, dtMs: number): number {
-  const tau = target > current ? RISE_MS : FALL_MS;
-  return current + (target - current) * (1 - Math.exp(-dtMs / tau));
-}
-
 /** Travel speed in radians per second: calm when quiet, lively when loud. */
 export const phaseSpeed = (amp: number): number => 1.4 + 7 * amp;
 
+/** How the line reacts: rise and fall times (ms) and sideways travel speed. */
+export type Feel = { rise: number; fall: number; speed: (amp: number) => number };
+
+/** The candidate's line: quick, so they see their own voice at once. */
+export const LIVELY: Feel = { rise: RISE_MS, fall: FALL_MS, speed: phaseSpeed };
+
+/** Alex's line: follows her syllables, not every flicker, and drifts slowly, so it
+    moves at the pace of her voice. It nearly stops travelling in her pauses. */
+export const CALM: Feel = { rise: 110, fall: 240, speed: (amp) => 0.6 + 2.2 * amp };
+
+/** Silky height: rises with the voice, falls back gently. */
+export function smoothAmp(current: number, target: number, dtMs: number, feel: Feel = LIVELY): number {
+  const tau = target > current ? feel.rise : feel.fall;
+  return current + (target - current) * (1 - Math.exp(-dtMs / tau));
+}
+
 export type Motion = { amp: number; phase: number };
 
-export function stepMotion(m: Motion, target: number, dtMs: number, still = false): Motion {
-  const amp = smoothAmp(m.amp, target, dtMs);
-  return { amp, phase: still ? m.phase : m.phase + (phaseSpeed(amp) * dtMs) / 1000 };
+export function stepMotion(m: Motion, target: number, dtMs: number, still = false, feel: Feel = LIVELY): Motion {
+  const amp = smoothAmp(m.amp, target, dtMs, feel);
+  return { amp, phase: still ? m.phase : m.phase + (feel.speed(amp) * dtMs) / 1000 };
 }
 
 /** Breathing height for idle moments: never a dead line. */
