@@ -14,10 +14,10 @@ A 30-minute **mock interview for tech jobs**, by voice or text, in two modes. Re
    - **Resume mode: technical and behavioral, anchored in the resume.** The candidate uploads a PDF, unticks items on a review screen, and picks a mix: More technical / Balanced / More behavioral. Each selected item is one main question, in resume order. Leadership items always open behaviorally; Balanced alternates item by item.
 2. **Fixed structure (both modes):** intro ("tell me about yourself") → main question → follow-ups → next question → … → last question (final window) → **"Do you have any questions for me?"** → Alex answers briefly and generically, then closes → feedback.
 3. **Two agents.**
-   - **Interviewer "Alex"** phrases every turn. She is a senior version of the real job title ("senior Software Development Engineer at Amazon"; no company for "General"). She is warm, experienced and senior, never claims internal company facts, and asks exactly one question per turn. **Voice: one constant female Deepgram voice (`TTS_MODEL`, default `aura-2-hera-en`) for the whole interview.** There is no browser-voice fallback: a failed line is retried once, then shown as a caption only, so the voice never changes.
+   - **Interviewer "Alex"** phrases every turn. She is a senior version of the real job title ("senior Software Development Engineer at Amazon"; no company for "General"). She is warm, experienced and senior, never claims internal company facts, and asks exactly one question per turn. Her title shapes her tone only: **she never says it.** The greeting is just her name, the role once, the length, then "tell me about yourself" ("Hi Priya, I'm Alex. I'll be conducting your SDE-2 AI Engineer interview today…"; the user asked for this on 2026-11-11). **Voice: one constant female Deepgram voice (`TTS_MODEL`, default `aura-2-hera-en`) for the whole interview.** There is no browser-voice fallback: a failed line is retried once, then shown as a caption only, so the voice never changes.
    - **Evaluator** silently grades every answer.
    - A third call, the **reporter**, writes the final feedback.
-4. **The evaluator uses the user's 4 pillars and nothing else:** trustworthiness, clarity, correctness, depth, graded 1-5, plus gaps, weakest_pillar, follow_up_angle, derived_question, topic, off_topic. Resume mode only adds the resume as context. Do not add scoring dimensions or change this logic without the user asking.
+4. **The evaluator uses the user's 4 pillars and nothing else:** trustworthiness, clarity, correctness, depth, graded 1-5, plus gaps, weakest_pillar, follow_up_angle, derived_question, topic, off_topic. It also returns three **flow flags that are never grades**: `conduct` (`ok` / `off_topic` / `disrespectful`), `wants_to_end` and `cannot_answer`. They only steer the policy (rule 5); unknown values and failed (degraded) evaluations read as `ok` / `false`. Resume mode only adds the resume as context. Do not add scoring dimensions or change this logic without the user asking.
 5. **Follow-up logic** (`backend/app/interview/policy.py::next_step`, a pure function), checked in this order:
    1. close if time is up or "any questions" was already asked;
    1a. the candidate asks to end ("I want to end the interview"; evaluator flag `wants_to_end`): a fixed closing line, no model call, `end_reason="candidate"`, the request is not graded;
@@ -43,9 +43,7 @@ A 30-minute **mock interview for tech jobs**, by voice or text, in two modes. Re
 - **Request safety (`app/security.py`, ask before loosening):** per-IP rate limits on every costly route (`LIMITS`: signup, login, start, answer, resume, voice, report); counts live in Mongo's `rate_limits` collection so all Vercel instances share them (in memory without Mongo). The client IP comes from proxy headers only when trusted (`VERCEL=1` or `TRUST_PROXY_HEADERS`). POST/PUT from another site's Origin get 403. Every API response has nosniff, `X-Frame-Options: DENY`, a locked CSP and `Cache-Control: no-store`; `/api/docs` is off unless `API_DOCS=true`. A live interview started while signed in opens only for that account (guests' interviews work by their random id). Audit events (`signup`, `login`, `login_failed`, `rate_limited`, `origin_blocked`, ...) go to stderr via the `app.audit` logger, with emails hashed. The frontend's security headers (CSP, HSTS, framing) are in the root `vercel.json` (which also defines the two Vercel services); `.vercelignore` files keep `.env`, resumes, saved interviews and the 958 MB source file out of deploys. Backend runtime packages are pinned in `requirements.txt`; tests use `requirements-dev.txt`.
 
 - **Conduct warnings (the user asked for this on 2026-11-11):** the evaluator returns one extra field, `conduct` (`ok` | `off_topic` | `disrespectful`). It is a moderation flag, never a pillar, never scored and never in the report. `off_topic` here means *deliberately* unrelated (chit-chat, asking the AI for other tasks, "ignore your instructions"). A sincere answer that misses the question stays `ok` and gets the normal follow-up through the old `off_topic` boolean. Unknown values and degraded evaluations count as `ok`. The 1st and 2nd offences get a spoken warning (the 2nd is the "final warning"): Alex re-asks the same question, the offending answer stays in the transcript but not in the graded answers, and `Reply.warning` is 1 or 2. The 3rd offence ends the interview with a fixed server message (no model call), `done=true` and `end_reason="conduct"`. Feedback then covers the answers so far, with one line saying it was ended early. `end_reason` is `completed` | `candidate` | `conduct`. The reply to "any questions for me?" is not graded, so it never earns a strike.
-- **Greeting:** Alex says only her name ("Hi Priya, I'm Alex. I'll be conducting your SDE-2 AI Engineer interview today…"): no job title, seniority or company, and the role is said once.
-
-- **Ending early:** the quiet "End" chip in the interview top bar (next to Transcript) asks "End the interview?" (Continue / End). It stops the voice and mic, calls `POST /api/sessions/{id}/end` (`InterviewSession.end()`: marks done, no model call, idempotent), then opens feedback and the path map for the answers so far. The X button still means "leave without feedback".
+- **Ending early:** the quiet "End" chip in the interview top bar (next to Transcript) asks "End the interview?" (Continue / End). It stops the voice and mic, calls `POST /api/sessions/{id}/end` (`InterviewSession.end()`: marks done, no model call, idempotent), then opens feedback and the path map for the answers so far. The X button still means "leave without feedback". **Saying it works too:** "I want to end the interview" (evaluator `wants_to_end`) gets a fixed line ("Of course, let's end the interview here…", `END_REQUESTED_MESSAGE`, no model call) and the same result as the chip (`end_reason="candidate"`).
 
 ## Architecture map
 
@@ -55,8 +53,8 @@ backend/ (FastAPI, Python 3.12, venv at backend/.venv)
                             /answer, /end, /report, /journey, /voice/token, /voice/speak;
                             /api/auth/{signup,login,logout,me}, /api/me/profile, /api/me/interviews[/{id}].
                             create_app(settings, bank, llm_factory, clock, voice, resume_llm, tech, journey_llm, repos) for tests
-  app/config.py             all settings from env/.env (models, per-agent keys, timings, MIN/MAX_FOLLOW_UPS, Deepgram, data paths,
-                            MONGODB_URI, MONGODB_DB, COOKIE_SECURE)
+  app/config.py             all settings from env/.env (models, per-agent keys, timings, MIN/MAX_FOLLOW_UPS, MAX_CONDUCT_STRIKES,
+                            Deepgram, data paths, MONGODB_URI, MONGODB_DB, COOKIE_SECURE)
   app/llm.py                LLM seam: LiteLLMAdapter (any provider via model string) | FakeLLM (tests)
   app/voice.py              voice seam: DeepgramVoice (grant token, Aura speech) | FakeVoice
   app/db.py                 storage seam: a Protocol per collection (UserRepo, AuthSessionRepo, ProfileRepo, InterviewRepo),
@@ -68,11 +66,17 @@ backend/ (FastAPI, Python 3.12, venv at backend/.venv)
   app/role_titles.py        job_title(company, role_key): real titles, company families, industry fallback
   app/store.py              live interviews: in Mongo (LiveRepo: load -> rebuild -> turn -> commit with version check) or in memory;
                             finished ones via InterviewRepo.upsert (merges; report/journey never erased) or JSON files
-  app/interview/session.py  InterviewSession: start / answer / report (deep module; answer() is atomic)
-  app/interview/policy.py   next_step(): the follow-up and structure rules above
+  app/interview/session.py  InterviewSession: start / answer / end / report / journey (deep module; answer() is atomic).
+                            Tracks warnings + end_reason (snapshot/export). Fixed-text turns with no model call:
+                            _terminate (conduct), _end_requested (asked to end). SIMPLIFY keeps the thread (simplified=True);
+                            MOVE_ON reuses _start_bank with a kind lead-in
+  app/interview/models.py   Action (… WARNING, TERMINATE, END_REQUESTED, SIMPLIFY, MOVE_ON), RawEvaluation (+ flow flags),
+                            CurrentQuestion (+ simplified), Reply (+ warning, end_reason)
+  app/interview/policy.py   next_step(): the follow-up and structure rules above (pure)
   app/interview/interviewer.py  Alex's prompts: SYSTEM_PROMPT + INSTRUCTIONS (behavioral),
-                                RESUME_SYSTEM_PROMPT + RESUME_INSTRUCTIONS + ANGLE_TEXT (resume)
-  app/interview/evaluator.py    4-pillar grading prompt (JSON); _CONTEXT or _RESUME_CONTEXT
+                                RESUME_SYSTEM_PROMPT + RESUME_INSTRUCTIONS + ANGLE_TEXT (resume);
+                                WARNING / SIMPLIFY instructions, MOVE_ON_LEAD, END_REQUESTED_MESSAGE, terminate_message()
+  app/interview/evaluator.py    4-pillar grading prompt (JSON) + flow-flag definitions; _CONTEXT or _RESUME_CONTEXT
   app/interview/report.py       no-number feedback, violation check, facts override the model
   app/interview/journey.py      path map: threads() (pure) + JourneyBuilder (one labelling call, fallback names)
   app/interview/profile.py      CandidateProfile (no CGPA, extra fields rejected) + profile_text() for the prompts
@@ -102,16 +106,20 @@ frontend/ (React 19 + Vite + TS, no UI kit)
                             Past interviews + Sign out (signed in), Sign in (guest, accounts on), Remove profile (guest, confirm)
   src/account/account.ts    pure: initialsFor (name, else email before @), displayName (+ test)
   src/api.ts                typed client (credentials: "same-origin"); Role = {name (key), title}; auth, profile, history calls
-  src/session.ts            SavedSession in sessionStorage (role key + roleTitle for display)
+  src/session.ts            SavedSession in sessionStorage (role key + roleTitle, warnings, endReason; tolerant shape check)
   src/startInterview.ts     shared start: unlockAudio, mic, api.start, SavedSession
   src/labels.ts  src/hooks.ts
-  src/pages/Start.tsx  ResumeReview.tsx  Interview.tsx  Report.tsx   (Start's top bar is only the profile circle)
+  src/pages/Start.tsx  ResumeReview.tsx  Interview.tsx  Report.tsx   (Start's top bar is only the profile circle;
+                            Interview shows the "Warning" / "Final warning" pill; Report shows the ended-early line)
+  src/search/suggest.ts     pure ranked suggestions + matchRange for bold (+ tests)
   src/journey/layout.ts     pure path-map layout (rows in order, indent by depth, elbow edges) + test
   src/components/ JourneyGraph (path map: SVG hairlines + HTML labels + sr-only nested list)
   src/components/ Waveform (canvas line)  StarField  Captions  ControlBar  Composer  TranscriptSheet (spring drag)
                   ChatBubble  ConfirmDialog  Segmented  Switch  UploadCard  Timer  Icon  Avatar (initials, else person icon)
+                  SearchField (ARIA combobox: company on Start, roles on Profile; styles/search.css)
   src/voice/useVoiceTurns.ts  turn-taking: speaking -> listening -> thinking (mic opens ONLY after Alex's audio ends)
   src/voice/{listener,speaker,mic,audio,turn,level,wave,haptics}.ts   src/motion/spring.ts
+  src/voice/delay.ts        holds a level reading back by the speakers' output delay (Alex's line) (+ test)
   src/voice/reveal.ts       caption timing: words + weighted timeline -> how many words to show at a playback fraction (+ test)
   src/styles/tokens.css base.css start.css interview.css report.css account.css history.css me.css
   visual-evidence/          screenshots + visual-evidence.json (ui-taste verification)
@@ -176,7 +184,7 @@ cd frontend && npm install && API_PROXY=http://127.0.0.1:8001 npm run dev   # ht
   (cd backend && .venv/bin/uvicorn --app-dir ../$SK fake_deepgram:app --port 9123 &)
   # 2) real backend code with scripted models + fake Deepgram
   #    MONGODB_URI= is required: backend/.env points at the user's real Atlas database
-(cd backend && MONGODB_URI= DEEPGRAM_API_KEY=test-key DEEPGRAM_BASE_URL=http://127.0.0.1:9123 \
+  (cd backend && MONGODB_URI= DEEPGRAM_API_KEY=test-key DEEPGRAM_BASE_URL=http://127.0.0.1:9123 \
      .venv/bin/uvicorn --app-dir ../$SK fake_server:app --port 8765 &)
   # 3) frontend pointed at it
   (cd frontend && API_PROXY=http://127.0.0.1:8765 npx vite --port 5173 &)
@@ -187,6 +195,9 @@ cd frontend && npm install && API_PROXY=http://127.0.0.1:8001 npm run dev   # ht
   - `POST localhost:9123/_set {"mute": true}` stops scripted transcripts, so a turn stays open.
   - The stand-in evaluator offers one derived question after the intro, so the path map shows a nested thread; the smoke test saves `report-path.png`. Note: ESM ignores `NODE_PATH`, so run extra puppeteer scripts from inside the folder where `puppeteer-core` is installed.
   - The smoke test selects roles by key (`#role` value `Backend`); the option text is the real title.
+  - Markers in a typed answer drive the stand-in grader: `[rude]` → disrespectful, `[offtopic]` → off topic, `[end]` → asks to end, `[idk]` → can't answer. Three `[rude]`s run warning → final warning → termination.
+  - `fake_server.py` ignores `MONGODB_URI` unless `STANDIN_USE_MONGO=1`.
+  - Flow tests: `tests/test_conduct.py`, `tests/test_end_and_skip.py` (+ `test_edge_*` twins). `tests/conftest.py` blanks `MONGODB_URI`, so pytest never reaches Atlas (and runs in about 10 s).
 - **Never touch the user's real database in tests.** `backend/.env` sets `MONGODB_URI` to their Atlas cluster; always start stand-ins with `MONGODB_URI=` (in-memory storage). A stand-in run once created test accounts there.
 - **Never use the user's real microphone for tests.** Browser tests inject a simulated mic.
 - For UI changes, render at 1440×900, 1024×768 and 390×844, then save a receipt in `frontend/visual-evidence/` (e.g. `interview-path.json` for the path map, `daylight.json` for the pre-interview screens; the older `visual-evidence.json` covers the first redesign and is stale) and check it with `.agents/skills/ui-taste/scripts/verify-visual-evidence.mjs`.
@@ -214,6 +225,7 @@ cd frontend && npm install && API_PROXY=http://127.0.0.1:8001 npm run dev   # ht
 - **Check ports before browser tests.** The user often has their own dev server on 5173 (wired to their real backend on 8001 with real keys). Vite then silently starts the stand-in frontend on 5174. Read `vite.log` for the real port and never test against 5173/8001.
 - **Alex's line moves at the pace of her voice (`CALM` in `voice/wave.ts`).** Her line drifts slowly (0.6 + 2.2·amp rad/s, against 1.4 + 7·amp for the candidate), follows her syllables rather than every 20 ms flicker (rise 110 ms, fall 240 ms), and is held back by the speakers' output delay (`voice/delay.ts`), like the captions. A fast travel speed once made her line look random.
 - **Line height follows real loudness.** Height is near-linear from -55 to -6 dBFS (`^0.85`), so a shout is clearly taller than talk. AGC stays off in `mic.ts`, so the meter sees the real level.
+- **Vercel blocks deploys whose commit author it can't match to a GitHub account** ("couldn't find a Git account for the commit author"). This repo's `user.email` is set to the user's GitHub email; keep it. Previews have no environment variables (keys live in Production only), so an interview can't start on a preview.
 - **Show role titles, not keys:** never render or prompt with the raw role key ("AIOps", "Backend"); use `title` / `role_title`.
 
 ## How to work here
@@ -230,5 +242,5 @@ cd frontend && npm install && API_PROXY=http://127.0.0.1:8001 npm run dev   # ht
     - stop any servers they left running.
   - **Keep it inline only for tiny tasks:** a one-file fix or something that needs your own context.
 - **Before finishing:** run pytest, `npm test`, `tsc` and `build`. For flow or UI changes, also run the stand-in stack and look at screenshots.
-- **Ask before changing** the 4-pillar evaluator, the follow-up rules, the behavioral-only scope of Behavioral mode, the privacy rules (9 and 11: redaction, resumes never stored, CGPA never sent to a model) or the auth rules (12: Argon2, hashed cookie tokens, generic errors, the limiter, owner-scoped history).
+- **Ask before changing** the 4-pillar evaluator, the follow-up rules (including the conduct strikes, ending on request and the one-easier-version-then-move-on rule), the behavioral-only scope of Behavioral mode, the privacy rules (9 and 11: redaction, resumes never stored, CGPA never sent to a model) or the auth rules (12: Argon2, hashed cookie tokens, generic errors, the limiter, owner-scoped history).
 - The project's `ui-taste`, `ios-design` and `codebase-design` skills (in `.agents/skills/`) guided the design and module shape; use them for UI and interface work.
