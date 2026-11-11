@@ -66,6 +66,7 @@ export default function Report({ session, saved, onReset, onHome }: Props) {
   )
     .filter(Boolean)
     .join(" · ");
+  const endReason = saved ? saved.end_reason : session.endReason;
   const doneLabel = saved ? "Back to past interviews" : "Start new interview";
 
   return (
@@ -85,6 +86,12 @@ export default function Report({ session, saved, onReset, onHome }: Props) {
         <header>
           <h1 className="title">Your feedback</h1>
           <p className="lead">{meta}</p>
+          {endReason === "conduct" && (
+            <p className="report__ended">
+              <Icon name="exclamationCircle" size={18} />
+              This interview was ended early after repeated off-topic or disrespectful replies.
+            </p>
+          )}
         </header>
 
         {view.state === "loading" && (

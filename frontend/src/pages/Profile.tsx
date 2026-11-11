@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import ChipPicker from "../components/ChipPicker";
 import ChoiceList from "../components/ChoiceList";
 import Ribbon from "../components/Ribbon";
+import SearchField from "../components/SearchField";
 import Segmented from "../components/Segmented";
 import {
   DEGREES, EXPERIENCE, GOALS, INTEREST_CHIPS, INTERNSHIPS, KINDS, LED, LIMITS, ROLE_SUGGESTIONS, SKILL_CHIPS,
@@ -255,12 +256,9 @@ export default function Profile({ initial, onDone, onSkip }: Props) {
           <div className="group">
             <div className="row row--solo">
               <label htmlFor="p-role" className="sr-only">Role</label>
-              <input id="p-role" type="text" list="p-role-list" autoComplete="organization-title" placeholder="e.g. Backend Engineer"
-                maxLength={LIMITS.text} value={draft.currentRole ?? ""} onChange={(e) => set({ currentRole: e.target.value })}
-                aria-describedby={described} />
-              <datalist id="p-role-list">
-                {ROLE_SUGGESTIONS.map((r) => <option key={r} value={r} />)}
-              </datalist>
+              <SearchField id="p-role" autoComplete="organization-title" placeholder="e.g. Backend Engineer"
+                maxLength={LIMITS.text} value={draft.currentRole ?? ""} onChange={(v) => set({ currentRole: v })}
+                options={ROLE_SUGGESTIONS} allowCustom ariaDescribedBy={described} />
             </div>
           </div>
         );
@@ -287,12 +285,9 @@ export default function Profile({ initial, onDone, onSkip }: Props) {
           <div className="group">
             <div className="row row--solo">
               <label htmlFor="p-target" className="sr-only">Target role</label>
-              <input id="p-target" type="text" list="p-role-list-2" placeholder="Optional" maxLength={LIMITS.text}
-                value={draft.targetRole ?? ""} onChange={(e) => set({ targetRole: e.target.value })}
-                aria-describedby={described} />
-              <datalist id="p-role-list-2">
-                {ROLE_SUGGESTIONS.map((r) => <option key={r} value={r} />)}
-              </datalist>
+              <SearchField id="p-target" placeholder="Optional" maxLength={LIMITS.text}
+                value={draft.targetRole ?? ""} onChange={(v) => set({ targetRole: v })}
+                options={ROLE_SUGGESTIONS} allowCustom ariaDescribedBy={described} />
             </div>
           </div>
         );

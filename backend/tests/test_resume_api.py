@@ -75,7 +75,7 @@ def test_resume_session_walks_selected_items_in_order(made):
     system = iv.calls[0]["system"]
     assert "RESUME DEEP-DIVE" in system and "Built a reconciliation service" in system
     assert "Coding club lead" not in system  # unticked items are not discussed
-    assert "gone through their resume" in iv.calls[0]["messages"][-1]["content"]
+    assert "based on their resume" in iv.calls[0]["messages"][-1]["content"]
 
     def instruction():
         return iv.calls[-1]["messages"][-1]["content"]

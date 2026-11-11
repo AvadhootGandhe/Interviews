@@ -100,6 +100,16 @@
   cursor: default;
   opacity: 0.5;
 }
+/* Conduct warning from Alex: a quiet amber pill, not a button. */
+.chip.chip--warn {
+  cursor: default;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-fill);
+  color: var(--warn-text);
+  font-weight: 500;
+  white-space: nowrap;
+  animation: fade-in 400ms var(--ease) both;
+}
 .timer {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -217,6 +227,9 @@
 @media (prefers-reduced-motion: reduce) {
   .caption-word {
     transition: none;
+  }
+  .chip.chip--warn {
+    animation: none;
   }
   .caption-layer--out.is-leaving {
     animation: caption-fade-out 200ms var(--ease) both !important;
@@ -589,9 +602,19 @@
     padding: 0;
     justify-content: center;
   }
-  .chip.chip--end {
+  .chip.chip--end,
+  .chip.chip--warn {
     width: auto;
     padding: 0 12px;
+  }
+  /* No room in the bar on phones: the warning sits centred just under it. */
+  .chip.chip--warn {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 28px;
+    font-size: 0.8125rem;
+    transform: translateX(-50%);
   }
   .chip__text,
   .who__role {
@@ -687,4 +710,11 @@
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-top: 18px;
+}
+
+@media (prefers-contrast: more) {
+  .chip.chip--warn {
+    border-color: var(--warn-text);
+    background: none;
+  }
 }

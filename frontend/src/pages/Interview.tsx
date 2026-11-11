@@ -27,6 +27,9 @@ const BAR_FOR: Record<Phase, BarKind> = {
   off: "waiting", speaking: "voice", thinking: "waiting", ended: "waiting", // speaking: Done skips ahead
   listening: "voice", retry: "retry", tap: "tap", text: "text",
 };
+// Alex's conduct warnings: the second one is the last before the interview ends.
+const WARNING_LABEL = ["", "Warning", "Final warning"];
+
 const STATUS_FOR: Record<Phase, string> = {
   off: "", speaking: `${INTERVIEWER} is speaking`, listening: "Your turn", thinking: "Thinking…",
   retry: "Your answer didn't send", tap: "Voice is paused", text: "Type your answer", ended: "Interview complete",
@@ -73,6 +76,8 @@ export default function Interview({ session, update, onLeave }: Props) {
           ...s,
           endsAt: reply.ends_at,
           done: reply.done,
+          warnings: Math.max(s.warnings ?? 0, reply.warning ?? 0),
+          endReason: reply.end_reason ?? s.endReason,
           finalSeen: s.finalSeen || reply.is_final_question,
           messages: [
             ...s.messages,
@@ -161,7 +166,7 @@ export default function Interview({ session, update, onLeave }: Props) {
     releaseMic();
     try {
       const reply = await api.end(session.sessionId);
-      update((s) => ({ ...s, done: true, endsAt: reply.ends_at, view: "report" }));
+      update((s) => ({ ...s, done: true, endsAt: reply.ends_at, endReason: reply.end_reason ?? "candidate", view: "report" }));
     } catch (e) {
       setError((e as ApiError).message);
       setEnding(null);
@@ -181,10 +186,12 @@ export default function Interview({ session, update, onLeave }: Props) {
   const barKind: BarKind = voiceActive ? BAR_FOR[voice.phase] : "text";
 
   let status = voiceActive ? STATUS_FOR[voice.phase] : pending !== null ? "Thinking…" : "Type your answer";
-  if (finished) status = "Interview complete";
+  if (finished) status = session.endReason === "conduct" ? "Interview ended" : "Interview complete";
   else if (timeUp && typing) status = "Time's up. Send your final thoughts.";
 
   const banner = !finished ? (voice.phase === "retry" ? (error ?? voice.notice) : (voice.notice ?? (typing ? error : null) ?? voiceNotice)) : null;
+
+  const warning = !finished ? (WARNING_LABEL[Math.min(session.warnings ?? 0, 2)] ?? "") : "";
 
   const meta = [companyShort(session.company), session.roleTitle ?? session.role, levelLabel(session.level), session.mode === "resume" ? "Resume" : ""]
     .filter(Boolean)
@@ -214,6 +221,14 @@ export default function Interview({ session, update, onLeave }: Props) {
           </div>
         </div>
         <div className="topbar__tools">
+          {warning && (
+            <span className="chip chip--warn" aria-hidden="true">
+              {warning}
+            </span>
+          )}
+          <span className="sr-only" role="status" aria-live="polite">
+            {warning && `${warning} from ${INTERVIEWER}`}
+          </span>
           {!finished && (
             <button
               type="button"

@@ -355,8 +355,8 @@ def create_app(
         if doc is None:
             raise HTTPException(404, "We couldn't find that interview.")
         keys = ("session_id", "company", "role_title", "level", "mode", "started_at", "done",
-                "candidate_name", "transcript", "report", "journey")
-        return {k: doc.get(k) for k in keys}
+                "end_reason", "candidate_name", "transcript", "report", "journey")
+        return {k: doc.get(k) for k in keys} | {"warnings": doc.get("warnings", 0)}
 
     # ---- interviews --------------------------------------------------------
 
@@ -424,6 +424,10 @@ def create_app(
             except LLMError:
                 raise HTTPException(503, _RETRY_MESSAGE) from None
             await commit(loaded)
+        if reply.warning:  # session id only, never the candidate's words
+            audit("conduct_warning", session=session_id, warning=reply.warning)
+        elif reply.end_reason == "conduct":
+            audit("conduct_terminated", session=session_id)
         return reply.model_dump()
 
     @app.post("/api/sessions/{session_id}/voice/token", dependencies=[limit("voice_token")])

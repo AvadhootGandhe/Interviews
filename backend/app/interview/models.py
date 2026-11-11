@@ -12,6 +12,8 @@ PILLARS = ("trustworthiness", "clarity", "correctness", "depth")
 _TIE_BREAK = ("correctness", "depth", "trustworthiness", "clarity")
 
 Source = Literal["intro", "bank", "follow_up", "derived", "final", "own", "candidate_q"]
+Conduct = Literal["ok", "off_topic", "disrespectful"]
+EndReason = Literal["completed", "candidate", "conduct"]
 
 
 class Action(str, Enum):
@@ -23,6 +25,8 @@ class Action(str, Enum):
     CANDIDATE_QUESTIONS = "CANDIDATE_QUESTIONS"  # "Do you have any questions for me?"
     CLOSE = "CLOSE"
     NO_BANK_LEFT = "NO_BANK_LEFT"
+    WARNING = "WARNING"  # conduct warning; the same question is asked again
+    TERMINATE = "TERMINATE"  # conduct limit reached; fixed message, no model call
 
 
 @dataclass(frozen=True)
@@ -47,6 +51,14 @@ class RawEvaluation(BaseModel):
     derived_question: str | None = None
     topic: str = "general"
     off_topic: bool = False
+    # Moderation flag, not a pillar: never changes grades. Anything unclear reads as "ok".
+    conduct: Conduct = "ok"
+
+    @field_validator("conduct", mode="before")
+    @classmethod
+    def _read_conduct(cls, v):
+        key = str(v).strip().lower().replace("-", "_").replace(" ", "_") if v is not None else ""
+        return key if key in ("off_topic", "disrespectful") else "ok"
 
     @field_validator(*PILLARS, mode="before")
     @classmethod
@@ -130,6 +142,8 @@ class Reply(BaseModel):
     done: bool
     ends_at: float
     is_final_question: bool = False
+    warning: int = 0  # 1, 2, ... when this turn is a conduct warning, else 0
+    end_reason: EndReason | None = None  # set once done
 
 
 class PillarReport(BaseModel):

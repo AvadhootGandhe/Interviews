@@ -1,7 +1,7 @@
 """Stand-in backend for UI/flow checks without API keys: the real app code with scripted models.
 
-Accounts: with MONGODB_URI set it uses that MongoDB; otherwise in-memory accounts (lost on
-restart). STANDIN_ACCOUNTS=off runs without accounts, like a server with no MongoDB.
+Accounts: in-memory (lost on restart). MONGODB_URI is ignored unless STANDIN_USE_MONGO=1, so a
+real cluster in backend/.env is never written to. STANDIN_ACCOUNTS=off runs without accounts, like a server with no MongoDB.
 """
 import os, re, sys, tempfile, time
 from pathlib import Path
@@ -25,6 +25,13 @@ def clock():
 def interviewer(system, messages, schema):
     time.sleep(1.5)
     last = messages[-1]["content"]
+    warning = re.search(r'this is your (\w+) warning\. In one short sentence say why: ([^.]+)\.', last)
+    if warning:
+        again = re.search(r'ask the current question again in fresh words: "([^"]*)"', last)
+        ending = "One more reply like that will end the interview." if warning.group(1) == "final" \
+            else "Repeated replies like that will end the interview."
+        question = (again.group(1) if again else "") or "Tell me about yourself."
+        return f"This is my {warning.group(1)} warning: {warning.group(2)}. {ending} Let's go back to it. {question}"
     if "Do not ask any question" in last:
         return "Good question. Most weeks mix planning, building and reviews, though I can't share team specifics. Thanks so much, Asha, that's the interview. You can read your feedback now."
     if "questions for you" in last:
@@ -34,10 +41,10 @@ def interviewer(system, messages, schema):
         if topic:
             return f"We're almost out of time, so one last question, about {topic.group(1)}. What would you do differently if you built it again?"
         return "We're almost out of time, so one last question. Tell me about a time you received tough feedback. What did you change?"
-    if "gone through their resume" in last:
-        return "Hi Asha, I'm Alex, a senior backend engineer at Google. I've gone through your resume and I'll be going through your experience and projects today. It should take about thirty minutes. To start, tell me a bit about yourself."
+    if "based on their resume" in last:
+        return "Hi Asha, I'm Alex. I'll be conducting your SDE-1 Backend Engineer interview today, based on your resume, and it takes about thirty minutes. To start, tell me a bit about yourself."
     if "about themselves" in last:
-        return "Hi Asha, I'm Alex, a senior backend engineer at Google. I'll be conducting your SDE-1 Backend behavioral interview today, about real situations from your experience. It should take about thirty minutes. To start, tell me a bit about yourself."
+        return "Hi Asha, I'm Alex. I'll be conducting your SDE-1 Backend Engineer behavioral interview today, and it takes about thirty minutes. To start, tell me a bit about yourself."
     item = re.search(r'next item on their resume: "([^"]+)"', last)
     if item:
         angle = "what you built and one key decision you made" if "technical angle" in last else "your own role and the impact"
@@ -70,6 +77,12 @@ def resume_parser(system, messages, schema):
     }
 
 
+def conduct_of(messages) -> str:
+    """[rude] in the latest answer reads as disrespectful, [offtopic] as off topic."""
+    latest = messages[-1]["content"].rsplit("LATEST ANSWER TO GRADE", 1)[-1].lower()
+    return "disrespectful" if "[rude]" in latest else "off_topic" if "[offtopic]" in latest else "ok"
+
+
 def evaluator(system, messages, schema):
     calls["eval"] += 1
     weak = calls["eval"] == 2
@@ -79,7 +92,7 @@ def evaluator(system, messages, schema):
             "follow_up_angle": "what exactly did you build?",
             # The intro opens a thread, so the path map shows a branch under "About you".
             "derived_question": "Tell me more about your internship at Infosys." if calls["eval"] == 1 else None,
-            "topic": "dsa", "off_topic": False}
+            "topic": "dsa", "off_topic": False, "conduct": conduct_of(messages)}
 
 
 def report(system, messages, schema):
@@ -106,7 +119,8 @@ def journey(system, messages, schema):
 settings = Settings(interviewer_model="fake/model", sessions_dir=Path(tempfile.gettempdir()) / "ai-interview-sessions")
 bank = QuestionBank.from_file(settings.reference_file, settings.behavioral_bank_file)
 accounts_off = os.environ.get("STANDIN_ACCOUNTS", "").lower() == "off"
-if accounts_off:
+# backend/.env may point at a real cluster: use MongoDB only when asked for explicitly.
+if accounts_off or os.environ.get("STANDIN_USE_MONGO") != "1":
     settings.mongodb_uri = None
 repos = None if settings.mongodb_uri or accounts_off else memory_repos()  # None: create_app connects or goes without
 app = create_app(

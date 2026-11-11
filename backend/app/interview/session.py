@@ -6,6 +6,10 @@ passed in, and the clock is injected so tests can move time without sleeping.
 
 answer() is atomic: if any model call fails, no state changes and the same
 answer can be sent again.
+
+Conduct: an answer the evaluator flags as disrespectful or deliberately off topic is
+not graded. Alex warns and asks the same question again; the offence that reaches
+MAX_CONDUCT_STRIKES ends the interview with a fixed message (no model call).
 """
 from __future__ import annotations
 
@@ -20,10 +24,18 @@ from typing import Callable
 from ..config import Settings
 from ..question_bank import ReferenceBlock
 from .evaluator import Evaluator
-from .interviewer import RESUME_FINAL_FALLBACK, Interviewer
+from .interviewer import (
+    RESUME_FINAL_FALLBACK,
+    WARNING_EARLY,
+    WARNING_FINAL,
+    WARNING_REASONS,
+    Interviewer,
+    terminate_message,
+)
 from .models import (
     Action,
     CurrentQuestion,
+    EndReason,
     EvaluatedAnswer,
     Evaluation,
     Journey,
@@ -38,6 +50,7 @@ from .report import Reporter
 log = logging.getLogger(__name__)
 
 INTRO_TEXT = "Tell me about yourself."
+_ORDINALS = ("first", "second", "third", "fourth", "fifth")
 _NUDGE = "Take your time, whenever you're ready."
 
 _DEFAULT_ANGLE = {
@@ -121,6 +134,8 @@ class InterviewSession:
         self._final_asked = False
         self._candidate_asked = False
         self._done = False
+        self._warnings = 0  # conduct warnings given so far
+        self._end_reason: EndReason | None = None
         self._report: Report | None = None
         self._journey: Journey | None = None
 
@@ -154,7 +169,8 @@ class InterviewSession:
         if not text:
             return self._reply(_NUDGE)  # nothing to grade; no state change
 
-        # The reply to "any questions for me?" is not an answer to grade: Alex answers and closes.
+        # The reply to "any questions for me?" is not an answer to grade: Alex answers and
+        # closes. It is never checked for conduct either, so it can't earn a strike.
         graded = self._current.source != "candidate_q"
         evaluation = (
             self._evaluator.evaluate(question=self._current, answer=text, transcript=self._transcript)
@@ -163,6 +179,10 @@ class InterviewSession:
         )
         now = self._clock()
         action = next_step(self._policy_state(), evaluation, now) if graded else Action.CLOSE
+        if action is Action.TERMINATE:
+            return self._terminate(text)
+        if action is Action.WARNING:
+            return self._warn(text, evaluation)
         step = self._plan(action, evaluation)
 
         turns = [*self._transcript, Turn(role="candidate", content=text)]
@@ -188,6 +208,8 @@ class InterviewSession:
         self._final_asked = step.final_asked
         self._candidate_asked = step.candidate_asked
         self._done = step.action is Action.CLOSE
+        if self._done:
+            self._end_reason = "completed"
 
         reply = self._reply(message, is_final=step.action is Action.FINAL_QUESTION)
         if self._done:
@@ -203,6 +225,7 @@ class InterviewSession:
             raise SessionNotStarted()
         if not self._done:
             self._done = True
+            self._end_reason = "candidate"
             self._save()
         return self._reply("")
 
@@ -238,6 +261,8 @@ class InterviewSession:
             "mode": self._block.mode,
             "started_at": self._started_at,
             "done": self._done,
+            "warnings": self._warnings,
+            "end_reason": self._end_reason,
             "transcript": [t.model_dump() for t in self._transcript],
             "answers": [a.model_dump() for a in self._answers],
             "report": self._report.model_dump() if self._report else None,
@@ -269,6 +294,8 @@ class InterviewSession:
             "final_asked": self._final_asked,
             "candidate_asked": self._candidate_asked,
             "done": self._done,
+            "warnings": self._warnings,
+            "end_reason": self._end_reason,
             "report": self._report.model_dump() if self._report else None,
             "journey": self._journey.model_dump() if self._journey else None,
         }
@@ -291,14 +318,57 @@ class InterviewSession:
         self._final_asked = state["final_asked"]
         self._candidate_asked = state["candidate_asked"]
         self._done = state["done"]
+        self._warnings = state.get("warnings", 0)  # older live interviews have neither key
+        self._end_reason = state.get("end_reason")
         self._report = Report(**state["report"]) if state.get("report") else None
         self._journey = Journey(**state["journey"]) if state.get("journey") else None
 
     # -- internals -------------------------------------------------------
 
-    def _reply(self, message: str, *, is_final: bool = False) -> Reply:
+    def _reply(self, message: str, *, is_final: bool = False, warning: int = 0) -> Reply:
         ends_at = (self._started_at or self._clock()) + self._settings.total_seconds
-        return Reply(message=message, done=self._done, ends_at=ends_at, is_final_question=is_final)
+        return Reply(
+            message=message, done=self._done, ends_at=ends_at, is_final_question=is_final,
+            warning=warning, end_reason=self._end_reason if self._done else None,
+        )
+
+    def _warn(self, text: str, ev: Evaluation) -> Reply:
+        """Warn and ask the same question again. The answer is kept in the transcript but
+        never graded; the current question and its follow-up count stay as they are."""
+        cur = self._current
+        assert cur is not None
+        n = self._warnings + 1
+        final = n == self._settings.max_conduct_strikes - 1
+        ordinal = _ORDINALS[n - 1] if n <= len(_ORDINALS) else "next"
+        payload = {
+            "warning_label": "final warning" if final else f"{ordinal} warning",
+            "reason": WARNING_REASONS[ev.conduct],
+            "consequence": WARNING_FINAL if final else WARNING_EARLY,
+            "question": self._question_to_repeat(),
+        }
+        turns = [*self._transcript, Turn(role="candidate", content=text)]
+        message = self._interviewer.speak(Action.WARNING, payload, turns)
+        # Commit only after the model call succeeded.
+        self._transcript += [Turn(role="candidate", content=text), Turn(role="interviewer", content=message)]
+        self._warnings = n
+        return self._reply(message, is_final=cur.source == "final", warning=n)  # same question
+
+    def _question_to_repeat(self) -> str:
+        cur = self._current
+        assert cur is not None
+        if cur.source == "intro":
+            return INTRO_TEXT
+        # Bank and own questions hold Alex's actual message; a follow-up holds its probing angle.
+        return cur.text or cur.root_text
+
+    def _terminate(self, text: str) -> Reply:
+        """The conduct limit is reached: a fixed message, no model call."""
+        message = terminate_message(self._settings.max_conduct_strikes)
+        self._transcript += [Turn(role="candidate", content=text), Turn(role="interviewer", content=message)]
+        self._done = True
+        self._end_reason = "conduct"
+        self._save()
+        return self._reply(message)
 
     def _policy_state(self) -> PolicyState:
         s = self._settings
@@ -316,6 +386,8 @@ class InterviewSession:
             min_follow_ups=s.min_follow_ups,
             is_main=self._current.source in ("bank", "own"),
             candidate_asked=self._candidate_asked,
+            strikes=self._warnings,
+            max_strikes=s.max_conduct_strikes,
         )
 
     def _plan(self, action: Action, ev: Evaluation) -> _Step:

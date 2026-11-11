@@ -1,8 +1,9 @@
 /* Apple-like design tokens.
-   Light pages (start, feedback) by default; the interview uses .theme-dark.
+   Light pages (start, feedback) always; only the interview uses .theme-dark.
    One accent (Apple blue). Status colours only carry meaning.
    Shape rule: buttons are pills or circles, inputs and list rows 12px, cards, sheets and bubbles 20px. */
 :root {
+  color-scheme: light; /* light only before and after the interview, whatever the device setting */
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
 
   --bg: #ffffff;
@@ -73,6 +74,9 @@
   --focus: rgba(10, 132, 255, 0.55);
   --danger: #ff453a;
   --timer-warn: #ff9f0a;
+  --warn-text: #ff9f0a; /* conduct warning pill on the dark stage */
+  --warn-fill: rgba(255, 159, 10, 0.16);
+  --warn-border: rgba(255, 159, 10, 0.4);
 
   --glass: rgba(28, 28, 30, 0.72);
   --glass-border: rgba(255, 255, 255, 0.08);
@@ -86,46 +90,4 @@
 
   --bubble-them: #3a3a3c;
   --bubble-me: #0071e3;
-}
-
-/* Dark appearance: follows the device setting, so nobody gets a bright white page at night.
-   Daylight becomes a calm twilight; the interview stage is already dark (.theme-dark). */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #000000;
-    --bg-grouped: #000000;
-    --surface: #1c1c1e;
-    --text: #f5f5f7;
-    --text-2: rgba(235, 235, 245, 0.64);
-    --text-3: rgba(235, 235, 245, 0.55);
-    --separator: rgba(84, 84, 88, 0.6);
-    --fill: rgba(120, 120, 128, 0.24);
-    --fill-strong: rgba(120, 120, 128, 0.36);
-
-    --accent: #4aa3ff; /* softer than #0a84ff on dark, still 4.5:1 or better */
-    --focus: rgba(10, 132, 255, 0.55);
-    --good: #30d158;
-    --warn-text: #ff9f0a;
-    --danger: #ff453a;
-    --timer-warn: #ff9f0a;
-
-    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35);
-
-    --sky-top: #0e1726; /* deep evening blue, not pure black */
-    --sky-mid: #0a0c12;
-    --sky-glow: #1d1620; /* the last warm light, very faint */
-    --glass-day: rgba(28, 28, 30, 0.62);
-    --glass-day-strong: rgba(28, 28, 30, 0.82);
-    --glass-day-border: rgba(255, 255, 255, 0.07);
-    --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
-    --ribbon-1: #6aaed8;
-    --ribbon-2: #9089d6;
-    --ribbon-3: #d59273;
-    --eyebrow: #4aa3ff;
-    --skeleton-a: #1c1c1e;
-    --skeleton-b: #2c2c2e;
-    --field: #2c2c2e;
-    --thumb: #636366;
-  }
 }

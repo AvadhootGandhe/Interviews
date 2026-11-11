@@ -25,6 +25,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 body.is-dark {
+  color-scheme: dark; /* the interview is the only dark page */
   background: #000;
 }
 h1,

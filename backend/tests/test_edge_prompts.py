@@ -54,12 +54,15 @@ def test_level_title_used_not_level_key():
     assert "senior (SDE-3 and above)" in ev._system
 
 
-def test_senior_title_and_company_in_intro():
+def test_senior_persona_in_system_prompt_not_in_greeting():
     block = amazon_block()
     assert senior_title(block) == f"senior {block.role_title}"
     llm = FakeLLM(["hello"])
     Interviewer(llm, "Asha", block).speak(Action.GREETING, {"minutes": "30"}, [])
-    assert f"Alex, a senior {block.role_title} at Amazon" in llm.calls[0]["messages"][-1]["content"]
+    assert f"Alex, a senior {block.role_title} at Amazon" in llm.calls[0]["system"]
+    greeting = llm.calls[0]["messages"][-1]["content"]
+    # "senior" may appear only as the candidate's level ("senior (SDE-3 and above)").
+    assert greeting.lower().count("senior") == 1 and "Amazon" not in greeting
 
 
 def test_evaluator_without_block_defaults_to_sde1_and_has_no_context():
@@ -98,6 +101,8 @@ def test_braces_in_topics_and_resume_do_not_break_formatting():
 
 def test_resume_mode_overrides_only_some_instructions():
     for action in Action:
+        if action is Action.TERMINATE:  # a fixed server message, never an instruction
+            continue
         b = render_instruction(action, {"topic": "x"}, "behavioral")
         r = render_instruction(action, {"topic": "x"}, "resume")
         if action in RESUME_INSTRUCTIONS or action is Action.FINAL_QUESTION:

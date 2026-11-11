@@ -4,6 +4,20 @@
   margin: 0 auto;
   padding: 10vh 24px 72px;
 }
+/* Why the interview stopped early (conduct): one calm line under the title. */
+.report__ended {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--warn-text);
+  text-wrap: pretty;
+}
+.report__ended svg {
+  flex: none;
+}
 .report__status {
   margin-top: 28px;
   padding: 0;

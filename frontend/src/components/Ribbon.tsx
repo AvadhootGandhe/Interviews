@@ -17,16 +17,7 @@ export default function Ribbon({ className = "" }: { className?: string }) {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const css = getComputedStyle(canvas);
-    let colors: string[] = [];
-    const readColors = () => {
-      colors = TOKENS.map((t) => hexToRgb(css.getPropertyValue(t).trim() || "#8ecdf7").join(","));
-    };
-    readColors();
-    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    const onScheme = () => {
-      readColors(); // light <-> dark switched while the page is open
-      if (still) draw(0);
-    };
+    const colors = TOKENS.map((t) => hexToRgb(css.getPropertyValue(t).trim() || "#8ecdf7").join(","));
     const still = prefersReducedMotion();
 
     let width = 1;
@@ -83,14 +74,12 @@ export default function Ribbon({ className = "" }: { className?: string }) {
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     document.addEventListener("visibilitychange", onVisibility);
-    scheme.addEventListener("change", onScheme);
     play();
 
     return () => {
       pause(); // resets the id to 0, so StrictMode's second run animates again
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
-      scheme.removeEventListener("change", onScheme);
     };
   }, []);
 

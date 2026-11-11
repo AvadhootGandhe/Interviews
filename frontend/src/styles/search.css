@@ -1,0 +1,99 @@
+/* SearchField: a frosted suggestion list anchored under its .row, the row's full width.
+ *   .search  .search__list  .search__option(--empty)  */
+.search {
+  flex: 1;
+  display: flex;
+  min-width: 0; /* static on purpose: the list anchors to the .row around it */
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The grouped rows clip their corners; while a list is open, let it out and lift it above
+   whatever follows in the card (switches, upload, buttons). */
+body .group:has(.search__list:not([hidden])) {
+  position: relative;
+  z-index: 5;
+  overflow: visible;
+}
+
+.search__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  text-align: left;
+  /* The card around it is already frosted, and a blur can't see past it, so the glass sits on
+     an opaque sky base: the rows below never show through. */
+  background: linear-gradient(var(--glass-day-strong), var(--glass-day-strong)), var(--sky-mid);
+  border: 1px solid var(--glass-day-border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-float);
+  animation: search-in 160ms var(--ease);
+}
+.search__list[hidden] {
+  display: none;
+}
+
+.search__option {
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* a full touch target */
+  padding: 0 12px;
+  border-radius: var(--r-control);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease);
+}
+.search__option strong {
+  font-weight: 600;
+}
+.search__option[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent-fill) 12%, transparent);
+}
+.search__option--empty {
+  color: var(--text-2);
+  cursor: default;
+}
+
+@keyframes search-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search__list {
+    animation: none;
+  }
+  .search__option {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .search__list {
+    background: var(--surface);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .search__list {
+    background: var(--surface);
+    border-color: var(--text-2);
+    box-shadow: none;
+  }
+  .search__option[aria-selected="true"] {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}

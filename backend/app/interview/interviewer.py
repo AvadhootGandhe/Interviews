@@ -58,10 +58,10 @@ real past situations, and drop any technical detail. Never ask the same thing tw
 
 INSTRUCTIONS: dict[Action, str] = {
     Action.GREETING: (
-        "Greet {first_name} by first name and introduce yourself: {intro}. Say you will be "
-        "conducting their {level_title} {role} behavioral interview today, about real situations "
-        "from their experience, that it will take about {minutes} minutes, then ask them to tell "
-        "you about themselves."
+        "Greet {first_name} by first name and say only that you are Alex; do not state your job "
+        "title, rank, years of experience or company. Say you will be conducting their {level_title} "
+        "{role} behavioral interview today (mention the role only this once), that it takes about "
+        "{minutes} minutes, then ask them to tell you about themselves. At most three short sentences."
     ),
     Action.NEXT_BANK_QUESTION: (
         "Transition naturally, then ask ONE behavioral question about a real past situation that "
@@ -95,7 +95,32 @@ INSTRUCTIONS: dict[Action, str] = {
         "Ask one behavioral question about a real past situation, at the {level_title} level, on "
         "a competency not covered yet ({covered_topics} are covered)."
     ),
+    # Both modes. The session fills warning_label, reason and consequence.
+    Action.WARNING: (
+        "Calmly and professionally tell the candidate this is your {warning_label}. In one short "
+        "sentence say why: {reason}. {consequence} Then ask the current question again in fresh "
+        'words: "{question}". Do not lecture, do not use digits, and do not comment further on '
+        "what they said."
+    ),
 }
+
+WARNING_REASONS = {
+    "disrespectful": "please keep your replies respectful",
+    "off_topic": "please keep your replies about the interview",
+}
+WARNING_FINAL = "Say that one more reply like that will end the interview."
+WARNING_EARLY = "Say that repeated replies like that will end the interview."
+
+# Said by the server, word for word, when the conduct limit is reached (no model call).
+TERMINATE_MESSAGE = (
+    "I'm going to stop the interview here, because some of your replies weren't respectful or "
+    "weren't about the interview{after}. Thank you for your time. You can see feedback on the "
+    "answers you gave so far."
+)
+
+
+def terminate_message(max_strikes: int) -> str:
+    return TERMINATE_MESSAGE.format(after=", even after my warnings" if max_strikes > 1 else "")
 
 FINAL_FROM_REFERENCE = (
     "Say kindly that you are almost out of time and this is the last question, then ask ONE "
@@ -153,10 +178,11 @@ ANGLE_TEXT = {
 
 RESUME_INSTRUCTIONS: dict[Action, str] = {
     Action.GREETING: (
-        "Greet {first_name} by first name and introduce yourself: {intro}. Say you have gone "
-        "through their resume and will be conducting their {level_title} {role} interview today, "
-        "going through their experience and projects, that it will take about {minutes} minutes, "
-        "then ask them to tell you about themselves."
+        "Greet {first_name} by first name and say only that you are Alex; do not state your job "
+        "title, rank, years of experience or company. Say you will be conducting their {level_title} "
+        "{role} interview today, based on their resume (mention the role only this once), that it "
+        "takes about {minutes} minutes, then ask them to tell you about themselves. At most three "
+        "short sentences."
     ),
     Action.NEXT_BANK_QUESTION: (
         'Transition naturally to the next item on their resume: "{topic}". Open it with ONE '
@@ -243,13 +269,11 @@ class Interviewer:
 
     def _context(self) -> dict:
         b = self._block
-        who = f"{INTERVIEWER_NAME}, a {senior_title(b)}"
         return {
             "first_name": self._name.split()[0],
             "company": b.company,
             "role": b.role_title,
             "level_title": b.level_title,
-            "intro": f"you are {who} at {b.company}" if not b.is_general else f"you are {who}",
         }
 
     def speak(self, action: Action, payload: dict, transcript: list[Turn]) -> str:

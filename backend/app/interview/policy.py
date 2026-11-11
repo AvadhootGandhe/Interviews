@@ -1,4 +1,9 @@
-"""Decides the next step after each answer. Pure: no I/O, no clock reads."""
+"""Decides the next step after each answer. Pure: no I/O, no clock reads.
+
+Order: close (candidate's questions answered, or time up) -> conduct (warning, or
+terminate at the strike limit) -> "any questions?" -> final question -> minimum
+follow-up -> follow-up on a weak answer -> derived question -> next main question.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -20,6 +25,8 @@ class PolicyState:
     min_follow_ups: int = 0  # probes every main question gets, even after a strong answer
     is_main: bool = False  # the answer is to a main (bank) question, not intro or a probe
     candidate_asked: bool = False  # "any questions for me?" already asked
+    strikes: int = 0  # conduct warnings already given
+    max_strikes: int = 3  # the offence that reaches this ends the interview
 
 
 def is_weak(ev: Evaluation, pass_threshold: float) -> bool:
@@ -33,6 +40,10 @@ def next_step(s: PolicyState, ev: Evaluation, now: float) -> Action:
 
     if s.candidate_asked or remaining <= 0:
         return Action.CLOSE
+
+    # Conduct is a moderation flag, not a grade. A failed evaluation never strikes.
+    if ev.conduct != "ok" and not ev.degraded:
+        return Action.TERMINATE if s.strikes + 1 >= s.max_strikes else Action.WARNING
 
     if s.final_asked:
         return Action.CANDIDATE_QUESTIONS

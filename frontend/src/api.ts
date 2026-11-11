@@ -5,7 +5,11 @@ export type Reply = {
   done: boolean;
   ends_at: number; // epoch seconds
   is_final_question: boolean;
+  warning?: number; // 1 or 2 when Alex warned the candidate about conduct this turn, else 0
+  end_reason?: EndReason | null; // set once the interview is done
 };
+/** Why an interview ended: it ran its course, the candidate ended it, or repeated off-topic or disrespectful replies. */
+export type EndReason = "completed" | "candidate" | "conduct";
 // `name` is the data key sent back to the server; `title` is the real job title shown.
 export type Role = { name: string; title: string; levels: string[] };
 export type Company = { name: string; roles: Role[] };
@@ -65,6 +69,7 @@ export type SavedInterview = InterviewSummary & {
   transcript: unknown;
   report: Report | null;
   journey: Journey | null;
+  end_reason?: EndReason | null;
 };
 
 export class ApiError extends Error {

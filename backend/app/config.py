@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     min_follow_ups: int = 1  # every main question gets at least this many probes
     max_follow_ups: int = 2
     max_derived_chain: int = 2
+    # Disrespectful or deliberately off-topic replies: warnings until this many, then the end.
+    max_conduct_strikes: int = 3
 
     # Voice (Deepgram). No key means voice is off and the app is a text chat.
     deepgram_api_key: str | None = None
@@ -84,6 +86,8 @@ class Settings(BaseSettings):
             raise ValueError("MIN_FOLLOW_UPS must be between 0 and MAX_FOLLOW_UPS")
         if self.max_follow_ups < 0 or self.max_derived_chain < 0:
             raise ValueError("MAX_FOLLOW_UPS and MAX_DERIVED_CHAIN must be >= 0")
+        if self.max_conduct_strikes < 1:
+            raise ValueError("MAX_CONDUCT_STRIKES must be >= 1")
         return self
 
     @property

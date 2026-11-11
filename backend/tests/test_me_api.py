@@ -241,7 +241,8 @@ def test_history_is_scoped_to_the_owner(client, app_kit, clock):
 
     got = client.get(f"/api/me/interviews/{second}").json()
     assert set(got) == {"session_id", "company", "role_title", "level", "mode", "started_at", "done",
-                        "candidate_name", "transcript", "report", "journey"}
+                        "candidate_name", "transcript", "report", "journey", "warnings", "end_reason"}
+    assert got["warnings"] == 0 and got["end_reason"] in ("completed", "candidate")
     assert got["candidate_name"] == "Asha" and got["transcript"][0]["content"] == "Hello Asha!"
     assert got["report"]["topics_to_improve"] == ["Hash maps"]  # saved once it was written
     assert got["journey"]["nodes"][0]["label"] == "About you"

@@ -1,0 +1,285 @@
+{
+ "schemaVersion": "uizze.visual-evidence.v1",
+ "scope": "Company and role search fields: the native datalist dropdown replaced by a typed search with a short ranked suggestion list (SearchField + search/suggest.ts) on Start and Profile",
+ "platform": "web",
+ "sources": [
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/search/suggest.ts",
+   "sha256": "05d25e554d84636b64a91a9103ba560694932f8e92c20a4213c1c23dab6ea95d"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/components/SearchField.tsx",
+   "sha256": "c896e848f0ad1fda2b7ebf953d25abb1f3458ab2fb91386fcdfa61d9c585379b"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/search.css",
+   "sha256": "b41e4af3f5843f4df9f590004b39d8e8d341f4788d2e8042b1a0b81319cdfde1"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/Start.tsx",
+   "sha256": "497b732c0758e1284a5e5e6ee7f1ec4e03407e5185854bc25874094d1249b780"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/pages/Profile.tsx",
+   "sha256": "83af972cd044a29b48660b0f686412d934b374926ffb3b0b32e1d4908a1b94ab"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/start.css",
+   "sha256": "8e83d8d6006f66e9821ff9c3f2a1d749f3d8960b3fdd3a4ac67edaff7eb5b7be"
+  },
+  {
+   "path": "/Users/avadhoot/Interview/frontend/src/styles/profile.css",
+   "sha256": "2544fed61926df7a19fc5af8ce1a66c7974c47cf03cdedce86fffc10ac9a2789"
+  }
+ ],
+ "comparison": "existing-system",
+ "requiredChecks": [
+  {
+   "id": "start-goo-1440",
+   "kind": "visual"
+  },
+  {
+   "id": "start-keyboard-1440",
+   "kind": "interaction"
+  },
+  {
+   "id": "start-goo-1024",
+   "kind": "visual"
+  },
+  {
+   "id": "start-keyboard-1024",
+   "kind": "interaction"
+  },
+  {
+   "id": "start-goo-390",
+   "kind": "visual"
+  },
+  {
+   "id": "start-keyboard-390",
+   "kind": "interaction"
+  },
+  {
+   "id": "start-nomatch-390",
+   "kind": "visual"
+  },
+  {
+   "id": "start-a11y-fallbacks-390",
+   "kind": "visual"
+  },
+  {
+   "id": "profile-role-390",
+   "kind": "interaction"
+  }
+ ],
+ "checks": [
+  {
+   "id": "start-goo-1440",
+   "status": "pass",
+   "state": "Start, guest, 'goo' typed in Company",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Frosted list opens under the Company row, full row width, 8 rows: Google, GoogleCloud, Google-Cloud, Google-Spanner, Google-DeepMind, Istio/Google, Apigee/Google, Looker/Google; matched 'Goo' in bold; not clipped by the card (last row hit-tested), rows below don't show through, no horizontal overflow.",
+   "artifacts": [
+    {
+     "path": "company-search/goo-1440.png",
+     "kind": "image",
+     "sha256": "a698194c936ba501f74e20854a1ee042bfdaac601030bfe0dc51dad541d21eb2"
+    }
+   ]
+  },
+  {
+   "id": "start-keyboard-1440",
+   "status": "pass",
+   "state": "Start, 'goo' typed, ArrowDown twice",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1440,
+    "height": 900
+   },
+   "observed": "Second row (GoogleCloud) has a subtle accent tint and aria-selected=true; aria-activedescendant points at it. Up from the first row wraps to the last; Enter picks GoogleCloud, closes the list and fills Role; refocus on an exact match keeps it closed; Esc closes, second Esc clears; a mouse click on a row picks it and keeps focus; blur closes.",
+   "steps": [
+    "type 'goo'",
+    "ArrowDown x2",
+    "ArrowUp x2 (wraps to last)",
+    "ArrowDown x2, Enter",
+    "blur and refocus",
+    "Backspace, Escape, Escape",
+    "type 'gen', click first row",
+    "type 'meta', click outside"
+   ],
+   "artifacts": [
+    {
+     "path": "company-search/goo-active-1440.png",
+     "kind": "image",
+     "sha256": "045528f5218e51d53df9a832d77d77c8ec997e88bff28e0db207e00705cfb923"
+    }
+   ]
+  },
+  {
+   "id": "start-goo-1024",
+   "status": "pass",
+   "state": "Start, guest, 'goo' typed in Company",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1024,
+    "height": 768
+   },
+   "observed": "Frosted list opens under the Company row, full row width, 8 rows: Google, GoogleCloud, Google-Cloud, Google-Spanner, Google-DeepMind, Istio/Google, Apigee/Google, Looker/Google; matched 'Goo' in bold; not clipped by the card (last row hit-tested), rows below don't show through, no horizontal overflow.",
+   "artifacts": [
+    {
+     "path": "company-search/goo-1024.png",
+     "kind": "image",
+     "sha256": "3ba6125cee2856f5be35c2dcb476450fcfc13ef96e6477f34a265c4395f889e7"
+    }
+   ]
+  },
+  {
+   "id": "start-keyboard-1024",
+   "status": "pass",
+   "state": "Start, 'goo' typed, ArrowDown twice",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 1024,
+    "height": 768
+   },
+   "observed": "Second row (GoogleCloud) has a subtle accent tint and aria-selected=true; aria-activedescendant points at it. Up from the first row wraps to the last; Enter picks GoogleCloud, closes the list and fills Role; refocus on an exact match keeps it closed; Esc closes, second Esc clears; a mouse click on a row picks it and keeps focus; blur closes.",
+   "steps": [
+    "type 'goo'",
+    "ArrowDown x2",
+    "ArrowUp x2 (wraps to last)",
+    "ArrowDown x2, Enter",
+    "blur and refocus",
+    "Backspace, Escape, Escape",
+    "type 'gen', click first row",
+    "type 'meta', click outside"
+   ],
+   "artifacts": [
+    {
+     "path": "company-search/goo-active-1024.png",
+     "kind": "image",
+     "sha256": "15ebce6c98e1ed8f924f21bbca2d74b4324e3e6ad9d258822c7e407fd445c148"
+    }
+   ]
+  },
+  {
+   "id": "start-goo-390",
+   "status": "pass",
+   "state": "Start, guest, 'goo' typed in Company",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Frosted list opens under the Company row, full row width, 8 rows: Google, GoogleCloud, Google-Cloud, Google-Spanner, Google-DeepMind, Istio/Google, Apigee/Google, Looker/Google; matched 'Goo' in bold; not clipped by the card (last row hit-tested), rows below don't show through, no horizontal overflow.",
+   "artifacts": [
+    {
+     "path": "company-search/goo-390.png",
+     "kind": "image",
+     "sha256": "160738922e091a2509df19e721b5f06a24363a0180b89e27eaed9b0d6c3c7b8c"
+    }
+   ]
+  },
+  {
+   "id": "start-keyboard-390",
+   "status": "pass",
+   "state": "Start, 'goo' typed, ArrowDown twice",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Second row (GoogleCloud) has a subtle accent tint and aria-selected=true; aria-activedescendant points at it. Up from the first row wraps to the last; Enter picks GoogleCloud, closes the list and fills Role; refocus on an exact match keeps it closed; Esc closes, second Esc clears; a mouse click on a row picks it and keeps focus; blur closes.",
+   "steps": [
+    "type 'goo'",
+    "ArrowDown x2",
+    "ArrowUp x2 (wraps to last)",
+    "ArrowDown x2, Enter",
+    "blur and refocus",
+    "Backspace, Escape, Escape",
+    "type 'gen', click first row",
+    "type 'meta', click outside"
+   ],
+   "artifacts": [
+    {
+     "path": "company-search/goo-active-390.png",
+     "kind": "image",
+     "sha256": "61edfd35eace7fa4f7627da8a261203b8b4104f3110854c75876b7075c80b216"
+    }
+   ]
+  },
+  {
+   "id": "start-nomatch-390",
+   "status": "pass",
+   "state": "Start, 'zzqx' typed",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "One grey, non-selectable 'No matches' row; the 'Choose a company from the list.' hint still shows below the group.",
+   "artifacts": [
+    {
+     "path": "company-search/nomatch-390.png",
+     "kind": "image",
+     "sha256": "1ab465eec250371c59ae3aec9868c820eeeeed017097b726fc968021c5a4c4eb"
+    }
+   ]
+  },
+  {
+   "id": "start-a11y-fallbacks-390",
+   "status": "pass",
+   "state": "Start, 'goo' + ArrowDown, with reduced transparency, more contrast and reduced motion",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "List is solid (surface), dark solid border, no shadow, no animation; active row gets a 2px accent outline.",
+   "artifacts": [
+    {
+     "path": "company-search/goo-390-contrast-reduced.png",
+     "kind": "image",
+     "sha256": "4c334f454afb2e2a1306412869af4b24adf217ba47aaf95f56587f7411ddfa77"
+    }
+   ]
+  },
+  {
+   "id": "profile-role-390",
+   "status": "pass",
+   "state": "Profile, working professional, current role, 'eng' typed, ArrowDown",
+   "environment": {
+    "kind": "browser",
+    "name": "Chrome (headless, puppeteer-core)",
+    "width": 390,
+    "height": 844
+   },
+   "observed": "Role suggestions (ML Engineer \u2026 Software Engineer) with 'Eng' in bold and spaces kept; maxLength 80 and autocomplete organization-title kept; free text 'Staff Wizard' shows no list (allowCustom).",
+   "steps": [
+    "Create profile",
+    "name, Working professional",
+    "type 'eng'",
+    "ArrowDown",
+    "replace with 'Staff Wizard'"
+   ],
+   "artifacts": [
+    {
+     "path": "company-search/profile-role-390.png",
+     "kind": "image",
+     "sha256": "b2016f42008bfb43ae4bd8e2bddaa9f348819514033b95a298a89507695d844d"
+    }
+   ]
+  }
+ ],
+ "unresolved": []
+}

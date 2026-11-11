@@ -49,8 +49,8 @@ test("JSON 'null' returns null", () => {
   assert.equal(loadSession(), null);
 });
 
-test("valid JSON of the wrong shape is rejected", { todo: "BUG: session.ts:32 casts any JSON (e.g. 42, [], {}) to SavedSession without checking shape; App would then read .messages of a number" }, () => {
-  for (const wrong of ["42", "[]", "{}", "\"text\""]) {
+test("valid JSON of the wrong shape is rejected", () => {
+  for (const wrong of ["42", "[]", "{}", "\"text\"", "true", '{"sessionId":"s1"}', '{"sessionId":1,"messages":[]}', '{"sessionId":"s1","messages":{}}']) {
     setStorage(memoryStorage({ [KEY]: wrong }));
     assert.equal(loadSession(), null, wrong);
   }
@@ -87,4 +87,20 @@ test("no sessionStorage at all (non-browser) never throws", () => {
 test("newId is unique even within the same millisecond", () => {
   const ids = new Set(Array.from({ length: 1000 }, newId));
   assert.equal(ids.size, 1000);
+});
+
+test("an older saved session without warnings or endReason still loads", () => {
+  setStorage(memoryStorage({ [KEY]: JSON.stringify(sample) }));
+  const s = loadSession();
+  assert.ok(s);
+  assert.equal(s.warnings, undefined);
+  assert.equal(s.endReason, undefined);
+  assert.deepEqual(s.messages, sample.messages);
+});
+
+test("warnings and endReason round-trip", () => {
+  setStorage(memoryStorage());
+  const ended: SavedSession = { ...sample, done: true, warnings: 2, endReason: "conduct" };
+  saveSession(ended);
+  assert.deepEqual(loadSession(), ended);
 });

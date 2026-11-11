@@ -7,6 +7,7 @@ import Avatar from "../components/Avatar";
 import Dusk from "../components/Dusk";
 import Icon from "../components/Icon";
 import Ribbon from "../components/Ribbon";
+import SearchField from "../components/SearchField";
 import Segmented from "../components/Segmented";
 import Switch from "../components/Switch";
 import UploadCard from "../components/UploadCard";
@@ -76,6 +77,7 @@ export default function Start({
   useEffect(load, [load]);
 
   const list = data.state === "ready" ? data.list : [];
+  const companyOptions = useMemo(() => list.map((c) => companyLabel(c.name)), [list]);
   const voiceAvailable = data.state === "ready" && data.voice && micSupported();
 
   const match = useMemo(() => {
@@ -166,22 +168,15 @@ export default function Start({
             </div>
             <div className="row">
               <label htmlFor="company">Company</label>
-              <input
+              <SearchField
                 id="company"
-                type="text"
-                list="company-list"
-                autoComplete="off"
                 placeholder={data.state === "loading" ? "Loading…" : "Search, or General"}
                 disabled={data.state !== "ready"}
                 value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                aria-describedby={typedButNoMatch ? "company-hint" : undefined}
+                onChange={setCompany}
+                options={companyOptions}
+                ariaDescribedBy={typedButNoMatch ? "company-hint" : undefined}
               />
-              <datalist id="company-list">
-                {list.map((c) => (
-                  <option key={c.name} value={companyLabel(c.name)} />
-                ))}
-              </datalist>
             </div>
             <div className="row">
               <label htmlFor="role">Role</label>

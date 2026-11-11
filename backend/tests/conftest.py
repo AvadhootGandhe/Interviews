@@ -1,3 +1,4 @@
+import os
 import random
 import sys
 from pathlib import Path
@@ -5,6 +6,10 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+# Tests never touch a real database: backend/.env may point MONGODB_URI at Atlas,
+# and get_settings() loads .env without overriding what is already set.
+os.environ["MONGODB_URI"] = ""
 
 from app.config import Settings  # noqa: E402
 from app.question_bank import QuestionBank  # noqa: E402

@@ -66,8 +66,8 @@ def test_full_scripted_interview(settings, block, clock):
     assert first.message == "msg0" and not first.done
     greeting = last_instruction(interviewer)
     assert "about themselves" in greeting
-    # Alex introduces herself with the company, level and role, as a behavioral interview.
-    assert "Alex, a senior Backend Engineer at Acme" in greeting
+    # Alex gives only her name, then the level and role (once), as a behavioral interview.
+    assert "you are Alex" in greeting and "senior" not in greeting and "Acme" not in greeting
     assert "their SDE-1 Backend Engineer behavioral interview today" in greeting
     system = interviewer.calls[0]["system"]
     assert "BEHAVIORAL interview" in system and "NEVER ask technical" in system
@@ -225,7 +225,7 @@ def test_general_interview_has_no_company_in_greeting_or_prompts(settings, clock
     s = make(settings, general, clock, interviewer, FakeLLM([]))
     s.start()
     greeting = last_instruction(interviewer)
-    assert "Alex, a senior Backend Engineer" in greeting
+    assert "you are Alex" in greeting and "senior" not in greeting
     assert "General" not in greeting and "at " + "General" not in interviewer.calls[0]["system"]
     assert "fresher (entry-level) Backend Engineer behavioral interview today" in greeting
     assert s.export()["level"] == "Fresher"
