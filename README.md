@@ -9,7 +9,6 @@
   <img src="https://img.shields.io/badge/MongoDB-optional-47A248?style=flat&logo=mongodb&logoColor=white" alt="MongoDB">
   <img src="https://img.shields.io/badge/Deepgram-voice-13EF93?style=flat" alt="Deepgram voice">
   <img src="https://img.shields.io/badge/LiteLLM-any%20model-6E56CF?style=flat" alt="LiteLLM, any model">
-  <img src="https://img.shields.io/badge/tests-passing-34C759?style=flat&logo=pytest&logoColor=white" alt="Tests passing">
 </p>
 
 **AI Interview** is a 30-minute mock interview for tech jobs that you do out loud. Pick a company, role and level, or upload your resume, and Alex, a senior interviewer for that exact job title, talks you through a real interview: an intro, main questions, follow-ups that dig into what you actually said, a final question and your chance to ask her something. A second agent quietly grades every answer, and at the end you get plain-English feedback on where you fell short and what to practise next. No scores, no numbers.
@@ -25,7 +24,6 @@
   <a href="#voice-deepgram">Voice</a> ·
   <a href="#models">Models</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#tests">Tests</a> ·
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
@@ -75,7 +73,7 @@ You need Python 3.12 and Node 20+. The backend and frontend run as two servers.
 ```sh
 cd backend
 python3 -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/pip install -r requirements.txt
 cp .env.example .env        # add a model key, and a Deepgram key for voice
 .venv/bin/uvicorn app.main:app --port 8001
 ```
@@ -176,9 +174,9 @@ Key backend modules (`backend/app/`):
 |---|---|
 | `interview/session.py` | `InterviewSession`: start, answer, report, end. The one module the API talks to. |
 | `interview/policy.py` | `next_step()`: a pure function that picks follow-up, derived question, last question or close. |
-| `llm.py` | Model seam: LiteLLM for real, `FakeLLM` for tests. |
-| `voice.py` | Voice seam: Deepgram for real, `FakeVoice` for tests. |
-| `db.py` | Storage seam: MongoDB repositories, in-memory fakes for tests; off without `MONGODB_URI`. |
+| `llm.py` | Model seam: any provider through LiteLLM. |
+| `voice.py` | Voice seam: Deepgram speech and live transcripts. |
+| `db.py` | Storage seam: MongoDB repositories; off without `MONGODB_URI`. |
 | `auth.py` | Argon2 password hashing, the session cookie, and a login limiter. |
 | `question_bank.py` | Looks up reference questions for a company, role and level. |
 | `role_titles.py` | Real job titles per company ("Software Development Engineer" at Amazon). |
@@ -197,15 +195,6 @@ cd backend
 ```
 
 `data/behavioral_bank.json` is a built-in behavioral bank that fills gaps (every Fresher interview, for example). Alex uses the questions as context and rephrases them; she never reads them out word for word.
-
-## Tests
-
-```sh
-cd backend && .venv/bin/python -m pytest                  # no keys, no network
-cd frontend && npm test && npx tsc --noEmit && npm run build
-```
-
-Backend tests use a fake model, fake voice, fake clock and in-memory storage.
 
 ## Troubleshooting
 
