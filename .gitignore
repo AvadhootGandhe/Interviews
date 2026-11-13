@@ -93,3 +93,15 @@ desktop.ini
 
 # ── Personal drafts not meant for the repo ───────────────────────────
 linkedin-post/
+
+# ── Kept on this machine only, never in the repo ─────────────────────
+# Agent skills and instructions, internal notes (every .md except README.md), Vercel ignore lists.
+# vercel.json stays tracked: Git deploys need it.
+.agents/
+.claude/
+CLAUDE.md
+AGENTS.md
+skills-lock.json
+.vercelignore
+*.md
+!/README.md
