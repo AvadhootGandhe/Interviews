@@ -197,7 +197,7 @@ class MemoryInterviewRepo:
 
 
 class MemoryLiveRepo:
-    """Same behaviour as MongoLiveRepo, for tests (e.g. two app instances sharing one)."""
+    """Same behaviour as MongoLiveRepo, kept in process memory."""
 
     def __init__(self, now: Clock = utcnow) -> None:
         self._now = now
