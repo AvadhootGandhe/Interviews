@@ -2,7 +2,7 @@
 
 Callers depend only on `VoiceProvider`. Two adapters satisfy it:
   - DeepgramVoice: real Deepgram (short-lived browser token + Aura speech).
-  - FakeVoice: scripted, for tests.
+  - FakeVoice: scripted, no network.
 
 The API key stays on the server. The browser only ever gets a short-lived token.
 """

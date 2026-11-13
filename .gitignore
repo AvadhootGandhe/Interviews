@@ -105,10 +105,3 @@ skills-lock.json
 .vercelignore
 *.md
 !/README.md
-
-# ── Tests and test evidence: kept on this machine only ───────────────
-backend/tests/
-backend/requirements-dev.txt
-*.test.ts
-frontend/test.sh
-frontend/visual-evidence/
