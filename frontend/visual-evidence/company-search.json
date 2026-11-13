@@ -4,31 +4,31 @@
  "platform": "web",
  "sources": [
   {
-   "path": "/Users/avadhoot/Interview/frontend/src/search/suggest.ts",
+   "path": "../src/search/suggest.ts",
    "sha256": "05d25e554d84636b64a91a9103ba560694932f8e92c20a4213c1c23dab6ea95d"
   },
   {
-   "path": "/Users/avadhoot/Interview/frontend/src/components/SearchField.tsx",
+   "path": "../src/components/SearchField.tsx",
    "sha256": "c896e848f0ad1fda2b7ebf953d25abb1f3458ab2fb91386fcdfa61d9c585379b"
   },
   {
-   "path": "/Users/avadhoot/Interview/frontend/src/styles/search.css",
+   "path": "../src/styles/search.css",
    "sha256": "b41e4af3f5843f4df9f590004b39d8e8d341f4788d2e8042b1a0b81319cdfde1"
   },
   {
-   "path": "/Users/avadhoot/Interview/frontend/src/pages/Start.tsx",
+   "path": "../src/pages/Start.tsx",
    "sha256": "497b732c0758e1284a5e5e6ee7f1ec4e03407e5185854bc25874094d1249b780"
   },
   {
-   "path": "/Users/avadhoot/Interview/frontend/src/pages/Profile.tsx",
+   "path": "../src/pages/Profile.tsx",
    "sha256": "83af972cd044a29b48660b0f686412d934b374926ffb3b0b32e1d4908a1b94ab"
   },
   {
-   "path": "/Users/avadhoot/Interview/frontend/src/styles/start.css",
+   "path": "../src/styles/start.css",
    "sha256": "8e83d8d6006f66e9821ff9c3f2a1d749f3d8960b3fdd3a4ac67edaff7eb5b7be"
   },
   {
-   "path": "/Users/avadhoot/Interview/frontend/src/styles/profile.css",
+   "path": "../src/styles/profile.css",
    "sha256": "2544fed61926df7a19fc5af8ce1a66c7974c47cf03cdedce86fffc10ac9a2789"
   }
  ],

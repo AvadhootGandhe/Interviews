@@ -4,43 +4,43 @@
   "platform": "web",
   "sources": [
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/pages/Profile.tsx",
+      "path": "../src/pages/Profile.tsx",
       "sha256": "42d16db920ade661653363efc5abf16381feab559802467fe98e9fa562adc46c"
     },
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/profile/profile.ts",
+      "path": "../src/profile/profile.ts",
       "sha256": "41629e3ecec3ddfe5078b503f1fb39819838de2afe1773f45b74408b77b1064a"
     },
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/components/ChoiceList.tsx",
+      "path": "../src/components/ChoiceList.tsx",
       "sha256": "fa86e6f257bed93fa4e08be4d5df2e7b534068facc4272414ed56142a69d70f5"
     },
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/components/ChipPicker.tsx",
+      "path": "../src/components/ChipPicker.tsx",
       "sha256": "f4e7719eede35c2bb9c27d29b8308510a6ed071854f559423bd15b651f87f89b"
     },
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/pages/Start.tsx",
+      "path": "../src/pages/Start.tsx",
       "sha256": "19cc77dff902c73aef5f28adb5726e2c98cffe8571dfe31ffaa7557a357f6fbb"
     },
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/App.tsx",
+      "path": "../src/App.tsx",
       "sha256": "a7950e8431a54885ec95203b8e62d61f2dce62d9bcb8f65a767cedef46a094fd"
     },
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/styles/profile.css",
+      "path": "../src/styles/profile.css",
       "sha256": "d53e9b2c7217313322cb9e58add88102f12bb7f9c0b53731f6971d012351e880"
     },
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/styles/start.css",
+      "path": "../src/styles/start.css",
       "sha256": "34e0ba38f86c2f3b486f36b62445e00953add894e1d3aed288c7739ebee93c27"
     },
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/styles/tokens.css",
+      "path": "../src/styles/tokens.css",
       "sha256": "057d7b880591827538bceeec09446a2e6777c9c987ddf58b835efc8a7d1825c1"
     },
     {
-      "path": "/Users/avadhoot/Interview/frontend/src/styles/base.css",
+      "path": "../src/styles/base.css",
       "sha256": "fa1d84f20c79eea95a03ffa03b6fd15b7fbe12078da9f21e8a894709ecc21f5c"
     }
   ],
