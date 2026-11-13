@@ -364,7 +364,7 @@ class MongoLiveRepo:
 
 
 def mongo_repos(database: Any, now: Clock = utcnow) -> Repos:
-    """Repos over a pymongo (or mongomock) database, with indexes created."""
+    """Repos over a pymongo database, with indexes created."""
     users = MongoUserRepo(database["users"])
     auth_sessions = MongoAuthSessionRepo(database["auth_sessions"], now)
     interviews = MongoInterviewRepo(database["interviews"])

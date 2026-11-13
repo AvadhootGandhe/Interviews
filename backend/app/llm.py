@@ -2,7 +2,7 @@
 
 Agents depend only on the `LLM` protocol. Two adapters satisfy it:
   - LiteLLMAdapter: any real provider, chosen purely by a model string.
-  - FakeLLM: scripted responses for tests (no network).
+  - FakeLLM: scripted responses (no network).
 """
 from __future__ import annotations
 

@@ -28,10 +28,3 @@ skills-lock.json
 *.md
 !/README.md
 linkedin-post/
-
-# ── Tests and test evidence: kept on this machine only ───────────────
-backend/tests/
-backend/requirements-dev.txt
-*.test.ts
-frontend/test.sh
-frontend/visual-evidence/
