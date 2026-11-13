@@ -1,6 +1,6 @@
 // Holds a level reading back by a fixed delay, so the voice line moves with what
 // the ear hears rather than what the analyser sees (it runs ahead of the speakers).
-// Pure apart from the clock, which is injected for tests.
+// Pure apart from the clock, which is injected.
 
 import type { LevelSource } from "./audio";
 
