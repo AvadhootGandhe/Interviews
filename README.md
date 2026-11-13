@@ -205,7 +205,7 @@ cd backend && .venv/bin/python -m pytest                  # no keys, no network
 cd frontend && npm test && npx tsc --noEmit && npm run build
 ```
 
-Backend tests use a fake model, fake voice, fake clock and in-memory storage. To run the real app with no API keys at all (scripted models, a fake Deepgram and a browser smoke test), use the stand-ins in [`.agents/skills/ai-interview-project/scripts/`](.agents/skills/ai-interview-project/scripts/).
+Backend tests use a fake model, fake voice, fake clock and in-memory storage.
 
 ## Troubleshooting
 
