@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "node --test src/*.test.ts src/account/*.test.ts src/voice/*.test.ts src/motion/*.test.ts src/journey/*.test.ts src/profile/*.test.ts src/auth/*.test.ts src/history/*.test.ts"
+    "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.3.1",

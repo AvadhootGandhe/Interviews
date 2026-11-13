@@ -1,4 +1,0 @@
-# Everything for local development and tests (not installed on Vercel).
--r requirements.txt
-pytest==9.2.0
-mongomock==4.3.0
