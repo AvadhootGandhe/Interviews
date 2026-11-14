@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/MongoDB-optional-47A248?style=flat&logo=mongodb&logoColor=white" alt="MongoDB">
   <img src="https://img.shields.io/badge/Deepgram-voice-13EF93?style=flat" alt="Deepgram voice">
   <img src="https://img.shields.io/badge/LiteLLM-any%20model-6E56CF?style=flat" alt="LiteLLM, any model">
+  <img src="https://img.shields.io/badge/LangChain-runnables-1C3C3C?style=flat" alt="LangChain runnables">
 </p>
 
 **AI Interview** is a 30-minute mock interview for tech jobs that you do out loud. Pick a company, role and level, or upload your resume, and Alex, a senior interviewer for that exact job title, talks you through a real interview: an intro, main questions, follow-ups that dig into what you actually said, a final question and your chance to ask her something. A second agent quietly grades every answer, and at the end you get plain-English feedback on where you fell short and what to practise next. No scores, no numbers.
@@ -19,6 +20,7 @@
   <a href="#highlights">Highlights</a> ·
   <a href="#two-modes">Modes</a> ·
   <a href="#how-an-interview-flows">Flow</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#accounts--database">Accounts</a> ·
   <a href="#voice-deepgram">Voice</a> ·
@@ -34,7 +36,7 @@
 - **Real job titles.** "Software Development Engineer at Amazon", not "Backend". Over 1,400 companies, eight role families, four levels (Fresher, SDE-1, SDE-2, Senior).
 - **Feedback without numbers.** For each of four pillars, whether you lacked it and why, pointing at a specific answer, plus skills to improve and a map of the path the interview took.
 - **Optional accounts.** Sign in to keep your profile and reopen past interviews, or continue as a guest.
-- **Any model.** Run Alex and the evaluator on any provider LiteLLM supports, each with its own key if you like.
+- **Any model.** Run Alex and the evaluator on any provider, through LangChain and LiteLLM, each with its own key if you like.
 - **Apple-like UI.** Light setup pages, a dark starry interview stage, and a voice line of three Siri-style curves.
 
 ## Two modes
@@ -63,6 +65,20 @@ intro ("tell me about yourself")
 - **The report** says, for each pillar, whether you lacked it, with a reason tied to a specific answer, then lists skills to improve. It contains no numbers.
 - **"Your interview path"** shows the route the conversation took: you → about you → each thread, with derived threads indented under the one they came from. Names only, no judgement.
 - **End early** with the "End" chip; you still get feedback on the answers so far.
+
+## Tech stack
+
+| Layer | What it uses | What it does here |
+|---|---|---|
+| **Backend** | Python 3.12, FastAPI, Uvicorn, Pydantic + pydantic-settings | The API, request validation and settings from env. `create_app(...)` takes every dependency, so each one can be swapped. |
+| **AI models** | LangChain (`langchain-core`, `langchain-litellm`) over LiteLLM | Three model roles (interviewer, evaluator, reporter) plus the path-map labeller, each on any provider by model string. Retries, JSON repair and the report's rewrite are LangChain runnables. |
+| **Interview logic** | Plain Python: a pure policy function | Decides every turn (follow-up, derived question, next question, warnings, close), so the structure never depends on the model. |
+| **Voice** | Deepgram Nova-3 (live speech-to-text) and Aura-2 (text-to-speech), Web Audio API | The browser streams the mic to Deepgram with a short-lived token; Alex's lines are spoken with one constant voice and captions follow the audio. |
+| **Resumes** | pypdf, regex redaction, LangChain-parsed structure | Reads the PDF, removes contact details, sections the text, then the model fills a validated resume shape. |
+| **Storage (optional)** | MongoDB (pymongo; Atlas or Docker) | Accounts, profiles, past interviews, live interviews (auto-deleted 2 h after the last turn) and shared rate limits. Without it: in memory and JSON files. |
+| **Auth & safety** | Argon2 (argon2-cffi), httpOnly cookie sessions, per-IP rate limits, Origin check, CSP | Passwords hashed, only token hashes stored, costly routes rate-limited, security headers on every response. |
+| **Frontend** | React 19, TypeScript, Vite | All screens, no UI kit; design tokens in CSS custom properties; voice turn-taking in one hook. |
+| **Deployment** | Vercel (two services from the root `vercel.json`) | Backend on `/api`, frontend for the rest; any instance can serve any turn. |
 
 ## Getting started
 
@@ -162,7 +178,7 @@ flowchart LR
   F --> A["Alex<br/>interviewer"]
   F --> E["Evaluator<br/>4 pillars"]
   F --> R["Reporter<br/>feedback + path map"]
-  A & E & R -.->|LiteLLM| M[("Any LLM")]
+  A & E & R -.->|LangChain + LiteLLM| M[("Any LLM")]
   F <-->|"speech + short-lived token"| D["Deepgram"]
   B <-->|"live transcripts"| D
   F <-->|"optional"| G[("MongoDB")]
@@ -174,7 +190,8 @@ Key backend modules (`backend/app/`):
 |---|---|
 | `interview/session.py` | `InterviewSession`: start, answer, report, end. The one module the API talks to. |
 | `interview/policy.py` | `next_step()`: a pure function that picks follow-up, derived question, last question or close. |
-| `llm.py` | Model seam: any provider through LiteLLM. |
+| `llm.py` | Model seam: LangChain `ChatLiteLLM`, any provider through LiteLLM. |
+| `chains.py` | LangChain helpers for the retry and repair loops. |
 | `voice.py` | Voice seam: Deepgram speech and live transcripts. |
 | `db.py` | Storage seam: MongoDB repositories; off without `MONGODB_URI`. |
 | `auth.py` | Argon2 password hashing, the session cookie, and a login limiter. |

@@ -28,7 +28,7 @@ from .interview.profile import CandidateProfile, profile_text
 from .interview.report import Reporter
 from .interview.stored_profile import StoredProfile
 from .interview.session import InterviewSession, SessionClosed, SessionNotDone
-from .llm import LLM, LLMError, LiteLLMAdapter
+from .llm import LLM, LLMError, LangChainAdapter
 from .question_bank import QuestionBank, ReferenceBlock
 from .resume.extract import MAX_BYTES, ResumeFileError, extract_text, redact
 from .resume.parse import Resume, ResumeParseError, ResumeParser, from_client
@@ -82,12 +82,12 @@ class AnswerRequest(BaseModel):
 def default_llms(settings: Settings) -> LLMTriplet:
     """Real adapters. Swap models by changing env vars only."""
     return (
-        LiteLLMAdapter(settings.interviewer_model, settings.interviewer_temperature,
-                       api_key=settings.interviewer_api_key),
-        LiteLLMAdapter(settings.evaluator_model, settings.evaluator_temperature,  # type: ignore[arg-type]
-                       api_key=settings.evaluator_api_key),
-        LiteLLMAdapter(settings.report_model, settings.report_temperature,  # type: ignore[arg-type]
-                       api_key=settings.evaluator_api_key),
+        LangChainAdapter(settings.interviewer_model, settings.interviewer_temperature,
+                         api_key=settings.interviewer_api_key, name="interviewer"),
+        LangChainAdapter(settings.evaluator_model, settings.evaluator_temperature,  # type: ignore[arg-type]
+                         api_key=settings.evaluator_api_key, name="evaluator"),
+        LangChainAdapter(settings.report_model, settings.report_temperature,  # type: ignore[arg-type]
+                         api_key=settings.evaluator_api_key, name="reporter"),
     )
 
 
@@ -186,13 +186,13 @@ def create_app(
 
     def journey_model() -> LLM:
         if not journey_box:
-            journey_box.append(LiteLLMAdapter(settings.report_model, settings.report_temperature,  # type: ignore[arg-type]
-                                              api_key=settings.evaluator_api_key))
+            journey_box.append(LangChainAdapter(settings.report_model, settings.report_temperature,  # type: ignore[arg-type]
+                                                api_key=settings.evaluator_api_key, name="journey"))
         return journey_box[0]
 
     def parser() -> ResumeParser:
         if not parser_box:
-            parser_box.append(ResumeParser(resume_llm or LiteLLMAdapter(settings.resume_model, 0.0, api_key=settings.evaluator_api_key)))  # type: ignore[arg-type]
+            parser_box.append(ResumeParser(resume_llm or LangChainAdapter(settings.resume_model, 0.0, api_key=settings.evaluator_api_key, name="resume_parser")))  # type: ignore[arg-type]
         return parser_box[0]
 
     docs = settings.api_docs

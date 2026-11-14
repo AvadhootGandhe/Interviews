@@ -1,15 +1,21 @@
 """The LLM seam.
 
 Agents depend only on the `LLM` protocol. Two adapters satisfy it:
-  - LiteLLMAdapter: any real provider, chosen purely by a model string.
+  - LangChainAdapter: any real provider through LangChain's ChatLiteLLM, chosen
+    purely by a model string.
   - FakeLLM: scripted responses (no network).
 """
 from __future__ import annotations
 
 import json
 import re
-import time
+import warnings
 from typing import Any, Callable, Protocol
+
+
+# LangChain's with_retry only accepts `initial` for the first wait, which tenacity now
+# calls deprecated (in favour of `multiplier`, which LangChain drops). Same waits; quiet it.
+warnings.filterwarnings("ignore", message="The 'initial' parameter is deprecated", category=DeprecationWarning)
 
 
 class LLMError(Exception):
@@ -56,7 +62,25 @@ def extract_json(text: str) -> dict:
     return data
 
 
-class LiteLLMAdapter:
+def _text(message: Any) -> str:
+    """The reply's text. A list of parts (some providers) is joined; blank is an error."""
+    content = getattr(message, "content", None)
+    if isinstance(content, list):
+        content = "".join(
+            p if isinstance(p, str) else str(p.get("text", "")) if isinstance(p, dict) else ""
+            for p in content
+        )
+    if not isinstance(content, str) or not content.strip():
+        raise LLMError("Model returned an empty reply")
+    return content
+
+
+class LangChainAdapter:
+    """Any real provider through LangChain's ChatLiteLLM, chosen purely by a model string.
+
+    Provider retries and the JSON repair turn are LangChain runnables (see app/chains.py).
+    """
+
     def __init__(
         self,
         model: str,
@@ -66,8 +90,13 @@ class LiteLLMAdapter:
         timeout: float = 60,
         retries: int = 2,
         api_key: str | None = None,
-        completion_fn: Callable[..., Any] | None = None,
+        chat_model: Any = None,
+        name: str = "llm",
     ) -> None:
+        from langchain_core.runnables import RunnableLambda
+
+        from .chains import to_lc_messages
+
         self.model = model
         # Own key for this agent; None means LiteLLM reads the provider key from the env.
         self._key = {"api_key": api_key} if api_key else {}
@@ -75,12 +104,30 @@ class LiteLLMAdapter:
         self.max_tokens = max_tokens
         self.timeout = timeout
         self.retries = retries
-        if completion_fn is None:
-            import litellm  # imported lazily so tests run without it
+        if chat_model is None:
+            import litellm  # imported lazily so tests run without a provider
+            from langchain_litellm import ChatLiteLLM
 
             litellm.drop_params = True  # ignore params a given model rejects
-            completion_fn = litellm.completion
-        self._completion = completion_fn
+            # max_retries=0: retries come only from with_retry below, never stacked.
+            chat_model = ChatLiteLLM(
+                model=model, temperature=temperature, max_tokens=max_tokens,
+                request_timeout=timeout, max_retries=0, **self._key,
+            )
+        self.chat_model = chat_model
+
+        call = (
+            RunnableLambda(lambda x: to_lc_messages(x["system"], x["messages"]))
+            | chat_model
+            | RunnableLambda(_text)
+        )
+        if retries > 0:  # waits 0.6 s, then 1.2 s, ... (no jitter)
+            call = call.with_retry(
+                stop_after_attempt=retries + 1,
+                wait_exponential_jitter=True,
+                exponential_jitter_params={"initial": 0.6, "exp_base": 2, "jitter": 0},
+            )
+        self._chain = call.with_config(run_name=name)
 
     def complete(
         self,
@@ -91,44 +138,41 @@ class LiteLLMAdapter:
         if json_schema is None:
             return self._call(system, messages)
 
+        from langchain_core.runnables import RunnableLambda
+
+        from .chains import BadJSON
+
         # Provider-agnostic JSON: put the schema in the prompt, parse the text.
         system = (
             f"{system}\n\nReturn ONLY one JSON object matching this JSON Schema. "
             f"No prose, no markdown fences.\n{json.dumps(json_schema)}"
         )
-        text = self._call(system, messages)
-        try:
-            return extract_json(text)
-        except LLMFormatError:
+
+        def first(x: dict) -> dict:
+            text = self._call(x["system"], x["messages"])
+            try:
+                return extract_json(text)
+            except LLMFormatError as exc:
+                raise BadJSON(str(exc), text) from None
+
+        def repair(x: dict) -> dict:  # one corrective turn that shows the model its bad reply
             retry = [
-                *messages,
-                {"role": "assistant", "content": text},
+                *x["messages"],
+                {"role": "assistant", "content": x["error"].text},
                 {"role": "user", "content": "That was not valid JSON. Return only valid JSON matching the schema."},
             ]
-            return extract_json(self._call(system, retry))
+            return extract_json(self._call(x["system"], retry))
+
+        chain = RunnableLambda(first).with_fallbacks(
+            [RunnableLambda(repair)], exceptions_to_handle=(BadJSON,), exception_key="error"
+        )
+        return chain.invoke({"system": system, "messages": list(messages)})
 
     def _call(self, system: str, messages: list[dict]) -> str:
-        payload = [{"role": "system", "content": system}, *messages]
-        last: Exception | None = None
-        for attempt in range(self.retries + 1):
-            try:
-                response = self._completion(
-                    model=self.model,
-                    messages=payload,
-                    temperature=self.temperature,
-                    max_tokens=self.max_tokens,
-                    timeout=self.timeout,
-                    **self._key,
-                )
-                text = response.choices[0].message.content
-                if text and text.strip():
-                    return text
-                last = LLMError("Model returned an empty reply")
-            except Exception as exc:  # provider SDKs raise many types
-                last = exc
-            if attempt < self.retries:
-                time.sleep(0.6 * (attempt + 1))
-        raise LLMError(f"Model call failed: {last}") from last
+        try:
+            return self._chain.invoke({"system": system, "messages": messages})
+        except Exception as exc:  # provider SDKs raise many types; the last attempt's error
+            raise LLMError(f"Model call failed: {exc}") from exc
 
 
 class FakeLLM:
