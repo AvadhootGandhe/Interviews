@@ -1,6 +1,7 @@
 """Evaluator agent: silently grades each answer on four pillars."""
 from __future__ import annotations
 
+from ..chains import retrying
 from ..llm import LLM, LLMFormatError, extract_json
 from ..question_bank import ReferenceBlock
 from .models import CurrentQuestion, Evaluation, RawEvaluation, Turn
@@ -92,14 +93,17 @@ class Evaluator:
         """Grade one answer. Provider failures raise LLMError; unusable output
         falls back to a degraded placeholder so the interview keeps going."""
         messages = [{"role": "user", "content": self._build_prompt(question, answer, transcript)}]
-        for _ in range(2):
-            try:
-                raw = self._llm.complete(self._system, messages, self._schema)
-                data = raw if isinstance(raw, dict) else extract_json(raw)
-                return Evaluation.from_raw(RawEvaluation.model_validate(data))
-            except (LLMFormatError, ValueError):  # ValidationError is a ValueError
-                continue
-        return Evaluation.fallback()
+
+        def grade(msgs: list[dict]) -> Evaluation:
+            raw = self._llm.complete(self._system, msgs, self._schema)
+            data = raw if isinstance(raw, dict) else extract_json(raw)
+            return Evaluation.from_raw(RawEvaluation.model_validate(data))
+
+        # Two tries on bad output (ValidationError is a ValueError); LLMError is not retried here.
+        try:
+            return retrying(grade, attempts=2, on=(LLMFormatError, ValueError)).invoke(messages)
+        except (LLMFormatError, ValueError):
+            return Evaluation.fallback()
 
     @staticmethod
     def _build_prompt(question: CurrentQuestion, answer: str, transcript: list[Turn]) -> str:

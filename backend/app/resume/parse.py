@@ -9,6 +9,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
+from ..chains import retrying
 from ..llm import LLM, LLMFormatError, extract_json
 from .sections import structure
 
@@ -88,14 +89,18 @@ class ResumeParser:
         outline = structure(text)
         body = outline.to_prompt() or text
         messages = [{"role": "user", "content": f"RESUME (sectioned by a parser)\n\n{body[:20000]}"}]
-        for _ in range(2):
-            try:
-                raw = self._llm.complete(SYSTEM_PROMPT, messages, self._schema)
-                data = raw if isinstance(raw, dict) else extract_json(raw)
-                return self._finish(RawResume.model_validate(data), outline.skills)
-            except (LLMFormatError, ValidationError, ValueError):
-                continue
-        raise ResumeParseError("The resume's structure could not be read.")
+
+        def read(msgs: list[dict]) -> Resume:
+            raw = self._llm.complete(SYSTEM_PROMPT, msgs, self._schema)
+            data = raw if isinstance(raw, dict) else extract_json(raw)
+            return self._finish(RawResume.model_validate(data), outline.skills)
+
+        # Two tries on bad output. ResumeParseError ("No experience...") is not retried.
+        bad_output = (LLMFormatError, ValidationError, ValueError)
+        try:
+            return retrying(read, attempts=2, on=bad_output).invoke(messages)
+        except bad_output:
+            raise ResumeParseError("The resume's structure could not be read.") from None
 
     @staticmethod
     def _finish(raw: RawResume, found_skills: list[str]) -> Resume:

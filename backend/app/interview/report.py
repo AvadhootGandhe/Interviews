@@ -9,6 +9,8 @@ import json
 import re
 from statistics import mean
 
+from langchain_core.runnables import RunnableBranch, RunnableLambda
+
 from ..llm import LLM, LLMFormatError, extract_json
 from .models import PILLARS, EvaluatedAnswer, PillarReport, Report
 
@@ -94,22 +96,12 @@ class Reporter:
         prompt = self._build_prompt(valid, facts)
         messages = [{"role": "user", "content": prompt}]
 
-        draft = self._ask(messages)
-        problems = self._violations(draft)
-        if problems:
-            messages += [
-                {"role": "assistant", "content": json.dumps(draft)},
-                {
-                    "role": "user",
-                    "content": (
-                        "Rewrite it. These fields broke the rules (digits, scores, ratings, "
-                        f"percentages or the word 'overall'): {', '.join(problems)}. Return the "
-                        "full JSON again with none of that."
-                    ),
-                },
-            ]
-            draft = self._ask(messages)
-        return self._finalize(draft, facts)
+        # Draft once; if a field breaks the no-numbers rule, ask for one rewrite.
+        draft = RunnableLambda(lambda m: {"messages": m, "draft": self._ask(m)})
+        rewrite = RunnableLambda(lambda s: self._ask([*s["messages"], *self._rewrite_turns(s["draft"])]))
+        keep = RunnableLambda(lambda s: s["draft"])
+        chain = draft | RunnableBranch((lambda s: bool(self._violations(s["draft"])), rewrite), keep)
+        return self._finalize(chain.invoke(messages), facts)
 
     # -- internals -------------------------------------------------------
 
@@ -124,6 +116,22 @@ class Reporter:
             return raw if isinstance(raw, dict) else extract_json(raw)
         except LLMFormatError:
             return {}
+
+    @classmethod
+    def _rewrite_turns(cls, draft: dict) -> list[dict]:
+        """The draft as the model's turn, then the request to rewrite the fields that broke the rules."""
+        problems = cls._violations(draft)
+        return [
+            {"role": "assistant", "content": json.dumps(draft)},
+            {
+                "role": "user",
+                "content": (
+                    "Rewrite it. These fields broke the rules (digits, scores, ratings, "
+                    f"percentages or the word 'overall'): {', '.join(problems)}. Return the "
+                    "full JSON again with none of that."
+                ),
+            },
+        ]
 
     @staticmethod
     def _violations(draft: dict) -> list[str]:
